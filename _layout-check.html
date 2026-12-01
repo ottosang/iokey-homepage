@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>layout check (temp)</title>
+<style>
+  body { font-family: sans-serif; margin: 0; padding: 16px; background: #eee; }
+  pre { background: #111; color: #6f6; padding: 12px; font-size: 13px; white-space: pre-wrap; }
+  .row { display: flex; gap: 12px; align-items: flex-start; overflow: hidden; }
+  iframe { border: 1px solid #888; height: 900px; background: #fff; }
+</style>
+</head>
+<body>
+<pre id="out">measuring...</pre>
+<div class="row" id="row"></div>
+<script>
+var WIDTHS = [1920, 390, 360, 320];
+var SRC = 'hotel-run.html';
+var results = [];
+var pending = WIDTHS.length;
+
+WIDTHS.forEach(function (w) {
+  var f = document.createElement('iframe');
+  f.width = w;
+  f.style.width = w + 'px';
+  f.src = SRC;
+  f.addEventListener('load', function () {
+    try {
+      var d = f.contentDocument;
+      d.getElementById('pw-input').value = '0220';
+      d.getElementById('login-btn').click();
+    } catch (e) { results.push({ w: w, error: String(e) }); }
+    setTimeout(function () {
+      try {
+        var d = f.contentDocument;
+        var de = d.documentElement;
+        var inner = f.contentWindow.innerWidth;
+        var offenders = [];
+        d.querySelectorAll('.content *').forEach(function (el) {
+          if (el.closest('.table-wrap')) return;
+          var r = el.getBoundingClientRect();
+          if (r.right > inner + 0.5) offenders.push(el.tagName + '.' + (el.className || '') + ' @' + Math.round(r.right));
+        });
+        var wideTables = 0;
+        d.querySelectorAll('.table-wrap').forEach(function (t) { if (t.scrollWidth > t.clientWidth + 1) wideTables++; });
+        results.push({
+          w: w,
+          innerWindow: inner,
+          docScrollWidth: de.scrollWidth,
+          horizontalOverflow: de.scrollWidth - inner,
+          bodyScrollWidth: d.body.scrollWidth,
+          contentHeight: de.scrollHeight,
+          unlocked: d.getElementById('main-content').style.display,
+          whyGridCols: getComputedStyle(d.querySelector('.why-grid')).gridTemplateColumns,
+          offendersOutsideTableWrap: offenders.slice(0, 8),
+          offenderCount: offenders.length,
+          tablesScrollingInsideWrap: wideTables
+        });
+      } catch (e) { results.push({ w: w, error: String(e) }); }
+      pending--;
+      if (pending === 0) {
+        results.sort(function (a, b) { return b.w - a.w; });
+        document.getElementById('out').textContent = JSON.stringify(results, null, 1);
+      }
+    }, 600);
+  });
+  document.getElementById('row').appendChild(f);
+});
+</script>
+</body>
+</html>
