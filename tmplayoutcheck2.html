@@ -5,7 +5,7 @@
 <pre id="out">measuring...</pre>
 <div class="row" id="row"></div>
 <script>
-var W=[390,360];var S='hotel-run.html';var res=[];var n=W.length;
+var W=[390,360];var S='hotel-run.html?v='+Date.now();var res=[];var n=W.length;
 W.forEach(function(w){var f=document.createElement('iframe');f.style.width=w+'px';f.style.minWidth=w+'px';f.src=S;
 f.addEventListener('load',function(){try{var d=f.contentDocument;d.getElementById('pw-input').value='0220';d.getElementById('login-btn').click();}catch(e){}
 setTimeout(function(){try{var d=f.contentDocument;var de=d.documentElement;var iw=f.contentWindow.innerWidth;var off=[];
