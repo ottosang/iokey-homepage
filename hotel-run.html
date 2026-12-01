@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>제주 호텔 런 10K 사업 제안서 | (주)디앤테크</title>
+<meta name="description" content="제주 호텔 런 10K (Jeju Hotel Run) 사업 제안서 — 호텔에서 출발해 호텔로 돌아오는 피니시, (주)디앤테크">
+<style>
+    :root {
+        --primary: #003366;
+        --primary-2: #0b4f8a;
+        --accent: #4a90e2;
+        --accent-soft: #eaf3fd;
+        --sand: #c9a227;
+        --dark: #121212;
+        --light: #f5f7fa;
+        --ink: #2b3440;
+        --muted: #5b6775;
+        --line: #dbe4ee;
+    }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+        font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+        line-height: 1.8; color: var(--ink); margin: 0; background: var(--light);
+        word-break: keep-all; overflow-wrap: break-word;
+    }
+    img { max-width: 100%; height: auto; }
+    a { color: var(--primary-2); }
+    a:hover { color: var(--accent); }
+
+    /* 1. 보안 접근 페이지 */
+    #pw-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0f1620; color: #fff;
+        display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 99999; overflow-y: auto; }
+    .pw-box { border: 1px solid #2b3947; padding: 44px 40px 34px; text-align: center; border-radius: 16px;
+        background: #16202c; width: 460px; max-width: 90%; box-sizing: border-box; margin: 20px auto; }
+    .pw-kicker { display: inline-block; font-size: 12px; letter-spacing: .22em; color: #8fb8e6; margin-bottom: 14px; }
+    .pw-box h1 { color: #fff; border-bottom: 1px solid #2e3d4d; padding-bottom: 16px; margin: 0 0 18px; font-size: 24px; line-height: 1.45; }
+    .pw-box p { font-size: 16px; margin: 0 0 24px; color: #b8c6d6; }
+    input[type="password"] { padding: 15px; width: 100%; margin-bottom: 18px; border-radius: 10px; border: 2px solid #33475b;
+        box-sizing: border-box; font-size: 18px; color: #000; text-align: center; letter-spacing: .18em; background: #fff; }
+    input[type="password"]:focus { outline: none; border-color: var(--accent); }
+    #login-btn { padding: 15px; width: 100%; background-color: #1f5fa8; color: #fff; border: none; border-radius: 10px;
+        cursor: pointer; font-weight: 700; font-size: 17px; display: block; margin-bottom: 20px; }
+    #login-btn:hover { background-color: #174b86; }
+    .legal-notice { font-size: 12px; color: #93a3b5; margin-top: 20px; text-align: left; border-top: 1px solid #2b3947;
+        padding-top: 15px; line-height: 1.65; word-break: keep-all; }
+
+    /* 2. 본문 */
+    #main-content { display: none; }
+    .content { max-width: 940px; margin: 40px auto 60px; background: #fff; padding: 0 0 56px; border-radius: 20px;
+        box-shadow: 0 12px 50px rgba(16, 38, 66, .10); box-sizing: border-box; overflow: hidden; }
+    .inner { padding: 0 60px; }
+
+    .hero { background: linear-gradient(135deg, #052a4d 0%, #0b4f8a 55%, #2c7ac0 100%); color: #fff; padding: 52px 60px 44px; }
+    .hero .kicker { font-size: 12.5px; letter-spacing: .2em; color: #a9cdf3; margin-bottom: 16px; }
+    .hero h1 { font-size: 34px; line-height: 1.4; margin: 0 0 8px; border: 0; padding: 0; color: #fff; letter-spacing: -.01em; }
+    .hero h1 span { display: block; font-size: 20px; font-weight: 500; color: #d6e8fb; margin-top: 10px; letter-spacing: 0; }
+    .hero-meta { margin-top: 22px; font-size: 14px; color: #cfe3f8; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .chip { font-size: 13px; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.28);
+        border-radius: 999px; padding: 6px 14px; color: #eaf4ff; }
+
+    .content h2 { color: var(--primary); font-size: 23px; line-height: 1.45; margin: 54px 0 18px; padding: 13px 20px;
+        background: #eef6ff; border-radius: 10px; border-left: 5px solid var(--primary); display: flex; align-items: baseline; gap: 10px; }
+    .content h2 .num { font-size: 13px; font-weight: 700; color: #fff; background: var(--primary); border-radius: 6px; padding: 3px 9px; letter-spacing: .02em; }
+    .content h3 { color: var(--primary-2); font-size: 18px; margin: 30px 0 10px; }
+    .content p { margin: 0 0 14px; font-size: 15.5px; }
+    .lead { font-size: 16px; color: #33414f; }
+    .intro-box { background: #f7fbff; border: 1px solid #d9e9f9; border-radius: 14px; padding: 26px 28px; margin: 26px 0 8px; }
+    .intro-box h2 { margin-top: 0; }
+    .intro-box p:last-child { margin-bottom: 0; }
+
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 20px 0; }
+    table { width: 100%; border-collapse: collapse; background: #fff; margin: 0; }
+    th, td { border: 1px solid var(--line); padding: 13px 15px; text-align: left; vertical-align: top; font-size: 14.5px; }
+    th { background: #f2f7fd; font-weight: 700; color: var(--primary); white-space: nowrap; }
+    td.k { background: #fafcfe; font-weight: 700; color: var(--primary); width: 26%; }
+    td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    tr.sum td { background: #eef6ff; font-weight: 700; color: var(--primary); }
+    .table-wrap.wide table { min-width: 660px; }
+
+    ul { padding-left: 22px; margin: 0 0 14px; }
+    li { margin-bottom: 7px; font-size: 15px; }
+    li b, li strong { color: var(--primary); }
+
+    .cap-list { list-style: none; padding: 0; margin: 18px 0 6px; display: grid; gap: 10px; }
+    .cap-list li { margin: 0; background: #fafcff; border: 1px solid #e3edf8; border-left: 3px solid var(--accent);
+        border-radius: 8px; padding: 13px 16px; font-size: 14.6px; line-height: 1.75; }
+    .cap-list li b { display: block; color: var(--primary); margin-bottom: 2px; }
+
+    /* 전략 카드 */
+    .strategy { border: 1px solid var(--line); border-radius: 14px; margin: 22px 0; overflow: hidden; background: #fff; }
+    .strategy-head { padding: 18px 22px 16px; background: #f6faff; border-bottom: 1px solid var(--line); display: flex; gap: 14px; align-items: flex-start; }
+    .strategy-no { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: var(--primary); color: #fff;
+        font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+    .strategy-head h3 { margin: 2px 0 0; font-size: 18px; line-height: 1.45; color: var(--primary); }
+    .strategy-head .sub { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+    .strategy-body { padding: 6px 22px 18px; }
+    .label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #5f7fa0; margin: 18px 0 8px; }
+    .label::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 7px; vertical-align: 1px; }
+    .effect { list-style: none; padding: 0; margin: 0 0 4px; }
+    .effect li { position: relative; padding-left: 24px; margin-bottom: 6px; font-size: 14.8px; color: #2f3d4c; }
+    .effect li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--accent); font-weight: 700; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 700; color: #1c5fa8; background: var(--accent-soft);
+        border: 1px solid #cfe4fa; border-radius: 999px; padding: 3px 11px; margin: 0 0 10px; }
+    .badge.sand { color: #7a5c00; background: #fdf6e0; border-color: #f0e0aa; }
+
+    /* 기대 효과 카드 */
+    .effect-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 22px 0 6px; }
+    .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 22px 0 6px; }
+    .effect-card { background: #f7fbff; border: 1px solid #d9e9f9; border-top: 4px solid var(--accent); border-radius: 12px; padding: 20px 20px 16px; }
+    .effect-card .tag { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; color: #1c5fa8; }
+    .effect-card h4 { margin: 8px 0 10px; font-size: 16.5px; line-height: 1.45; color: var(--primary); }
+    .effect-card p { margin: 0; font-size: 14.3px; color: #44515f; line-height: 1.72; }
+
+    .note { background: #fdfaf0; border-left: 4px solid var(--sand); padding: 12px 16px; margin: 16px 0; font-size: 14.5px; color: #55504a; border-radius: 0 8px 8px 0; }
+    .note b { color: #7a5c00; }
+
+    .toc { margin: 28px 0 8px; border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; background: #fbfdff; }
+    .toc h2 { margin: 0 0 12px !important; font-size: 15px !important; background: none !important; border: 0 !important; padding: 0 !important; color: var(--primary-2) !important; letter-spacing: .04em; }
+    .toc ol { margin: 0; padding-left: 20px; }
+    .toc li { margin-bottom: 6px; font-size: 14.6px; }
+    .toc a { text-decoration: none; color: #2c4a68; border-bottom: 1px solid #d5e4f2; }
+    .toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .contact { border: 1px solid var(--line); border-radius: 14px; padding: 26px 28px; background: #f9fcff; margin: 24px 0 0; }
+    .contact p { margin: 0 0 8px; font-size: 15px; }
+    .contact p:last-child { margin-bottom: 0; }
+
+    footer.doc-foot { margin: 50px 60px 0; padding-top: 22px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+    footer.doc-foot b { color: var(--primary); }
+    footer.doc-foot .fine { font-size: 12px; color: #8a95a1; margin-top: 10px; line-height: 1.7; }
+
+    /* 3. 모바일 */
+    @media (max-width: 760px) {
+        body { line-height: 1.75; }
+        #pw-screen { padding: 24px 0; justify-content: flex-start; }
+        .pw-box { padding: 30px 22px 26px; max-width: calc(100% - 32px); }
+        .pw-box h1 { font-size: 19px; padding-bottom: 13px; margin-bottom: 14px; }
+        .pw-box p { font-size: 14.5px; margin-bottom: 18px; }
+        input[type="password"] { padding: 13px; font-size: 16px; margin-bottom: 14px; }
+        #login-btn { padding: 14px; font-size: 16px; margin-bottom: 16px; }
+        .legal-notice { font-size: 11px; }
+        .content { margin: 0; border-radius: 0; box-shadow: none; max-width: 100%; padding-bottom: 40px; }
+        .hero { padding: 34px 20px 30px; }
+        .hero .kicker { font-size: 11px; letter-spacing: .16em; margin-bottom: 12px; }
+        .hero h1 { font-size: 23px; }
+        .hero h1 span { font-size: 15px; margin-top: 8px; }
+        .hero-meta { font-size: 12.5px; margin-top: 16px; }
+        .chips { gap: 6px; margin-top: 14px; }
+        .chip { font-size: 11.5px; padding: 5px 10px; }
+        .inner { padding: 0 18px; }
+        .content h2 { font-size: 17.5px; margin: 34px 0 14px; padding: 11px 14px; border-left-width: 4px; gap: 8px; }
+        .content h2 .num { font-size: 11.5px; padding: 2px 7px; }
+        .content h3 { font-size: 16px; margin: 22px 0 8px; }
+        .content p { font-size: 14.8px; }
+        .lead { font-size: 15px; }
+        .intro-box { padding: 18px 16px; }
+        .toc { padding: 16px 16px; }
+        .toc li { font-size: 13.8px; }
+        table { font-size: 13.5px; }
+        th, td { padding: 9px 10px; }
+        td.k { width: 30%; }
+        .table-wrap { margin: 16px 0; }
+        ul { padding-left: 18px; }
+        li { font-size: 14.3px; }
+        .cap-list li { padding: 12px 13px; font-size: 13.9px; }
+        .strategy { margin: 16px 0; border-radius: 12px; }
+        .strategy-head { padding: 15px 15px 13px; gap: 10px; }
+        .strategy-no { width: 28px; height: 28px; font-size: 13px; }
+        .strategy-head h3 { font-size: 16px; }
+        .strategy-head .sub { font-size: 12px; }
+        .strategy-body { padding: 4px 15px 16px; }
+        .label { font-size: 11.5px; margin: 16px 0 7px; }
+        .effect li { font-size: 14px; padding-left: 21px; }
+        .effect-grid { grid-template-columns: 1fr; gap: 12px; }
+        .why-grid { grid-template-columns: 1fr; gap: 12px; }
+        .effect-card { padding: 17px 16px 14px; }
+        .effect-card h4 { font-size: 15.5px; }
+        .effect-card p { font-size: 14px; }
+        .contact { padding: 18px 16px; }
+        .contact p { font-size: 14.3px; }
+        footer.doc-foot { margin: 36px 18px 0; }
+    }
+    @media (max-width: 400px) {
+        .hero h1 { font-size: 21px; }
+        .content h2 { font-size: 16.5px; padding: 10px 12px; }
+        .strategy-head h3 { font-size: 15.3px; }
+        table { font-size: 12.8px; }
+        th, td { padding: 8px; }
+    }
+</style>
+</head>
+<body>
+
+<div id="pw-screen">
+    <div class="pw-box">
+        <span class="pw-kicker">JEJU HOTEL RUN 10K</span>
+        <h1>제주 호텔 런 10K<br>사업 제안서</h1>
+        <p>문서 열람을 위해 비밀번호를 입력해 주세요.</p>
+
+        <label for="pw-input" style="position:absolute;left:-9999px;">비밀번호</label>
+        <input type="password" id="pw-input" placeholder="비밀번호" autocomplete="off">
+        <button id="login-btn">문서 접근</button>
+
+        <div class="legal-notice">
+            [법적 고지]<br>
+            본 제안서의 모든 기획 내용, 운영 구조 및 사업 모델은 (주)디앤테크의 지적 자산입니다.
+            승인되지 않은 복제, 배포 및 공유를 엄격히 금지하며, 위반 시 관련 법령에 의거하여 처벌받을 수 있습니다.
+        </div>
+    </div>
+</div>
+
+<div id="main-content">
+<div class="content">
+
+    <div class="hero">
+        <div class="kicker">JEJU HOTEL RUN 10K · BUSINESS PROPOSAL</div>
+        <h1>제주 호텔 런 10K<span>호텔에서 출발해 호텔로 돌아오는 피니시</span></h1>
+        <div class="hero-meta">기획 및 운영 · (주)디앤테크 &nbsp;|&nbsp; 제주 서귀포시 성산읍 · 성산국민체육센터 400m 트랙 &amp; 호텔</div>
+        <div class="chips">
+            <span class="chip">10K · 25랩</span>
+            <span class="chip">참가 정원 400명</span>
+            <span class="chip">호텔↔트랙 약 1.5km</span>
+            <span class="chip">04:30 ~ 09:00</span>
+        </div>
+    </div>
+
+    <div class="inner">
+
+    <div class="intro-box">
+        <h2><span class="num">개요</span>한 줄 정의</h2>
+        <p class="lead">호텔에서 출발해 성산국민체육센터 400m 트랙에서 10K를 채우고, 다시 호텔로 돌아와 피니시하는 러닝 이벤트입니다.</p>
+        <p>출발점과 결승점이 모두 호텔입니다. 숙박·식음·시상식·뒤풀이·주차·화장실이 한 건물 안에서 해결되고, 트랙에는 LED 페이서와 계측, 안전 인력만 올리면 됩니다. 대회를 위해 도시를 막는 대신, 호텔 하나를 대회의 거점으로 쓰는 방식입니다.</p>
+    </div>
+
+    <div class="toc">
+        <h2>목차</h2>
+        <ol>
+            <li><a href="#overview">행사 개요</a></li>
+            <li><a href="#why">왜 호텔 런인가 — 핵심 차별점</a></li>
+            <li><a href="#timeline">행사 타임라인</a></li>
+            <li><a href="#products">상품 구조 3종</a></li>
+            <li><a href="#pl">호텔 런 패키지 손익 요약</a></li>
+            <li><a href="#daytime">낮 시간대 옵션 패키지</a></li>
+            <li><a href="#expand">확장 방향</a></li>
+            <li><a href="#contact">문의</a></li>
+        </ol>
+    </div>
+
+    <h2 id="overview"><span class="num">01</span>행사 개요</h2>
+    <div class="table-wrap">
+    <table>
+        <tr><th style="width:26%;">구분</th><th>내용</th></tr>
+        <tr><td class="k">행사명</td><td><b>제주 호텔 런 10K</b> (Jeju Hotel Run)</td></tr>
+        <tr><td class="k">성격</td><td>호텔을 출발·피니시 거점으로 하는 10K 러닝 이벤트</td></tr>
+        <tr><td class="k">코스</td><td>호텔 앞 광장 스타트 → 트랙 이동(약 1.5km) → 성산국민체육센터 400m 트랙 25랩(10K) → 호텔 복귀 → 호텔 앞 피니시</td></tr>
+        <tr><td class="k">참가 정원</td><td>400명 (2인 1실 기준 200실로 전원 수용)</td></tr>
+        <tr><td class="k">운영 시간</td><td>04:30 조식 오픈 ~ 09:00 시상식·뒤풀이</td></tr>
+        <tr><td class="k">기획·운영</td><td>(주)디앤테크 — 장소·설치·계측·호텔·연회장 운영 / 러너블 — 기획·모집·현장 운영 (공동 기획·운영)</td></tr>
+        <tr><td class="k">계측</td><td>DATAC(RFID 계측) — 트랙 안테나와 호텔 피니시 안테나 2지점</td></tr>
+    </table>
+    </div>
+
+    <h2 id="why"><span class="num">02</span>왜 호텔 런인가 — 핵심 차별점</h2>
+    <p>기존 도심 마라톤이 감당해야 하는 비용을 구조적으로 없앤 대회입니다. 통제 구간, 참가자 이동, 시상과 뒤풀이, 동반 가족의 대기 — 이 네 가지가 한 지점으로 모입니다.</p>
+
+    <div class="why-grid">
+        <div class="effect-card">
+            <span class="tag">DIFFERENCE 01</span>
+            <h4>통제 구간이 약 1.5km로 짧습니다</h4>
+            <p>호텔과 트랙 사이 약 1.5km만 통제하면 됩니다. 도심 도로를 수 킬로미터 막지 않으므로 교통 통제 규모와 주민 불편이 최소화되고, 허가·안전 관리 부담도 그만큼 줄어듭니다.</p>
+        </div>
+        <div class="effect-card">
+            <span class="tag">DIFFERENCE 02</span>
+            <h4>트랙에서 거리를 채우고 호텔로 복귀합니다</h4>
+            <p>400m 트랙 25랩으로 정확히 10K를 채운 뒤, 마지막 구간을 호텔까지 이어 달려 피니시합니다. 랩 기록과 최종 피니시 기록을 트랙 안테나와 호텔 피니시 안테나 두 지점에서 계측합니다.</p>
+        </div>
+        <div class="effect-card">
+            <span class="tag">DIFFERENCE 03</span>
+            <h4>시상식·뒤풀이·숙박·식음·주차가 한 곳에서</h4>
+            <p>시상식과 뒤풀이, 숙박, 조식, 식음, 주차, 화장실, 짐 보관이 호텔 한 곳에서 모두 해결됩니다. 참가자는 이동 없이 대회 전후를 같은 건물에서 보냅니다.</p>
+        </div>
+        <div class="effect-card">
+            <span class="tag">DIFFERENCE 04</span>
+            <h4>동반 가족이 호텔 앞에서 맞이합니다</h4>
+            <p>동반 가족은 호텔 앞에서 기다리다 결승선을 통과하는 가족을 바로 맞이할 수 있습니다. 경기 중 할 일이 없는 동반자에게도 하루의 목적이 생깁니다.</p>
+        </div>
+    </div>
+
+    <h2 id="timeline"><span class="num">03</span>행사 타임라인</h2>
+    <div class="table-wrap">
+    <table>
+        <tr><th style="width:18%;">시각</th><th>내용</th></tr>
+        <tr><td class="k">04:30</td><td>호텔 조식 오픈 — 러너용 뷔페와 조식 박스 병행</td></tr>
+        <tr><td class="k">05:10</td><td>호텔 앞 광장 집결 · 단체 워밍업 (짐은 호텔 보관소에 맡김)</td></tr>
+        <tr><td class="k">05:30</td><td><b>호텔 스타트</b> → 성산국민체육센터 트랙으로 이동 (도보 워밍업 조깅 또는 셔틀, 약 1.5km)</td></tr>
+        <tr><td class="k">05:40</td><td>트랙 입장·정렬, LED 페이서 점등</td></tr>
+        <tr><td class="k">06:00~</td><td>트랙 25랩(10K) 레이스 — DATAC 계측으로 랩·구간 기록</td></tr>
+        <tr><td class="k">07:20</td><td>마지막 랩을 마치고 호텔로 복귀 주행</td></tr>
+        <tr><td class="k">07:40</td><td><b>호텔 앞 피니시 라인</b> — 마지막 구간을 호텔까지 이어서 기록</td></tr>
+        <tr><td class="k">09:00</td><td>호텔 연회장 시상식 · 조식 · 뒤풀이</td></tr>
+    </table>
+    </div>
+    <div class="note">계측은 두 지점에서 이뤄집니다. <b>트랙 안테나</b>가 랩을 검지하고, <b>호텔 피니시 안테나</b>가 최종 기록을 잡습니다. 피니시 구간은 트랙 랩과 별도로 산출하며, LED 페이서에는 마지막 1km부터 호텔 방향 표시를 띄웁니다.</div>
+
+    <h2 id="products"><span class="num">04</span>상품 구조 3종</h2>
+    <p>호텔·트랙·계측을 어떤 형태로 제공할지에 따라 세 가지 계약 구조가 있습니다. 계약 형태가 다르므로 계약서도 각각 따로 작성합니다.</p>
+
+    <div class="strategy">
+        <div class="strategy-head">
+            <div class="strategy-no">A</div>
+            <h3>상설 설치형 <span class="sub">납품·시공 + 유지보수</span></h3>
+        </div>
+        <div class="strategy-body">
+            <p>호텔·리조트 산책로에 LED 러닝 페이서를 상설로 설치해 납품하고, 이후 유지보수를 연 단위로 맡는 방식입니다. 대회가 없는 날에도 시설 자산으로 남습니다.</p>
+            <span class="label">기준 견적</span>
+            <div class="table-wrap">
+            <table>
+                <tr><th>구분</th><th class="num">금액</th></tr>
+                <tr><td>한화리조트 설악 쏘라노 호수공원 산책로 700m 환형 기준 — 설치 일회성</td><td class="num">16,340,000원</td></tr>
+                <tr><td>연 유지보수 (정기 점검 4회·부품·출동)</td><td class="num">2,400,000원 / 년</td></tr>
+                <tr><td>400m 트랙 환산 (추정)</td><td class="num">약 11,150,000원</td></tr>
+                <tr><td>400m 트랙 환산 연 유지보수 (추정)</td><td class="num">약 1,600,000원 / 년</td></tr>
+            </table>
+            </div>
+            <span class="label">포함 범위</span>
+            <ul>
+                <li>LED 스트링 본체·분기 배선 자재·제어 장비(픽셀 컨트롤러·상시 재생 플레이어)</li>
+                <li>배터리 전원부와 충전기, 포설·시공, 시운전·연출 세팅(패턴·정각 점멸·호흡 모드·야간 밝기 튜닝)</li>
+                <li>운송·하역, 연 단위 유지보수</li>
+                <li>옵션: 옥상 라이브 카메라 + AI 점등 감시, 구간 확장(m당)</li>
+            </ul>
+            <p style="font-size:14px;color:#5b6775;margin-bottom:0;">전원은 배터리(충전지) 방식으로, 전기 인입·배전 공사는 포함하지 않습니다.</p>
+        </div>
+    </div>
+
+    <div class="strategy">
+        <div class="strategy-head">
+            <div class="strategy-no">B</div>
+            <h3>행사 운영형 <span class="sub">턴키 대행 · 1회 기준</span></h3>
+        </div>
+        <div class="strategy-body">
+            <p>장비만 빌려드리는 임대가 아니라, 설치·연출·현장 운영까지 (주)디앤테크가 맡는 턴키 대행입니다. 바람·비, 배터리 교체, 연출 수정 같은 현장 변수를 저희가 떠안습니다.</p>
+            <span class="label">기준 견적 — 400m 트랙 전 구간, 1회</span>
+            <div class="table-wrap">
+            <table>
+                <tr><th>구분</th><th class="num">금액</th></tr>
+                <tr><td>1회 행사 (설치 1일 + 운영 1일 + 철수 1일)</td><td class="num">7,320,000원</td></tr>
+                <tr><td>시즌 계약 — 연 2회 이상 15% 할인</td><td class="num">회당 6,222,000원</td></tr>
+                <tr><td>시즌 계약 — 연 3회 이상 20% 할인</td><td class="num">회당 5,856,000원</td></tr>
+            </table>
+            </div>
+            <span class="label">저희가 책임지는 범위</span>
+            <ul class="effect">
+                <li>설치·철수, 연출 세팅, 행사 중 상주 운영</li>
+                <li>배터리 교체, 장애 1차 대응</li>
+            </ul>
+            <span class="label">주최 측 몫</span>
+            <ul class="effect">
+                <li>참가 접수, 안전 요원·의무실, 트랙 사용 허가</li>
+            </ul>
+            <p style="font-size:14px;color:#5b6775;margin-bottom:0;">주요 구간 100~200m만 연출하는 축소 구성도 가능하며, 범위에 따라 금액이 조정됩니다. 제주 외 지역은 운송·하역 조건이 달라집니다.</p>
+        </div>
+    </div>
+
+    <div class="strategy">
+        <div class="strategy-head">
+            <div class="strategy-no">C</div>
+            <h3>공동 기획·운영형 <span class="sub">수익 배분</span></h3>
+        </div>
+        <div class="strategy-body">
+            <p>행사 전체를 공동으로 기획·운영하고 수익을 배분하는 방식입니다. 호텔 객실·패키지·연회장·뒤풀이까지 (주)디앤테크가 준비·운영하고, 러너블이 기획·모집·현장 운영을 맡습니다.</p>
+            <span class="label">역할 분담</span>
+            <div class="table-wrap">
+            <table>
+                <tr><th style="width:22%;">구분</th><th>역할</th></tr>
+                <tr><td class="k">(주)디앤테크</td><td>장소·제품·설치·계측(DATAC)·호텔·연회장 운영</td></tr>
+                <tr><td class="k">러너블</td><td>기획·모집·현장 운영</td></tr>
+                <tr><td class="k">배분</td><td>순이익 기준 60 : 40 (디앤테크 : 러너블)</td></tr>
+            </table>
+            </div>
+            <p style="font-size:14px;color:#5b6775;margin-bottom:0;">계측(DATAC)은 (주)디앤테크가 직접 개발해 LED 페이서와 한 몸으로 운영합니다. RFID 태그로 통과 시각을 검지해 랩·구간 기록을 산출하고, 그 기록을 곧바로 LED 연출(랩 표시·페이스 그룹 색상)로 이어 붙입니다.</p>
+        </div>
+    </div>
+
+    <div class="note">모든 금액은 <b>부가세 별도</b>이며, 2026년 12월 기준 <b>추정치</b>입니다. 실견적 시 변동될 수 있고, 최종 금액은 협의로 확정합니다.</div>
+
+    <h2 id="pl"><span class="num">05</span>C — 호텔 런 패키지 손익 요약</h2>
+    <p>참가 정원 400명, <b>2인 1실</b> 기준입니다. 코델리아 200실을 2인 1실로 쓰면 400명이 전원 수용됩니다.</p>
+
+    <div class="cap-list">
+        <li><b>객실 패키지 단가</b>1실 100,000원 = 객실 40,000원 + 러너 패키지 30,000원 × 2인 → <b>1인 50,000원</b></li>
+        <li><b>1인 1실 희망자</b>추가금을 내고 혼자 사용합니다. 참가 신청 시 선택받아 배정합니다.</li>
+        <li><b>참가비와 별도</b>참가비(1인 50,000원)는 호텔 패키지와 <b>별개 항목</b>입니다. 숙박을 원하지 않는 참가자는 참가비만 냅니다.</li>
+    </div>
+
+    <h3>5.1 수입</h3>
+    <div class="table-wrap">
+    <table>
+        <tr><th style="width:34%;">항목</th><th>산정 기준</th><th class="num">금액</th></tr>
+        <tr><td class="k">참가비</td><td>400명 × 50,000원</td><td class="num">20,000,000</td></tr>
+        <tr><td class="k">후원</td><td>타이틀 1곳 + 부스 3곳</td><td class="num">3,000,000</td></tr>
+        <tr><td class="k">호텔 패키지</td><td>200실 × 100,000원 (2인 1실)</td><td class="num">20,000,000</td></tr>
+        <tr><td class="k">지자체 지원금</td><td>제주도·서귀포시 관광 활성화 — <b>신청액, 미확정</b></td><td class="num">5,000,000</td></tr>
+        <tr><td class="k">부스·EXPO 참가비</td><td>브랜드 부스 6곳 × 300,000원</td><td class="num">1,800,000</td></tr>
+        <tr><td class="k">굿즈·기록 패키지</td><td>400명 × 8,000원 (메달·기록 사진·영상)</td><td class="num">3,200,000</td></tr>
+        <tr class="sum"><td>총수입</td><td></td><td class="num">53,000,000</td></tr>
+    </table>
+    </div>
+
+    <h3>5.2 지출</h3>
+    <div class="table-wrap">
+    <table>
+        <tr><th style="width:34%;">항목</th><th>내용</th><th class="num">금액</th></tr>
+        <tr><td class="k">트랙 사용</td><td>야간 4시간 1일 (지자체 공동 주최 시 면제 가능)</td><td class="num">60,000</td></tr>
+        <tr><td class="k">트랙 설치·철수</td><td>400m, 4명 × 2일</td><td class="num">2,240,000</td></tr>
+        <tr><td class="k">LED 장비 사용</td><td>자체 장비 감가·소모품</td><td class="num">1,500,000</td></tr>
+        <tr><td class="k">운영 인력</td><td>12명 × 1일 — 진행·안내·시상·야간 운영</td><td class="num">3,000,000</td></tr>
+        <tr><td class="k">DATAC 계측·기록</td><td>RFID 태그 400개, 안테나·수신기, 계측 운영 인력</td><td class="num">2,500,000</td></tr>
+        <tr><td class="k">안전·의무실·보험</td><td>행사 배상책임 포함</td><td class="num">1,500,000</td></tr>
+        <tr><td class="k">호텔 연회장·뒤풀이</td><td>시상식·파티·우천 대체 — 연회장·식음·세팅</td><td class="num">3,000,000</td></tr>
+        <tr><td class="k">홍보·모집</td><td>러너블 채널 중심 + 온라인 광고</td><td class="num">4,000,000</td></tr>
+        <tr><td class="k">호텔 객실·러너 패키지</td><td>200실 객실비 + 참가자 400명 러너 패키지 비용</td><td class="num">18,000,000</td></tr>
+        <tr><td class="k">셔틀·이동 지원</td><td>대형 버스 2대 × 왕복 2회 (호텔↔트랙, 인근 숙소 경유)</td><td class="num">600,000</td></tr>
+        <tr class="sum"><td>총지출</td><td></td><td class="num">36,400,000</td></tr>
+    </table>
+    </div>
+
+    <h3>5.3 손익과 배분</h3>
+    <div class="table-wrap">
+    <table>
+        <tr><th style="width:34%;">구분</th><th>기준</th><th class="num">금액</th></tr>
+        <tr><td class="k">순이익</td><td>총수입 − 총지출</td><td class="num">16,600,000</td></tr>
+        <tr><td class="k">(주)디앤테크 60%</td><td>순이익 배분</td><td class="num">9,960,000</td></tr>
+        <tr><td class="k">러너블 40%</td><td>순이익 배분</td><td class="num">6,640,000</td></tr>
+    </table>
+    </div>
+
+    <div class="note">
+        지자체 지원금 5,000,000원은 <b>신청액이며 수령이 확정되지 않았습니다.</b> 지원금을 제외하고 계산하면 순이익은 11,600,000원입니다.
+        전체 금액은 가정에 따른 추정치이므로, 실제 모집 결과와 견적으로 다시 산정합니다.
+    </div>
+
+    <h3>5.4 러너 전용 객실 패키지 구성</h3>
+    <p>객실 1실당 30,000원의 패키지가 방마다 세팅되어 제공됩니다. 1인 1실 배정을 원하는 참가자는 추가금을 냅니다.</p>
+    <div class="table-wrap">
+    <table>
+        <tr><th style="width:26%;">구분</th><th>내용</th></tr>
+        <tr><td class="k">웰컴 키트</td><td>생수·스포츠 타월·용품 파우치·응원 카드·코스 안내</td></tr>
+        <tr><td class="k">회복 서비스</td><td>폼롤러·마사지건 대여, 아이싱 팩, 테이핑(전문가 상주·예약제)</td></tr>
+        <tr><td class="k">이른 조식</td><td>05:00~ 조식 또는 러너 조식 박스(바나나·에너지바·이온음료)</td></tr>
+        <tr><td class="k">편의</td><td>젖은 옷 건조·세팅, 늦은 체크아웃(14:00), 러닝화 보관</td></tr>
+    </table>
+    </div>
+    <p style="font-size:14px;color:#5b6775;">테이핑·마사지는 근막 이완과 테이프 부착 보조까지이며, 치료 행위는 하지 않습니다.</p>
+
+    <h2 id="daytime"><span class="num">06</span>낮 시간대 옵션 패키지 (D)</h2>
+    <p>09시 시상식이 끝나면 오후가 비어 있습니다. 이 시간을 별도 상품으로 채웁니다. 모두 <b>별도 판매</b>이며 위 손익 합계에는 넣지 않았습니다.</p>
+    <div class="table-wrap wide">
+    <table>
+        <tr><th style="width:22%;">옵션</th><th>내용</th><th class="num">판매가</th><th class="num">예상 판매</th><th class="num">예상 수입</th></tr>
+        <tr><td class="k">D-1 레이트 체크아웃 + 낮잠 회복</td><td>체크아웃 11시 → 15시, 방에서 쉬기</td><td class="num">30,000원 / 실</td><td class="num">100실</td><td class="num">3,000,000</td></tr>
+        <tr><td class="k">D-2 스파·스트레칭 회복반</td><td>사우나·온수풀 2시간 + 폼롤링·테이핑 30분 (8명 단위)</td><td class="num">25,000원 / 인</td><td class="num">150명</td><td class="num">3,750,000</td></tr>
+        <tr><td class="k">D-3 비러너 동반자 반나절 투어</td><td>성산일출봉·섭지코지·우도 반나절 셔틀 투어 (자유 일정)</td><td class="num">35,000원 / 인</td><td class="num">100명</td><td class="num">3,500,000</td></tr>
+        <tr><td class="k">D-4 호텔 카페·브런치 쿠폰</td><td>호텔 카페 테이블오더(iOrder) 연동, 낮 시간 사용</td><td class="num">15,000원</td><td class="num">150장</td><td class="num">2,250,000</td></tr>
+        <tr><td class="k">D-5 러닝 클리닉</td><td>부상 예방·자세 교정 강좌 1시간 (강사 협의)</td><td class="num">20,000원 / 인</td><td class="num">60명</td><td class="num">1,200,000</td></tr>
+        <tr class="sum"><td>합계</td><td></td><td></td><td></td><td class="num">13,700,000</td></tr>
+    </table>
+    </div>
+    <ul>
+        <li><b>2인 1실 구조와 맞물립니다.</b> 400명 가운데 상당수가 동반자일 수 있고, 동반자는 경기 중 할 일이 없습니다. 그래서 D-3이 가장 잘 팔릴 것으로 봅니다.</li>
+        <li>D-2·D-4는 호텔 안에서 소비가 도는 상품입니다. D-4는 테이블오더(iOrder)를 실제로 쓰는 자리라 호텔 측에 제품 시연도 됩니다.</li>
+        <li>운영 인력은 D-2와 D-5에만 필요하고, D-1·D-3·D-4는 프런트에서 처리합니다. 대회 다음 날 낮이라 인력을 새로 묶지 않는 구성입니다.</li>
+        <li>판매가와 예상 판매량은 모두 가정치입니다. 실제 모집은 참가 신청 시 옵션을 함께 받아 선착순으로 받습니다.</li>
+    </ul>
+
+    <h2 id="expand"><span class="num">07</span>확장 방향</h2>
+    <div class="why-grid">
+        <div class="effect-card">
+            <span class="tag">STEP 01</span>
+            <h4>1박 / 2박 선택형</h4>
+            <p>숙박을 강제하지 않습니다. 1박으로 참가하고 싶은 사람, 하루 더 머물며 쉬고 싶은 사람을 나눠 받습니다. 2박을 강제하면 참가 문턱이 높아지고, 선택형이면 오히려 D 옵션 판매가 늘어납니다.</p>
+        </div>
+        <div class="effect-card">
+            <span class="tag">STEP 02</span>
+            <h4>코델리아 상설 정기전</h4>
+            <p>한 번의 대회로 끝내지 않고 월 1회 정기런과 연간 계약으로 묶습니다. 트랙에 LED를 상설 설치(A형)해 두면 정기전마다 설치·철수 비용이 들지 않습니다.</p>
+        </div>
+        <div class="effect-card">
+            <span class="tag">STEP 03</span>
+            <h4>여행 + 러닝 결합 상품</h4>
+            <p>참가비·모집은 러너블이, 숙박·이동·투어는 디앤테크가 맡는 구조입니다. 각자의 강점만 가져가고, 참가자는 한 번에 예약합니다.</p>
+        </div>
+        <div class="effect-card">
+            <span class="tag">STEP 04</span>
+            <h4>다른 호텔·지역으로 확장</h4>
+            <p>같은 방식을 다른 호텔과 지역에 그대로 옮깁니다. 호텔 옆에 트랙이나 산책로가 있는 곳이면 어디든 성립하며, 이름도 지역명만 바꿔 씁니다.</p>
+        </div>
+    </div>
+
+    <h2 id="contact"><span class="num">08</span>문의</h2>
+    <div class="contact">
+        <p><b>(주)디앤테크</b> — <a href="https://www.iokey.kr" target="_blank" rel="noopener">www.iokey.kr</a></p>
+        <p>제주 호텔 런 10K의 일정, 금액, 운영 범위는 모두 협의 사항입니다. 위 금액은 추정치이므로, 확정 전에 실견적으로 다시 산정해 드립니다.</p>
+    </div>
+
+    </div><!-- /.inner -->
+
+    <footer class="doc-foot">
+        <b>제주 호텔 런 10K (Jeju Hotel Run)</b> 사업 제안서 · 기획 및 운영 <b>(주)디앤테크</b> · <a href="https://www.iokey.kr" target="_blank" rel="noopener">www.iokey.kr</a>
+        <div class="fine">본 제안서의 모든 기획 내용, 운영 구조 및 사업 모델은 (주)디앤테크의 지적 자산입니다. 승인되지 않은 복제, 배포 및 공유를 엄격히 금지합니다.</div>
+    </footer>
+
+</div><!-- /.content -->
+</div><!-- /#main-content -->
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var loginBtn = document.getElementById('login-btn');
+        var pwInput = document.getElementById('pw-input');
+        var pwScreen = document.getElementById('pw-screen');
+        var mainContent = document.getElementById('main-content');
+
+        function performLogin() {
+            var password = pwInput.value.trim();
+            var validPasswords = ['0220'];
+            if (validPasswords.indexOf(password) !== -1) {
+                pwScreen.style.display = 'none';
+                mainContent.style.display = 'block';
+                window.scrollTo(0, 0);
+                document.body.style.overflow = '';
+            } else {
+                alert('비밀번호가 일치하지 않습니다.');
+                pwInput.value = '';
+                pwInput.focus();
+            }
+        }
+
+        if (loginBtn) { loginBtn.addEventListener('click', performLogin); }
+
+        if (pwInput) {
+            pwInput.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter' || e.keyCode === 13) { performLogin(); }
+            });
+        }
+    });
+</script>
+</body>
+</html>
