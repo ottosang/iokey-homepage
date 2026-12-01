@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><title>layout check (temp)</title>
+<style>body{font-family:sans-serif;margin:0;padding:8px;background:#eee}pre{background:#111;color:#6f6;padding:10px;font-size:12px;white-space:pre-wrap}.row{display:flex;gap:8px;overflow:hidden}iframe{border:1px solid #888;height:800px;background:#fff;flex:0 0 auto}</style>
+</head><body>
+<pre id="out">measuring...</pre>
+<div class="row" id="row"></div>
+<script>
+var W=[390,360];var S='hotel-run.html';var res=[];var n=W.length;
+W.forEach(function(w){var f=document.createElement('iframe');f.style.width=w+'px';f.style.minWidth=w+'px';f.src=S;
+f.addEventListener('load',function(){try{var d=f.contentDocument;d.getElementById('pw-input').value='0220';d.getElementById('login-btn').click();}catch(e){}
+setTimeout(function(){try{var d=f.contentDocument;var de=d.documentElement;var iw=f.contentWindow.innerWidth;var off=[];
+d.querySelectorAll('.content *').forEach(function(el){if(el.closest('.table-wrap'))return;var r=el.getBoundingClientRect();if(r.right>iw+0.5)off.push(el.tagName+'@'+Math.round(r.right));});
+res.push({w:w,inner:iw,scroll:de.scrollWidth,overflow:de.scrollWidth-iw,offenders:off.length,first:off.slice(0,5),height:de.scrollHeight});}catch(e){res.push({w:w,err:String(e)})}
+n--;if(!n){res.sort(function(a,b){return b.w-a.w});document.getElementById('out').textContent=JSON.stringify(res);}},500);});
+document.getElementById('row').appendChild(f);});
+</script></body></html>
