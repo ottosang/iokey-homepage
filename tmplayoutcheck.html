@@ -8,14 +8,14 @@
   body { font-family: sans-serif; margin: 0; padding: 16px; background: #eee; }
   pre { background: #111; color: #6f6; padding: 12px; font-size: 13px; white-space: pre-wrap; }
   .row { display: flex; gap: 12px; align-items: flex-start; overflow: hidden; }
-  iframe { border: 1px solid #888; height: 900px; background: #fff; }
+  iframe { border: 1px solid #888; height: 900px; background: #fff; flex: 0 0 auto; }
 </style>
 </head>
 <body>
 <pre id="out">measuring...</pre>
 <div class="row" id="row"></div>
 <script>
-var WIDTHS = [1920, 390, 360, 320];
+var WIDTHS = [390, 360, 320];
 var SRC = 'hotel-run.html';
 var results = [];
 var pending = WIDTHS.length;
@@ -24,6 +24,8 @@ WIDTHS.forEach(function (w) {
   var f = document.createElement('iframe');
   f.width = w;
   f.style.width = w + 'px';
+  f.style.minWidth = w + 'px';
+  f.style.flex = '0 0 ' + w + 'px';
   f.src = SRC;
   f.addEventListener('load', function () {
     try {
