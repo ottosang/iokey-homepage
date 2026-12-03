@@ -99,6 +99,13 @@
     .note { background: #fdfaf0; border-left: 4px solid var(--sand); padding: 12px 16px; margin: 16px 0; font-size: 14.5px; color: #55504a; border-radius: 0 8px 8px 0; }
     .note b { color: #7a5c00; }
 
+    /* 현장 연출 이미지 (3.1) */
+    .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 22px 0 10px; }
+    .photo-card { margin: 0; background: #fafcff; border: 1px solid #e3edf8; border-radius: 12px; overflow: hidden; }
+    .photo-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #e9f1fa; }
+    .photo-card figcaption { padding: 12px 14px 14px; font-size: 13.8px; line-height: 1.7; color: #44515f; }
+    .photo-card figcaption b { display: block; color: var(--primary); font-size: 14.5px; margin-bottom: 3px; }
+
     .toc { margin: 28px 0 8px; border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; background: #fbfdff; }
     .toc h2 { margin: 0 0 12px !important; font-size: 15px !important; background: none !important; border: 0 !important; padding: 0 !important; color: var(--primary-2) !important; letter-spacing: .04em; }
     .toc ol { margin: 0; padding-left: 20px; }
@@ -151,6 +158,8 @@
         ul { padding-left: 18px; }
         li { font-size: 14.3px; }
         .cap-list li { padding: 12px 13px; font-size: 13.9px; }
+        .photo-grid { grid-template-columns: 1fr; gap: 12px; }
+        .photo-card figcaption { font-size: 13.4px; padding: 11px 13px 13px; }
         .effect-grid { grid-template-columns: 1fr; gap: 12px; }
         .why-grid { grid-template-columns: 1fr; gap: 12px; }
         .effect-card { padding: 17px 16px 14px; }
@@ -308,6 +317,27 @@
     </table>
     </div>
     <div class="note">계측은 두 지점에서 이뤄집니다. <b>트랙 안테나</b>가 랩을 검지하고, <b>호텔 피니시 안테나</b>가 최종 기록을 잡습니다. 피니시 구간은 트랙 랩과 별도로 산출하며, LED 페이서에는 마지막 1km부터 호텔 방향 표시를 띄웁니다.</div>
+    <h3 id="scene">3.1 현장 연출 — 호텔 입구 사인물에서 피니시까지</h3>
+    <p>타임라인의 동선을 그대로 한 장면씩 옮긴 연출 시안입니다. 참가자는 호텔 입구 게이트를 지나 주차장에서 몸을 풀고, 게이트 앞 스타트 세리머니로 출발해 트랙을 돈 뒤 같은 게이트를 피니시로 통과합니다. 스타트와 피니시가 같은 사인물 한 세트로 끝나므로 설치·철수 물량도 한 벌입니다.</p>
+    <div class="photo-grid">
+        <figure class="photo-card">
+            <img src="opt/hotel-run/jeju-run-gate-exterior-800.webp" srcset="opt/hotel-run/jeju-run-gate-exterior-800.webp 800w, opt/hotel-run/jeju-run-gate-exterior-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 400px" width="1200" height="900" loading="lazy" decoding="async" alt="코델리아 호텔 입구에 설치된 JEJU HOTEL RUN 10K 게이트와 배너 플래그, 게이트로 향하는 참가자들">
+            <figcaption><b>호텔 입구 게이트 · 행사 사인물</b>코델리아 호텔 입구에 세운 10K 게이트와 배너 플래그. 호텔 간판과 나란히 서서 진행 방향을 한눈에 알려 줍니다.</figcaption>
+        </figure>
+        <figure class="photo-card">
+            <img src="opt/hotel-run/jeju-run-warmup-800.webp" srcset="opt/hotel-run/jeju-run-warmup-800.webp 800w, opt/hotel-run/jeju-run-warmup-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 400px" width="1200" height="900" loading="lazy" decoding="async" alt="호텔 앞 주차장에서 단체 준비운동을 하는 참가자들과 접수·짐 보관 텐트">
+            <figcaption><b>출발 전 집결 · 단체 워밍업</b>호텔 앞 주차장에 모여 단체 준비운동. 접수(REGISTRATION)·짐 보관(BAG DROP) 텐트가 같은 자리에 있어 집결과 출발이 한 동선에서 이어집니다.</figcaption>
+        </figure>
+        <figure class="photo-card">
+            <img src="opt/hotel-run/jeju-run-start-ceremony-800.webp" srcset="opt/hotel-run/jeju-run-start-ceremony-800.webp 800w, opt/hotel-run/jeju-run-start-ceremony-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 400px" width="1200" height="900" loading="lazy" decoding="async" alt="출발 게이트 앞에서 스타트 세리머니를 하는 참가자들과 스태프, 터지는 색종이">
+            <figcaption><b>출발 게이트 앞 스타트 세리머니</b>출발선 앞에서 진행되는 스타트 세리머니. 게이트 양옆 배너와 스태프 배치까지 스타트 한 장면으로 정리됩니다.</figcaption>
+        </figure>
+        <figure class="photo-card">
+            <img src="opt/hotel-run/jeju-run-gate-ceremony-view-800.webp" srcset="opt/hotel-run/jeju-run-gate-ceremony-view-800.webp 800w, opt/hotel-run/jeju-run-gate-ceremony-view-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 400px" width="1200" height="900" loading="lazy" decoding="async" alt="START/FINISH 게이트를 통과해 달려오는 러너들">
+            <figcaption><b>게이트 안쪽에서 본 출발·피니시 물결</b>게이트 안쪽에서 본 러너 물결. 같은 게이트를 돌아와 피니시로 통과하는 구조라 출발과 피니시 연출을 한 세트로 씁니다.</figcaption>
+        </figure>
+    </div>
+    <div class="note"><b>위 4장은 행사 연출 시안(가상 이미지)입니다.</b> 실제 회차의 사인물 규격·색상·설치 위치는 호텔과 협의해 확정합니다.</div>
 
     <h2 id="model"><span class="num">04</span>제주 호텔 런 10K 운영·수익 구조</h2>
     <p class="lead">행사 전체를 (주)디앤테크와 러너블이 공동으로 기획·운영하고, 수익 배분은 협의로 정합니다. 코델리아 객실·패키지·연회장·뒤풀이는 (주)디앤테크가 호텔과 협의해 준비·운영하고, 러너블이 기획·모집·현장 운영을 맡습니다.</p>
