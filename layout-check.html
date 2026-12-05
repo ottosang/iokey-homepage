@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>layout check (temp)</title>
+<style>
+  body { font-family: ui-monospace, Menlo, monospace; font-size: 13px; margin: 16px; background: #fff; }
+  #log { white-space: pre-wrap; background: #111; color: #6f6; padding: 14px; border-radius: 8px; margin-bottom: 18px; }
+  iframe { border: 1px solid #999; display: block; margin: 0 0 10px; background: #fff; }
+  h2 { font-size: 14px; margin: 18px 0 6px; }
+</style>
+</head>
+<body>
+<div id="log">running…</div>
+<div id="frames"></div>
+<script>
+var pages = [['hotel-run.html', '0220'], ['hotel-run-1988.html', '0221']];
+var widths = [390, 360, 1440];
+var out = [];
+function load(f, w) {
+  return new Promise(function (resolve) {
+    var i = document.createElement('iframe');
+    i.width = w; i.height = w < 500 ? 900 : 900;
+    i.setAttribute('data-w', w);
+    document.getElementById('frames').appendChild(i);
+    i.onload = function () { setTimeout(function () { resolve(i); }, 250); };
+    i.src = f;
+  });
+}
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+(async function () {
+  for (var pi = 0; pi < pages.length; pi++) {
+    var page = pages[pi][0], pw = pages[pi][1];
+    for (var wi = 0; wi < widths.length; wi++) {
+      var w = widths[wi];
+      var f = await load(page, w);
+      var d = f.contentDocument, cw = f.contentWindow;
+      // wrong password first
+      var alerted = false;
+      cw.alert = function () { alerted = true; };
+      d.getElementById('pw-input').value = '0000';
+      d.getElementById('login-btn').click();
+      await wait(150);
+      var wrong = 'wrong-pw:alert=' + alerted + ',mainDisplay=' + (d.getElementById('main-content').style.display || 'none');
+      alerted = false;
+      // correct password
+      d.getElementById('pw-input').value = pw;
+      d.getElementById('login-btn').click();
+      await wait(400);
+      var doc = d.documentElement;
+      var H = doc.scrollHeight;
+      for (var y = 0; y < H; y += 500) { cw.scrollTo(0, y); await wait(30); }
+      cw.scrollTo(0, 0);
+      await wait(500);
+      var wide = [];
+      var all = d.querySelectorAll('body *');
+      for (var k = 0; k < all.length; k++) {
+        var r = all[k].getBoundingClientRect();
+        if (r.width > w + 1) { wide.push(all[k].tagName.toLowerCase() + '.' + (all[k].className || '') + '=' + Math.round(r.width)); }
+      }
+      var broken = [];
+      for (var m = 0; m < d.images.length; m++) {
+        if (!d.images[m].complete || d.images[m].naturalWidth === 0) { broken.push(d.images[m].getAttribute('src').split('/').pop()); }
+      }
+      out.push(page + ' @' + w + ' :: docScroll=' + doc.scrollWidth + ' bodyScroll=' + d.body.scrollWidth +
+        ' clientWidth=' + doc.clientWidth + ' | ' + wrong +
+        ' | imgs=' + d.images.length + ' broken=' + JSON.stringify(broken) +
+        ' | wideEls(' + wide.length + ')=' + JSON.stringify(wide.slice(0, 6)));
+      document.getElementById('log').textContent = out.join('\n');
+    }
+  }
+  document.getElementById('log').textContent = out.join('\n') + '\nDONE';
+  window.__done = true;
+})();
+</script>
+</body>
+</html>
