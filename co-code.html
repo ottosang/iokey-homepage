@@ -192,7 +192,10 @@ function markCheckout(sheet, sheetRow) {
     if (!outCol) outCol = head.length + 1;
     sheet.getRange(1, outCol).setValue(&#x27;체크아웃시각&#x27;);
   }
-  sheet.getRange(sheetRow, outCol).setValue(now);
+  // 퇴실 시각은 시트 시간대와 무관하게 그대로 읽히도록 텍스트로 남긴다
+  var cell = sheet.getRange(sheetRow, outCol);
+  cell.setNumberFormat(&#x27;@&#x27;);
+  cell.setValue(now);
 
   var statusCol = head.indexOf(&#x27;상태&#x27;) + 1;
   if (statusCol) sheet.getRange(sheetRow, statusCol).setValue(&#x27;체크아웃완료&#x27;);
