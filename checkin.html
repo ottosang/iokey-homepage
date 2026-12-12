@@ -985,6 +985,12 @@ function setLang(lang){
   if (DEMO) $('#banner').textContent = d.bannerDemo;
   try { localStorage.setItem('soha-lang', lang); } catch(e){}
 
+  // 언어를 바꾸면 이전 언어로 남아 있던 안내·오류 문구를 지운다
+  ['#inqErr', '#cbErr'].forEach(function(s){
+    var el = $(s);
+    if (el) { el.textContent = ''; el.style.color = ''; }
+  });
+
   // 이미 결과 화면이면 다시 그린다
   if ($('#panel2').classList.contains('on')) renderResult(true);
 }
