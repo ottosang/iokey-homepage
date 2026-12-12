@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2d5a43">
+<meta name="robots" content="noindex">
+<title>소하스테이 셀프 체크인 | SOHA STAY Self Check-in</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --bg:#f6f3ee; --card:#ffffff; --card-2:#fbf9f4;
+    --ink:#1f1d1a; --muted:#6f685f; --faint:#9a938a;
+    --green:#2d5a43; --green-deep:#1f4030; --green-soft:#e7f0ea;
+    --gold:#b08b46; --gold-soft:#f6efe1;
+    --line:#e3dccf; --danger:#b3261e;
+    --radius:18px; --shadow:0 2px 10px rgba(31,29,26,.06);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+    word-break:keep-all; overflow-wrap:anywhere;
+  }
+  .wrap{max-width:560px; margin:0 auto; padding:0 18px 40px;}
+  header.top{padding:22px 0 8px;}
+  .brand{display:flex; flex-direction:column; align-items:center; gap:4px;}
+  .brand img{width:186px; height:auto; display:block;}
+  .langs{display:flex; gap:6px; justify-content:center; margin-top:16px; flex-wrap:wrap;}
+  .langs button{
+    appearance:none; border:1px solid var(--line); background:#fff; color:var(--muted);
+    font:inherit; font-size:13px; font-weight:600; padding:7px 12px; border-radius:999px;
+    cursor:pointer; transition:.15s;
+  }
+  .langs button[aria-pressed="true"]{background:var(--green); border-color:var(--green); color:#fff;}
+  .banner{
+    margin:14px 0 0; padding:11px 14px; border-radius:12px;
+    background:var(--gold-soft); color:#6b5320; font-size:13px; border:1px solid #ecdfc4;
+  }
+  .hero{text-align:center; padding:22px 0 2px;}
+  .badge{
+    display:inline-block; font-size:12px; font-weight:700; letter-spacing:.06em;
+    color:var(--green); background:var(--green-soft); padding:5px 12px; border-radius:999px;
+  }
+  h1{font-size:27px; line-height:1.25; margin:14px 0 10px; letter-spacing:-.01em;}
+  .lead{margin:0 auto; color:var(--muted); font-size:14.5px; max-width:420px;}
+  form{margin-top:22px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block; font-size:13px; font-weight:700; color:var(--muted); margin-bottom:7px;}
+  .field input{
+    width:100%; padding:15px 16px; font:inherit; font-size:16px; color:var(--ink);
+    background:#fff; border:1.5px solid var(--line); border-radius:14px; outline:none;
+    transition:.15s;
+  }
+  .field input:focus{border-color:var(--green); box-shadow:0 0 0 4px rgba(45,90,67,.1);}
+  .field input::placeholder{color:#b7b0a6;}
+  #f-phone{letter-spacing:.32em; font-weight:700;}
+  .err{margin:4px 2px 0; min-height:20px; font-size:13.5px; color:var(--danger); font-weight:600;}
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:8px; width:100%;
+    padding:16px; font:inherit; font-size:16.5px; font-weight:700; color:#fff;
+    background:var(--green); border:0; border-radius:14px; cursor:pointer;
+    box-shadow:0 6px 16px rgba(45,90,67,.22); transition:.15s;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn[disabled]{opacity:.65; box-shadow:none; cursor:default;}
+  .btn.ghost{
+    background:#fff; color:var(--green); border:1.5px solid var(--line); box-shadow:none;
+  }
+  .tiny{margin:14px 2px 0; font-size:12.5px; color:var(--faint); text-align:center; line-height:1.5;}
+  .tiny a{color:var(--green); font-weight:700; text-decoration:none;}
+  .spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.45); border-top-color:#fff; border-radius:50%; animation:sp .8s linear infinite; display:none;}
+  .loading .spin{display:inline-block;}
+  @keyframes sp{to{transform:rotate(360deg)}}
+
+  /* 2단계 */
+  #panel2{display:none;}
+  #panel2.on{display:block; animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+  .welcome{text-align:center; padding:20px 0 6px;}
+  .welcome h1{font-size:23px; margin:8px 0 6px;}
+  .staymeta{color:var(--muted); font-size:13.5px; margin:0;}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px; margin-top:14px; box-shadow:var(--shadow);
+  }
+  .card h2{font-size:15px; margin:0 0 12px; letter-spacing:-.01em; display:flex; align-items:center; gap:8px;}
+  .card h2::before{content:""; width:4px; height:15px; border-radius:2px; background:var(--green); display:inline-block;}
+  .unit-card{
+    background:linear-gradient(160deg,#2d5a43,#234a37); color:#fff; border:0;
+    border-radius:22px; padding:22px 20px; margin-top:16px; box-shadow:0 12px 28px rgba(29,58,44,.28);
+  }
+  .unit-card .k{font-size:12.5px; letter-spacing:.08em; opacity:.8; margin:0 0 4px;}
+  .unit-card .v{font-size:30px; font-weight:800; margin:0 0 18px; letter-spacing:-.01em;}
+  .unit-card .k2{font-size:12.5px; letter-spacing:.08em; opacity:.8; margin:0 0 6px;}
+  .pwrow{display:flex; align-items:center; gap:10px;}
+  #pw{
+    font-size:40px; font-weight:800; letter-spacing:.16em; line-height:1;
+    font-variant-numeric:tabular-nums; margin-right:2px;
+  }
+  #copy{
+    appearance:none; border:1.5px solid rgba(255,255,255,.4); background:rgba(255,255,255,.12);
+    color:#fff; font:inherit; font-size:12.5px; font-weight:700; padding:8px 12px;
+    border-radius:10px; cursor:pointer; white-space:nowrap;
+  }
+  #copy.done{background:#fff; color:var(--green); border-color:#fff;}
+  .hint{font-size:12.5px; opacity:.78; margin:12px 0 0; line-height:1.5;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;}
+  .mini{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:13px 14px; box-shadow:var(--shadow);}
+  .mini .k{font-size:11.5px; font-weight:700; color:var(--faint); letter-spacing:.05em; margin:0 0 4px;}
+  .mini .v{font-size:15px; font-weight:700; margin:0; line-height:1.4;}
+  .mini .s{font-size:12px; color:var(--muted); margin:3px 0 0; font-weight:500;}
+  .note{font-size:12px; color:var(--faint); margin:8px 2px 0; line-height:1.5;}
+
+  /* 약도 */
+  .mapbox{margin-top:2px; background:var(--card-2); border-radius:14px; overflow:hidden; border:1px solid #efe8da;}
+  svg.map{display:block; width:100%; height:auto;}
+  .legend{font-size:12.5px; color:var(--muted); margin:10px 0 0; line-height:1.5;}
+  .dir{margin-top:12px; background:var(--green-soft); border-radius:12px; padding:13px 14px;}
+  .dir strong{display:block; font-size:11.5px; letter-spacing:.06em; color:var(--green); margin-bottom:4px;}
+  .dir span{font-size:14.5px; font-weight:700; color:var(--green-deep); line-height:1.5;}
+  .dir small{display:block; margin-top:6px; font-size:12px; color:#5d7a68; font-weight:500;}
+
+  ul.list{list-style:none; margin:0; padding:0;}
+  ul.list li{
+    position:relative; padding:9px 0 9px 18px; font-size:14px; color:#3a3630;
+    border-top:1px solid #f0ebe1; line-height:1.55;
+  }
+  ul.list li:first-child{border-top:0; padding-top:0;}
+  ul.list li::before{
+    content:""; position:absolute; left:2px; top:16px; width:5px; height:5px;
+    border-radius:50%; background:var(--gold);
+  }
+  ul.list li:first-child::before{top:7px;}
+  ul.list li b{font-weight:700;}
+  ul.list li .sub{display:block; font-size:12.5px; color:var(--muted); margin-top:2px; font-weight:500;}
+  .video-wrap{position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000;}
+  .video-wrap iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+  .vlink{display:inline-block; margin-top:10px; font-size:12.5px; font-weight:700; color:var(--green); text-decoration:none;}
+  .contact-card{background:var(--gold-soft); border-color:#ecdfc4;}
+  .contact-card h2::before{background:var(--gold);}
+  .tel{font-size:24px; font-weight:800; color:#6b5320; text-decoration:none; letter-spacing:.01em; display:inline-block; margin-top:2px;}
+  footer{margin-top:26px; text-align:center; color:var(--faint); font-size:11.5px; line-height:1.7;}
+  footer b{color:var(--muted); font-weight:700;}
+  /* FAQ */
+  #faq details{border-top:1px solid #f0ebe1; padding:2px 0;}
+  #faq details:first-of-type{border-top:0;}
+  #faq summary{
+    cursor:pointer; list-style:none; position:relative; padding:11px 24px 11px 0;
+    font-size:14px; font-weight:700; color:#2f2b26; line-height:1.5;
+  }
+  #faq summary::-webkit-details-marker{display:none;}
+  #faq summary::after{
+    content:"+"; position:absolute; right:2px; top:9px; font-size:18px; font-weight:600; color:var(--gold);
+  }
+  #faq details[open] summary::after{content:"\2013";}
+  #faq p{margin:0 0 12px; padding-right:8px; font-size:13.5px; color:var(--muted); line-height:1.6;}
+  @media (min-width:620px){ h1{font-size:30px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <img src="soha-logo.png" alt="SOHA STAY">
+    </div>
+    <div class="langs" id="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+      <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+    <p class="banner" id="banner" hidden></p>
+  </header>
+
+  <!-- 1단계 -->
+  <section id="panel1">
+    <div class="hero">
+      <span class="badge" data-t="s1.badge"></span>
+      <h1 data-t="s1.title"></h1>
+      <p class="lead" data-t="s1.lead"></p>
+    </div>
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="f-name" data-t="s1.nameLabel"></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words"
+               enterkeyhint="next" data-t-ph="s1.namePh">
+      </div>
+      <div class="field">
+        <label for="f-phone" data-t="s1.phoneLabel"></label>
+        <input id="f-phone" name="phone4" type="tel" inputmode="numeric" maxlength="4"
+               pattern="[0-9]*" autocomplete="off" enterkeyhint="done" data-t-ph="s1.phonePh">
+      </div>
+      <p class="err" id="formErr" role="alert" aria-live="assertive"></p>
+      <button class="btn" id="submitBtn" type="submit">
+        <span class="spin" aria-hidden="true"></span><span data-t="s1.submit"></span>
+      </button>
+      <p class="tiny" data-t="s1.privacy"></p>
+      <p class="tiny"><span data-t="s1.helpPrefix"></span> <a href="tel:+821079414172">010-7941-4172</a></p>
+    </form>
+  </section>
+
+  <!-- 2단계 -->
+  <section id="panel2">
+    <div class="welcome">
+      <span class="badge" id="okBadge"></span>
+      <h1 id="greet"></h1>
+      <p class="staymeta" id="staymeta"></p>
+    </div>
+
+    <div class="unit-card">
+      <p class="k" data-t="s2.unitLabel"></p>
+      <p class="v" id="unitName">—</p>
+      <p class="k2" data-t="s2.pwLabel"></p>
+      <div class="pwrow">
+        <div id="pw">0000</div>
+        <button type="button" id="copy" data-t="s2.copy"></button>
+      </div>
+      <p class="hint" data-t="s2.pwHint"></p>
+    </div>
+
+    <div class="grid2">
+      <div class="mini">
+        <p class="k" data-t="s2.inLabel"></p>
+        <p class="v" id="inTime">16:00</p>
+      </div>
+      <div class="mini">
+        <p class="k" data-t="s2.outLabel"></p>
+        <p class="v" id="outTime">11:00</p>
+      </div>
+    </div>
+    <p class="note" data-t="s2.timeNote"></p>
+
+    <div class="card">
+      <h2 data-t="s2.wifiLabel"></h2>
+      <p class="mini-v" id="wifiText" style="margin:0; font-size:15px; font-weight:700; word-break:break-all;"></p>
+      <p class="note" id="wifiNote"></p>
+    </div>
+
+    <div class="card">
+      <h2 data-t="s2.mapTitle"></h2>
+      <div class="mapbox">
+        <svg class="map" viewBox="0 0 760 400" role="img" aria-labelledby="mapTitle">
+          <title id="mapTitle">SOHA STAY building map</title>
+          <rect x="0" y="0" width="760" height="400" fill="#fbf9f4"/>
+
+          <!-- 산책로 -->
+          <path d="M 636 176 C 676 168 690 120 712 66" fill="none" stroke="#dcd0b8" stroke-width="7" stroke-linecap="round"/>
+          <text x="718" y="52" text-anchor="end" font-size="12" fill="#9a8f7c" font-weight="600" data-i18n-text="map.walk">산책로</text>
+
+          <!-- 중앙 도로 -->
+          <rect x="74" y="188" width="630" height="46" rx="12" fill="#efe9dd"/>
+          <!-- 진입 화살표 -->
+          <path d="M 132 211 H 620" fill="none" stroke="#c3b7a1" stroke-width="3" stroke-linecap="round"/>
+          <path d="M 612 202 L 626 211 L 612 220" fill="none" stroke="#c3b7a1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="132" y="180" font-size="11.5" fill="#a89d8b" font-weight="700" data-i18n-text="map.in">진입</text>
+          <!-- 차량 -->
+          <g fill="#c9bda6">
+            <rect x="150" y="203" width="26" height="13" rx="4"/>
+            <circle cx="156" cy="218" r="3.2"/><circle cx="170" cy="218" r="3.2"/>
+          </g>
+
+          <!-- 입구 게이트 -->
+          <rect x="52" y="176" width="10" height="70" rx="4" fill="#d9cfbd"/>
+          <rect x="46" y="170" width="7" height="18" rx="3" fill="#cfc3ad"/>
+          <rect x="46" y="234" width="7" height="18" rx="3" fill="#cfc3ad"/>
+          <text x="40" y="168" font-size="12.5" fill="#8a8175" font-weight="700" data-i18n-text="map.entrance">입구</text>
+          <g>
+            <circle cx="46" cy="300" r="13" fill="#e7ddc8"/>
+            <text x="46" y="305" text-anchor="middle" font-size="14" font-weight="800" fill="#8a7a54">P</text>
+            <text x="66" y="305" font-size="12" fill="#9a8f7c" font-weight="600" data-i18n-text="map.parking">주차</text>
+          </g>
+
+          <!-- 위쪽 줄: H G F E -->
+          <g class="unit" data-unit="8">
+            <rect x="100" y="92" width="116" height="68" rx="12" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
+            <text x="158" y="126" text-anchor="middle" font-size="23" font-weight="800" fill="#2d5a43">H</text>
+            <text class="usub" x="158" y="146" text-anchor="middle" font-size="11" fill="#8a8175" data-n="8">8동</text>
+          </g>
+          <g class="unit" data-unit="7">
+            <rect x="236" y="92" width="116" height="68" rx="12" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
+            <text x="294" y="126" text-anchor="middle" font-size="23" font-weight="800" fill="#2d5a43">G</text>
+            <text class="usub" x="294" y="146" text-anchor="middle" font-size="11" fill="#8a8175" data-n="7">7동</text>
+          </g>
+          <g class="unit" data-unit="6">
+            <rect x="372" y="92" width="116" height="68" rx="12" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
+            <text x="430" y="126" text-anchor="middle" font-size="23" font-weight="800" fill="#2d5a43">F</text>
+            <text class="usub" x="430" y="146" text-anchor="middle" font-size="11" fill="#8a8175" data-n="6">6동</text>
+          </g>
+          <g class="unit" data-unit="5">
+            <rect x="508" y="92" width="116" height="68" rx="12" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
+            <text x="566" y="126" text-anchor="middle" font-size="23" font-weight="800" fill="#2d5a43">E</text>
+            <text class="usub" x="566" y="146" text-anchor="middle" font-size="11" fill="#8a8175" data-n="5">5동</text>
+          </g>
+
+          <!-- 아래쪽 줄: A B C D -->
+          <g class="unit" data-unit="1">
+            <rect x="100" y="252" width="116" height="68" rx="12" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
+            <text x="158" y="286" text-anchor="middle" font-size="23" font-weight="800" fill="#2d5a43">A</text>
+            <text class="usub" x="158" y="306" text-anchor="middle" font-size="11" fill="#8a8175" data-n="1">1동</text>
+          </g>
+          <g class="unit" data-unit="2">
+            <rect x="236" y="252" width="116" height="68" rx="12" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
+            <text x="294" y="286" text-anchor="middle" font-size="23" font-weight="800" fill="#2d5a43">B</text>
+            <text class="usub" x="294" y="306" text-anchor="middle" font-size="11" fill="#8a8175" data-n="2">2동</text>
+          </g>
+          <g class="unit" data-unit="3">
+            <rect x="372" y="252" width="116" height="68" rx="12" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
+            <text x="430" y="286" text-anchor="middle" font-size="23" font-weight="800" fill="#2d5a43">C</text>
+            <text class="usub" x="430" y="306" text-anchor="middle" font-size="11" fill="#8a8175" data-n="3">3동</text>
+          </g>
+          <g class="unit" data-unit="4">
+            <rect x="508" y="252" width="116" height="68" rx="12" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
+            <text x="566" y="286" text-anchor="middle" font-size="23" font-weight="800" fill="#2d5a43">D</text>
+            <text class="usub" x="566" y="306" text-anchor="middle" font-size="11" fill="#8a8175" data-n="4">4동</text>
+          </g>
+
+          <!-- 강조 (JS가 채움) -->
+          <g id="hl" style="display:none"></g>
+        </svg>
+      </div>
+      <p class="legend" data-t="s2.mapLegend"></p>
+      <div class="dir">
+        <strong data-t="s2.dirTitle"></strong>
+        <span id="dirText"></span>
+        <small data-t="s2.dirNote"></small>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 data-t="s2.noticeTitle"></h2>
+      <ul class="list" id="notices"></ul>
+    </div>
+
+    <div class="card">
+      <h2 data-t="s2.facTitle"></h2>
+      <ul class="list" id="facilities"></ul>
+    </div>
+
+    <div class="card">
+      <h2 data-t="s2.videoTitle"></h2>
+      <div class="video-wrap">
+        <iframe src="https://www.youtube-nocookie.com/embed/de1aHmd5nsc?rel=0"
+                title="SOHA STAY welcome video" loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p class="note" data-t="s2.videoDesc"></p>
+      <a class="vlink" href="https://youtu.be/de1aHmd5nsc" target="_blank" rel="noopener" data-t="s2.videoLink"></a>
+    </div>
+
+    <div class="card">
+      <h2 data-t="s2.nearbyTitle"></h2>
+      <ul class="list" id="nearby"></ul>
+    </div>
+
+    <div class="card">
+      <h2 data-t="s2.faqTitle"></h2>
+      <p class="note" style="margin:-6px 0 10px;" data-t="s2.faqSub"></p>
+      <div id="faq"></div>
+    </div>
+
+    <div class="card">
+      <h2 data-t="s2.inqTitle"></h2>
+      <p class="note" style="margin:-4px 0 12px;" data-t="s2.inqDesc"></p>
+      <form id="inqForm" novalidate>
+        <div class="field">
+          <label for="inq-contact" data-t="s2.inqContact"></label>
+          <input id="inq-contact" type="text" autocomplete="tel" data-t-ph="s2.inqContactPh">
+        </div>
+        <div class="field">
+          <label for="inq-message" data-t="s2.inqMessage"></label>
+          <textarea id="inq-message" rows="4" maxlength="1000" data-t-ph="s2.inqMessagePh"
+                    style="width:100%; padding:14px 16px; font:inherit; font-size:16px; color:var(--ink); background:#fff; border:1.5px solid var(--line); border-radius:14px; outline:none; resize:vertical; min-height:110px;"></textarea>
+        </div>
+        <p class="err" id="inqErr" role="alert" aria-live="polite"></p>
+        <button class="btn" id="inqBtn" type="submit" data-t="s2.inqSend"></button>
+      </form>
+    </div>
+
+    <div class="card contact-card">
+      <h2 data-t="s2.contactTitle"></h2>
+      <p class="note" style="margin:0 0 6px; color:#7a6134;" data-t="s2.contactDesc"></p>
+      <a class="tel" href="tel:+821079414172">010-7941-4172</a>
+    </div>
+
+    <button class="btn ghost" type="button" id="reset" style="margin-top:18px;" data-t="s2.reset"></button>
+  </section>
+
+  <footer>
+    <b>SOHA STAY</b> · Hot spring Pool villa<br>
+    <span data-t="footerAddr"></span>
+  </footer>
+</div>
+
+<script>
+/* =========================================================
+   설정 — Apps Script 웹앱 URL 을 넣으면 실제 조회로 동작합니다.
+   ========================================================= */
+var API_URL = 'https://script.google.com/macros/s/AKfycbzpxDxpihO4Y7ZZq90HmorsPFRgipiFE4UarsRaBAnpUo0qHrTsm6kxBXe85MPGLnxaZA/exec';
+var DEMO_FORCED = /[?&]demo=1/.test(location.search);
+var DEMO = DEMO_FORCED || !API_URL || API_URL.indexOf('PLACEHOLDER') >= 0;
+
+/* =========================================================
+   다국어 사전
+   ========================================================= */
+var T = {
+  ko: {
+    docTitle:'소하스테이 셀프 체크인 | SOHA STAY Self Check-in',
+    s1:{ badge:'도착을 환영합니다', title:'셀프 체크인',
+      lead:'예약자 성함과 휴대폰 번호 뒤 4자리를 입력하시면, 배정된 동과 도어락 비밀번호를 바로 확인하실 수 있습니다.',
+      nameLabel:'예약자 성함', namePh:'예약자 성함을 입력해 주세요',
+      phoneLabel:'휴대폰 뒤 4자리', phonePh:'예: 1234',
+      submit:'객실 및 비밀번호 확인',
+      privacy:'입력하신 정보는 오늘의 예약 확인에만 사용되며 저장되지 않습니다.',
+      helpPrefix:'확인이 안 되시면 소하스테이',
+      errEmpty:'성함과 휴대폰 뒤 4자리를 모두 입력해 주세요.',
+      errNotFound:'일치하는 오늘 예약을 찾지 못했습니다. 성함과 뒤 4자리를 확인해 주세요.',
+      errNet:'연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.',
+      errBusy:'시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.'
+    },
+    s2:{ okBadge:'체크인 완료', greet:'{name}님, 어서 오세요.',
+      unitLabel:'배정된 객실', pwLabel:'도어락 비밀번호',
+      pwHint:'현관 도어락에 아래 4자리를 입력해 주세요.',
+      copy:'복사', copied:'복사됨',
+      inLabel:'입실', outLabel:'퇴실',
+      timeNote:'입실·퇴실 시간은 숙소 사정에 따라 조정될 수 있습니다.',
+      wifiLabel:'공용 Wi-Fi',
+      wifiEmpty:'객실 안내문의 Wi-Fi 정보를 확인해 주세요.',
+      mapTitle:'동 안내 약도',
+      mapLegend:'색으로 표시된 동이 고객님의 객실입니다. 입구에서 차량이 들어오는 방향을 기준으로 안내드립니다.',
+      dirTitle:'찾아가는 길',
+      dirNote:'건물 입구의 동 표지판도 함께 확인해 주세요.',
+      noticeTitle:'이용안내 및 주의사항',
+      facTitle:'부대시설 이용 안내',
+      videoTitle:'웰컴 영상', videoDesc:'소하스테이의 하루를 미리 만나 보세요.',
+      videoLink:'YouTube에서 보기',
+      nearbyTitle:'주변 추천 4곳',
+      contactTitle:'문의 · 비상연락처',
+      contactDesc:'체크인·시설 이용 문의는 아래 번호로 연락해 주세요.',
+      reset:'다른 예약 조회',
+      faqTitle:'자주 묻는 질문',
+      faqSub:'궁금한 점을 눌러 확인해 보세요.',
+      inqTitle:'기타 문의 남기기',
+      inqDesc:'남겨 주시면 운영자가 확인 후 연락드립니다. 연락처는 문의 응대 목적으로만 사용합니다.',
+      inqContact:'연락처 (휴대폰·이메일)',
+      inqContactPh:'예: 010-1234-5678',
+      inqMessage:'문의내용',
+      inqMessagePh:'궁금한 점이나 요청 사항을 적어 주세요.',
+      inqSend:'문의 보내기',
+      inqSending:'보내는 중…',
+      inqSent:'문의가 접수되었습니다. 확인 후 연락드리겠습니다.',
+      inqErr:'연락처와 문의내용을 확인해 주세요.',
+      inqErrNet:'전송이 어렵습니다. 잠시 후 다시 시도하시거나 010-7941-4172로 연락해 주세요.'
+    },
+    map:{ entrance:'입구', parking:'주차', in:'진입', walk:'산책로', unitSub:'{n}동' },
+    faq:[
+      {q:'입실과 퇴실 시간은 몇 시인가요?', a:'입실 16:00, 퇴실 11:00입니다. 숙소 사정에 따라 조정될 수 있습니다.'},
+      {q:'조기 입실·지연 퇴실이 가능한가요?', a:'기본 제공은 아니며, 당일 청소와 예약 상황에 따라 가능합니다. 방문 전 010-7941-4172로 문의해 주세요.'},
+      {q:'도어락 비밀번호를 잊어버렸어요.', a:'이 페이지에서 예약자 성함과 휴대폰 뒤 4자리를 다시 입력하시면 확인하실 수 있습니다. 확인이 안 되면 운영 번호로 연락해 주세요.'},
+      {q:'Wi-Fi는 어떻게 사용하나요?', a:'전 객실 무료 Wi-Fi와 OTT를 이용하실 수 있습니다. 비밀번호는 객실 안내문에 적혀 있습니다.'},
+      {q:'바베큐 이용료와 이용 시간은?', a:'4인 기준 35,000원, 1인 추가 5,000원이며 15:00~23:00 이용입니다. 1일 전 예약이 필요하고 현장 결제입니다.'},
+      {q:'야외수영장은 언제나 이용할 수 있나요?', a:'사계절 이용 가능한 온천수 수영장입니다. 숙박 2일 전 예약은 80,000원, 당일 예약은 100,000원이며 현장 결제입니다.'},
+      {q:'불멍 이용료는 얼마인가요?', a:'1망당 30,000원입니다.'},
+      {q:'인원을 추가하면 요금이 어떻게 되나요?', a:'기준 4명·최대 8명이며, 12개월 이상 1인당 20,000원입니다. 12개월 미만은 무료입니다.'},
+      {q:'반려동물과 함께 갈 수 있나요?', a:'반려동물 동반은 어렵습니다.'},
+      {q:'실내에서 흡연할 수 있나요?', a:'전 객실 금연입니다. 흡연은 각 동 마당(야외)에서 부탁드립니다.'},
+      {q:'취소하면 환불은 어떻게 되나요?', a:'투숙일 10일 전까지 전액 환불되며, 9일 전 10% 공제부터 시작해 날짜가 가까울수록 공제율이 올라갑니다. 숙박 당일 취소는 환불되지 않습니다.'},
+      {q:'주차는 어떻게 하나요?', a:'주차 위치와 가능 대수는 숙소로 문의해 주세요. (010-7941-4172)'},
+      {q:'조리·취사가 가능한가요?', a:'가스레인지·인덕션, 취사도구, 전자레인지, 전기밥솥, 냉장고가 준비되어 있습니다.'}
+    ],
+    dirs:{
+      1:'입구 게이트를 지나 오른쪽 첫 번째 건물입니다. (도로 아래쪽)',
+      2:'입구에서 오른쪽으로 두 번째, A동 바로 다음 건물입니다.',
+      3:'안쪽으로 더 들어와 오른쪽 세 번째 건물입니다. (D동 바로 앞)',
+      4:'도로 오른쪽 끝, 가장 안쪽에 있는 건물입니다.',
+      5:'도로 왼쪽 끝, 가장 안쪽에 있는 건물입니다. (산책로 입구 옆)',
+      6:'도로 왼쪽, 입구에서 세 번째 건물입니다.',
+      7:'도로 왼쪽, 입구에서 두 번째 건물입니다.',
+      8:'입구 게이트를 지나 왼쪽 첫 번째 건물입니다. (도로 위쪽)'
+    },
+    notices:[
+      '전 객실 실내 금연입니다. 흡연은 각 동 마당(야외)에서만 부탁드립니다.',
+      '실내 염색·파마는 금지입니다. (원상복구 비용이 청구될 수 있습니다)',
+      '야외수영장은 온천수입니다. 음식물·거품·오일류 반입은 삼가 주세요.',
+      '개별 바베큐장은 사용 후 불씨를 완전히 끄고 정리해 주세요.',
+      '쓰레기는 일반·재활용·음식물로 분리해 주세요. (분리수거장 안내판 참조)',
+      '퇴실 시 소등과 문단속, 이용하신 부대시설 정리를 부탁드립니다.',
+      '밤 22시 이후에는 이웃한 다른 동을 위해 조용히 부탁드립니다.',
+      '반려동물 동반은 불가합니다.'
+    ],
+    facilities:[
+      {t:'개별 바베큐', d:'4인 기준 35,000원 · 1인 추가 5,000원 / 15:00~23:00 · 1일 전 예약 · 현장 결제'},
+      {t:'야외 온천수 수영장', d:'사계절 이용 · 숙박 2일 전 예약 80,000원, 당일 예약 100,000원 · 현장 결제'},
+      {t:'불멍', d:'1망 30,000원'},
+      {t:'무료 Wi-Fi · OTT', d:'객실 내 이용 가능'},
+      {t:'인원 추가', d:'12개월 미만 무료 · 12개월 이상 1인 20,000원'}
+    ],
+    nearby:[
+      {t:'성산일출도서관', d:'성산읍의 공공도서관 · 조용한 독서와 전망', c:'도서관'},
+      {t:'성산포성당', d:'성산포 해안가의 성당', c:'성당'},
+      {t:'동남갈비', d:'성산의 갈비·흑돼지 식당', c:'식당'},
+      {t:'카페 코델리아', d:'코델리아호텔 1층 카페', c:'카페'}
+    ],
+    bannerDemo:'지금은 미리보기(데모) 화면입니다. 실제 예약 조회는 백엔드 연결 후 동작합니다.',
+    demoBadge:'데모',
+    footerAddr:'제주특별자치도 서귀포시 성산읍 오조로 8-12'
+  },
+
+  en: {
+    docTitle:'SOHA STAY Self Check-in',
+    s1:{ badge:'Welcome', title:'Self Check-in',
+      lead:'Enter the reservation name and the last 4 digits of your mobile number to see your assigned building and door lock code.',
+      nameLabel:'Reservation name', namePh:'Enter the reservation name',
+      phoneLabel:'Last 4 digits of mobile', phonePh:'e.g. 1234',
+      submit:'Find my room & code',
+      privacy:'Your details are used only to look up today\u2019s reservation and are not stored.',
+      helpPrefix:'Need help? Call SOHA STAY',
+      errEmpty:'Please enter both your name and the last 4 digits.',
+      errNotFound:'No reservation found for today. Please check your name and the last 4 digits.',
+      errNet:'Connection problem. Please try again in a moment.',
+      errBusy:'Too many attempts. Please try again in a moment.'
+    },
+    s2:{ okBadge:'Checked in', greet:'Welcome, {name}.',
+      unitLabel:'Your room', pwLabel:'Door lock code',
+      pwHint:'Enter these 4 digits on the door lock.',
+      copy:'Copy', copied:'Copied',
+      inLabel:'Check-in', outLabel:'Check-out',
+      timeNote:'Check-in and check-out times may be adjusted by the property.',
+      wifiLabel:'Wi-Fi',
+      wifiEmpty:'Please see the Wi-Fi notice inside your room.',
+      mapTitle:'Building map',
+      mapLegend:'The highlighted building is yours. Directions are given as you drive in from the gate.',
+      dirTitle:'How to get there',
+      dirNote:'Please also check the building sign at each entrance.',
+      noticeTitle:'House rules',
+      facTitle:'Facilities & fees',
+      videoTitle:'Welcome video', videoDesc:'A short look at a day at SOHA STAY.',
+      videoLink:'Watch on YouTube',
+      nearbyTitle:'Four places nearby',
+      contactTitle:'Contact',
+      contactDesc:'For check-in or facility questions, please call us.',
+      reset:'Look up another reservation',
+      faqTitle:'Frequently asked questions',
+      faqSub:'Tap a question to see the answer.',
+      inqTitle:'Ask us anything',
+      inqDesc:'Leave a message and our team will get back to you. Your contact is used only to reply to this inquiry.',
+      inqContact:'Contact (mobile or email)',
+      inqContactPh:'e.g. +82 10-1234-5678',
+      inqMessage:'Your message',
+      inqMessagePh:'Tell us what you would like to know or request.',
+      inqSend:'Send message',
+      inqSending:'Sending…',
+      inqSent:'Your message has been received. We will contact you soon.',
+      inqErr:'Please check your contact and message.',
+      inqErrNet:'Could not send. Please try again later or call 010-7941-4172.'
+    },
+    map:{ entrance:'Gate', parking:'Parking', in:'IN', walk:'Walking path', unitSub:'Bldg {n}' },
+    faq:[
+      {q:'What are the check-in and check-out times?', a:'Check-in is 16:00 and check-out is 11:00. Times may be adjusted by the property.'},
+      {q:'Can I check in early or check out late?', a:'It is not guaranteed and depends on same-day cleaning and bookings. Please call 010-7941-4172 before you arrive.'},
+      {q:'I forgot the door lock code.', a:'You can look it up again on this page with the reservation name and the last 4 digits of your phone. If it still fails, please call us.'},
+      {q:'How do I use the Wi-Fi?', a:'Free Wi-Fi and OTT are available in every building. The password is on the notice inside your room.'},
+      {q:'What is the BBQ fee and when can I use it?', a:'KRW 35,000 for 4 people, plus KRW 5,000 per extra person, 15:00-23:00. Book one day ahead and pay on site.'},
+      {q:'Can I use the outdoor pool anytime?', a:'It is a hot spring pool open year-round. KRW 80,000 if booked two days ahead, KRW 100,000 on the day, paid on site.'},
+      {q:'How much is the fire pit?', a:'KRW 30,000 per net.'},
+      {q:'What does an extra guest cost?', a:'Base occupancy is 4 and the maximum is 8. KRW 20,000 per person aged 12 months or more; under 12 months is free.'},
+      {q:'Can I bring a pet?', a:'Pets are not allowed.'},
+      {q:'Can I smoke indoors?', a:'All rooms are non-smoking. Please smoke in the outdoor yard of your building.'},
+      {q:'What is the cancellation policy?', a:'Full refund up to 10 days before the stay. From 9 days before, 10% is deducted and the rate rises as the date approaches; no refund on the day of stay.'},
+      {q:'Where can I park?', a:'Please ask the property about parking spaces and capacity (010-7941-4172).'},
+      {q:'Can I cook?', a:'A gas stove/induction, cookware, microwave, rice cooker and fridge are provided.'}
+    ],
+    dirs:{
+      1:'First building on your right after the gate (below the road).',
+      2:'Second on your right from the gate, right after A.',
+      3:'Third on your right, further inside (just before D).',
+      4:'The last building on the right, deepest inside.',
+      5:'The last building on the left, deepest inside (next to the walking path).',
+      6:'Third building on your left from the gate.',
+      7:'Second building on your left from the gate.',
+      8:'First building on your left after the gate (above the road).'
+    },
+    notices:[
+      'All rooms are non-smoking. Please smoke only in each building\u2019s outdoor yard.',
+      'No hair dyeing or perms indoors. (Restoration costs may be charged)',
+      'The outdoor pool uses hot spring water. Please do not bring food, bubbles or oils into the water.',
+      'After using a private BBQ area, put the fire out completely and tidy up.',
+      'Please sort waste into general, recycling and food. (See the signs at the waste station)',
+      'On check-out, please turn off lights, lock the door and tidy the facilities you used.',
+      'Please keep quiet after 22:00 out of respect for neighbouring buildings.',
+      'Pets are not allowed.'
+    ],
+    facilities:[
+      {t:'Private BBQ', d:'KRW 35,000 for 4 · +KRW 5,000 per extra person / 15:00\u201323:00 · book 1 day ahead · pay on site'},
+      {t:'Outdoor hot spring pool', d:'Open year-round · KRW 80,000 if booked 2 days ahead, KRW 100,000 on the day · pay on site'},
+      {t:'Fire pit', d:'KRW 30,000 per net'},
+      {t:'Free Wi-Fi & OTT', d:'Available in your room'},
+      {t:'Extra guest', d:'Free under 12 months · KRW 20,000 per person from 12 months'}
+    ],
+    nearby:[
+      {t:'Seongsan Sunrise Library', d:'Public library in Seongsan \u00b7 quiet reading and views', c:'Library'},
+      {t:'Seongsanpo Catholic Church', d:'Church on the Seongsanpo coast', c:'Church'},
+      {t:'Dongnam Galbi', d:'Galbi and black pork restaurant in Seongsan', c:'Restaurant'},
+      {t:'Cafe Cordelia', d:'Cafe on the 1st floor of Cordelia Hotel', c:'Cafe'}
+    ],
+    bannerDemo:'Preview (demo) mode. Live lookups work once the backend URL is connected.',
+    demoBadge:'Demo',
+    footerAddr:'8-12 Ojo-ro, Seongsan-eup, Seogwipo-si, Jeju, Korea'
+  },
+
+  ja: {
+    docTitle:'SOHA STAY セルフチェックイン',
+    s1:{ badge:'ようこそ', title:'セルフチェックイン',
+      lead:'予約者名と携帯電話番号の下4桁を入力すると、割り当てられた棟とドアロックの暗証番号が表示されます。',
+      nameLabel:'予約者名', namePh:'予約者名を入力してください',
+      phoneLabel:'携帯電話番号の下4桁', phonePh:'例：1234',
+      submit:'部屋と暗証番号を確認',
+      privacy:'入力された情報は本日の予約確認にのみ使用され、保存されません。',
+      helpPrefix:'確認できない場合はSOHA STAYまで',
+      errEmpty:'お名前と下4桁の両方を入力してください。',
+      errNotFound:'本日の予約が見つかりませんでした。お名前と下4桁をご確認ください。',
+      errNet:'通信が不安定です。しばらくしてからもう一度お試しください。',
+      errBusy:'試行回数が多すぎます。しばらくしてからお試しください。'
+    },
+    s2:{ okBadge:'チェックイン完了', greet:'{name}様、ようこそ。',
+      unitLabel:'ご利用の棟', pwLabel:'ドアロック暗証番号',
+      pwHint:'玄関のドアロックに下4桁を入力してください。',
+      copy:'コピー', copied:'コピーしました',
+      inLabel:'チェックイン', outLabel:'チェックアウト',
+      timeNote:'チェックイン・アウトの時間は宿の都合により変更となる場合があります。',
+      wifiLabel:'Wi-Fi',
+      wifiEmpty:'客室内の案内でWi-Fi情報をご確認ください。',
+      mapTitle:'棟の案内図',
+      mapLegend:'色の付いた棟がお客様のお部屋です。入口から車で入る向きを基準にご案内します。',
+      dirTitle:'道順',
+      dirNote:'各棟入口の表示もご確認ください。',
+      noticeTitle:'ご利用案内・注意事項',
+      facTitle:'施設のご案内',
+      videoTitle:'ウェルカム映像', videoDesc:'SOHA STAYの一日をどうぞ。',
+      videoLink:'YouTubeで見る',
+      nearbyTitle:'周辺おすすめ4か所',
+      contactTitle:'お問い合わせ・緊急連絡先',
+      contactDesc:'チェックインや施設のご質問は下記までご連絡ください。',
+      reset:'別の予約を確認',
+      faqTitle:'よくあるご質問',
+      faqSub:'質問をタップすると回答が表示されます。',
+      inqTitle:'その他のお問い合わせ',
+      inqDesc:'ご記入いただければ担当者が確認のうえご連絡します。連絡先はお問い合わせ対応のみに使用します。',
+      inqContact:'連絡先（携帯電話・メール）',
+      inqContactPh:'例：010-1234-5678',
+      inqMessage:'お問い合わせ内容',
+      inqMessagePh:'ご不明な点やご要望をご記入ください。',
+      inqSend:'送信する',
+      inqSending:'送信中…',
+      inqSent:'お問い合わせを受け付けました。確認のうえご連絡します。',
+      inqErr:'連絡先とお問い合わせ内容をご確認ください。',
+      inqErrNet:'送信できませんでした。しばらくしてから再度お試しいただくか、010-7941-4172までご連絡ください。'
+    },
+    map:{ entrance:'入口', parking:'駐車場', in:'進入', walk:'散策路', unitSub:'{n}棟' },
+    faq:[
+      {q:'チェックイン・チェックアウトは何時ですか？', a:'チェックイン16:00、チェックアウト11:00です。宿の都合により変更となる場合があります。'},
+      {q:'アーリーチェックイン・レイトチェックアウトはできますか？', a:'基本サービスではなく、当日の清掃・予約状況により可能な場合があります。ご到着前に010-7941-4172までお問い合わせください。'},
+      {q:'ドアロックの暗証番号を忘れました。', a:'このページで予約者名と携帯電話番号の下4桁を入力すると再確認できます。うまくいかない場合は宿までご連絡ください。'},
+      {q:'Wi-Fiはどう使いますか？', a:'全棟で無料Wi-FiとOTTが利用できます。パスワードは客室内の案内に記載しています。'},
+      {q:'バーベキューの料金と利用時間は？', a:'4名様35,000ウォン、1名追加5,000ウォン、15:00〜23:00です。前日までの予約が必要で、現地払いです。'},
+      {q:'屋外プールはいつでも使えますか？', a:'通年利用できる温泉プールです。2日前予約80,000ウォン、当日予約100,000ウォン、現地払いです。'},
+      {q:'焚き火の料金は？', a:'1網30,000ウォンです。'},
+      {q:'人数を追加すると料金は？', a:'基準4名・最大8名で、12か月以上は1名20,000ウォン、12か月未満は無料です。'},
+      {q:'ペット同伴はできますか？', a:'ペットの同伴はできません。'},
+      {q:'室内で喫煙できますか？', a:'全室禁煙です。喫煙は各棟の中庭（屋外）でお願いします。'},
+      {q:'キャンセル時の返金は？', a:'ご宿泊日の10日前までは全額返金、9日前から10%の手数料が発生し、日が近づくほど率が上がります。当日キャンセルは返金されません。'},
+      {q:'駐車場はありますか？', a:'駐車場所と台数は宿までお問い合わせください（010-7941-4172）。'},
+      {q:'自炊はできますか？', a:'ガスコンロ/IH、調理器具、電子レンジ、炊飯器、冷蔵庫が用意されています。'}
+    ],
+    dirs:{
+      1:'入口ゲートを入って右側の最初の棟です。（道路の下側）',
+      2:'入口から右に2番目、A棟のすぐ次の棟です。',
+      3:'さらに奥へ進んで右側の3番目の棟です。（D棟の手前）',
+      4:'道路の右端、最も奥にある棟です。',
+      5:'道路の左端、最も奥にある棟です。（散策路の入口脇）',
+      6:'道路の左側、入口から3番目の棟です。',
+      7:'道路の左側、入口から2番目の棟です。',
+      8:'入口ゲートを入って左側の最初の棟です。（道路の上側）'
+    },
+    notices:[
+      '全室禁煙です。喫煙は各棟の中庭（屋外）のみでお願いします。',
+      '室内でのヘアカラー・パーマは禁止です。（原状回復費用を申し受ける場合があります）',
+      '屋外プールは温泉のお湯です。飲食物・泡・オイルの持ち込みはご遠慮ください。',
+      '個別バーベキュー場は、使用後に火を完全に消して片付けてください。',
+      'ゴミは一般・リサイクル・生ゴミに分別してください。（分別場の案内板をご参照ください）',
+      'チェックアウト時は消灯・施錠・ご利用施設の片付けをお願いします。',
+      '22時以降は隣の棟のためにお静かにお願いします。',
+      'ペットの同伴はできません。'
+    ],
+    facilities:[
+      {t:'個別バーベキュー', d:'4名様35,000ウォン・1名追加5,000ウォン / 15:00〜23:00・前日までの予約・現地払い'},
+      {t:'屋外温泉プール', d:'通年利用・2日前予約80,000ウォン、当日予約100,000ウォン・現地払い'},
+      {t:'焚き火（プルモン）', d:'1網30,000ウォン'},
+      {t:'無料Wi-Fi・OTT', d:'客室内で利用可能'},
+      {t:'人数追加', d:'12か月未満無料・12か月以上1名20,000ウォン'}
+    ],
+    nearby:[
+      {t:'城山日出図書館', d:'城山邑の公共図書館・静かな読書と眺め', c:'図書館'},
+      {t:'城山浦聖堂', d:'城山浦海岸の聖堂', c:'聖堂'},
+      {t:'トンナムカルビ', d:'城山のカルビ・黒豚焼肉店', c:'食堂'},
+      {t:'カフェ・コルデリア', d:'コルデリアホテル1階のカフェ', c:'カフェ'}
+    ],
+    bannerDemo:'現在はプレビュー（デモ）画面です。実際の照会はバックエンド接続後に動作します。',
+    demoBadge:'デモ',
+    footerAddr:'済州特別自治道 西帰浦市 城山邑 オジョロ 8-12'
+  },
+
+  zh: {
+    docTitle:'SOHA STAY 自助入住',
+    s1:{ badge:'欢迎光临', title:'自助入住',
+      lead:'请输入预订人姓名和手机号后4位，即可查看分配给您的客房栋和门锁密码。',
+      nameLabel:'预订人姓名', namePh:'请输入预订人姓名',
+      phoneLabel:'手机号后4位', phonePh:'例：1234',
+      submit:'查询房间和密码',
+      privacy:'所填信息仅用于查询今日预订，不会保存。',
+      helpPrefix:'如无法查询，请联系SOHA STAY',
+      errEmpty:'请填写姓名和手机号后4位。',
+      errNotFound:'未找到今日的预订，请确认姓名和手机号后4位。',
+      errNet:'网络连接不稳定，请稍后重试。',
+      errBusy:'尝试次数过多，请稍后重试。'
+    },
+    s2:{ okBadge:'入住确认', greet:'{name}，欢迎入住。',
+      unitLabel:'您入住的客房', pwLabel:'门锁密码',
+      pwHint:'请在门口门锁上输入以下4位数字。',
+      copy:'复制', copied:'已复制',
+      inLabel:'入住', outLabel:'退房',
+      timeNote:'入住和退房时间可能根据住宿情况调整。',
+      wifiLabel:'Wi-Fi',
+      wifiEmpty:'请查看客房内的Wi-Fi说明。',
+      mapTitle:'楼栋示意图',
+      mapLegend:'高亮显示的楼栋是您的房间，方位以从入口驾车进入的方向为准。',
+      dirTitle:'前往路线',
+      dirNote:'请同时确认各栋入口的标识。',
+      noticeTitle:'入住须知',
+      facTitle:'配套设施',
+      videoTitle:'欢迎视频', videoDesc:'先看看SOHA STAY的一天。',
+      videoLink:'在YouTube观看',
+      nearbyTitle:'周边推荐4处',
+      contactTitle:'咨询·紧急联系',
+      contactDesc:'入住或设施问题请拨打以下电话。',
+      reset:'查询其他预订',
+      faqTitle:'常见问题',
+      faqSub:'点击问题即可查看回答。',
+      inqTitle:'其他咨询',
+      inqDesc:'留下信息后，工作人员会确认并与您联系。联系方式仅用于回复本次咨询。',
+      inqContact:'联系方式（手机·邮箱）',
+      inqContactPh:'例：010-1234-5678',
+      inqMessage:'咨询内容',
+      inqMessagePh:'请填写您的问题或需求。',
+      inqSend:'发送',
+      inqSending:'发送中…',
+      inqSent:'已收到您的咨询，我们会尽快与您联系。',
+      inqErr:'请确认联系方式和咨询内容。',
+      inqErrNet:'发送失败。请稍后重试，或拨打 010-7941-4172 联系我们。'
+    },
+    map:{ entrance:'入口', parking:'停车场', in:'进入', walk:'散步道', unitSub:'{n}栋' },
+    faq:[
+      {q:'入住和退房时间是几点？', a:'入住16:00，退房11:00，可能根据住宿情况调整。'},
+      {q:'可以提前入住或延迟退房吗？', a:'不保证提供，视当天清洁和预订情况而定。抵达前请拨打010-7941-4172咨询。'},
+      {q:'忘记门锁密码了。', a:'可在本页输入预订人姓名和手机号后4位重新查询。如仍无法查询，请联系住宿。'},
+      {q:'如何使用Wi-Fi？', a:'所有客房提供免费Wi-Fi和OTT，密码写在客房内的说明上。'},
+      {q:'烧烤费用和使用时间？', a:'4人35,000韩元，每增加1人5,000韩元，15:00~23:00。需提前1天预约，现场付款。'},
+      {q:'室外泳池随时可以使用吗？', a:'是四季可用的温泉泳池。入住2天前预约80,000韩元，当天预约100,000韩元，现场付款。'},
+      {q:'篝火费用是多少？', a:'每网30,000韩元。'},
+      {q:'加人费用如何计算？', a:'基准4人，最多8人，12个月以上每人20,000韩元，未满12个月免费。'},
+      {q:'可以带宠物吗？', a:'不可携带宠物入住。'},
+      {q:'室内可以吸烟吗？', a:'所有客房禁烟，请在各栋院子（室外）吸烟。'},
+      {q:'取消如何退款？', a:'入住日10天前全额退款，9天前起扣除10%并逐日增加，当天取消不予退款。'},
+      {q:'如何停车？', a:'停车位置和数量请咨询住宿（010-7941-4172）。'},
+      {q:'可以做饭吗？', a:'配备燃气灶/电磁炉、厨具、微波炉、电饭煲和冰箱。'}
+    ],
+    dirs:{
+      1:'进大门后右侧第一栋。（道路下方）',
+      2:'进大门后右侧第二栋，紧挨A栋。',
+      3:'继续往里，右侧第三栋。（D栋前面）',
+      4:'道路右侧最里面的一栋。',
+      5:'道路左侧最里面的一栋。（散步道入口旁）',
+      6:'道路左侧，从入口数第三栋。',
+      7:'道路左侧，从入口数第二栋。',
+      8:'进大门后左侧第一栋。（道路上方）'
+    },
+    notices:[
+      '所有客房均为禁烟房，请仅在各栋院子（室外）吸烟。',
+      '室内禁止染发、烫发。（可能收取恢复原状费用）',
+      '室外泳池为温泉水，请勿将食物、泡沫或油类带入水中。',
+      '使用独立烧烤区后，请务必完全熄灭炭火并清理干净。',
+      '垃圾请分为一般、可回收和厨余。（请参照垃圾分类处标识）',
+      '退房时请关灯、锁门，并整理使用过的设施。',
+      '22点后请为相邻楼栋保持安静。',
+      '不可携带宠物入住。'
+    ],
+    facilities:[
+      {t:'独立烧烤', d:'4人35,000韩元 · 每增加1人5,000韩元 / 15:00~23:00 · 需提前1天预约 · 现场付款'},
+      {t:'室外温泉泳池', d:'四季可用 · 入住2天前预约80,000韩元，当天预约100,000韩元 · 现场付款'},
+      {t:'篝火', d:'每网30,000韩元'},
+      {t:'免费Wi-Fi·OTT', d:'客房内可用'},
+      {t:'加人', d:'未满12个月免费 · 12个月以上每人20,000韩元'}
+    ],
+    nearby:[
+      {t:'城山日出图书馆', d:'城山邑的公共图书馆 · 安静阅读与景观', c:'图书馆'},
+      {t:'城山浦教堂', d:'城山浦海岸的教堂', c:'教堂'},
+      {t:'东南排骨', d:'城山的排骨·黑猪肉餐厅', c:'餐厅'},
+      {t:'Cordelia咖啡', d:'Cordelia酒店1层咖啡厅', c:'咖啡'}
+    ],
+    bannerDemo:'当前为预览（演示）画面。连接后端后即可实际查询。',
+    demoBadge:'演示',
+    footerAddr:'济州特别自治道 西归浦市 城山邑 五照路 8-12'
+  }
+};
+
+/* =========================================================
+   상태
+   ========================================================= */
+var currentLang = 'ko';
+var state = { guestName:'', unitNo:0, alias:'', pw:'', wifi:'', checkin:'16:00', checkout:'11:00' };
+
+function $(s, r){ return (r||document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function pick(obj, path){ return path.split('.').reduce(function(o,k){ return (o==null?undefined:o[k]); }, obj); }
+
+/* ---------- 언어 ---------- */
+function detectLang(){
+  var saved = null;
+  try { saved = localStorage.getItem('soha-lang'); } catch(e){}
+  if (saved && T[saved]) return saved;
+  var n = (navigator.language || 'ko').toLowerCase();
+  if (n.indexOf('ko') === 0) return 'ko';
+  if (n.indexOf('ja') === 0) return 'ja';
+  if (n.indexOf('zh') === 0) return 'zh';
+  if (n.indexOf('en') === 0) return 'en';
+  return 'ko';
+}
+
+function setLang(lang){
+  if (!T[lang]) lang = 'ko';
+  currentLang = lang;
+  var d = T[lang];
+  document.documentElement.lang = lang;
+  document.title = d.docTitle;
+
+  $$('[data-t]').forEach(function(el){
+    var v = pick(d, el.getAttribute('data-t'));
+    if (typeof v === 'string') el.textContent = v;
+  });
+  $$('[data-t-ph]').forEach(function(el){
+    var v = pick(d, el.getAttribute('data-t-ph'));
+    if (typeof v === 'string') el.placeholder = v;
+  });
+  $$('[data-i18n-text]').forEach(function(el){
+    var v = pick(d, el.getAttribute('data-i18n-text'));
+    if (typeof v === 'string') el.textContent = v;
+  });
+  $$('.usub').forEach(function(el){
+    el.textContent = d.map.unitSub.replace('{n}', el.getAttribute('data-n'));
+  });
+  $$('#langs button').forEach(function(b){
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+  });
+  $('#banner').hidden = !DEMO;
+  if (DEMO) $('#banner').textContent = d.bannerDemo;
+  try { localStorage.setItem('soha-lang', lang); } catch(e){}
+
+  // 이미 결과 화면이면 다시 그린다
+  if ($('#panel2').classList.contains('on')) renderResult(true);
+}
+
+$('#langs').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-lang]');
+  if (b) setLang(b.getAttribute('data-lang'));
+});
+
+/* ---------- 1단계 ---------- */
+var form = $('#form'), nameEl = $('#f-name'), phoneEl = $('#f-phone'), errEl = $('#formErr');
+var submitBtn = $('#submitBtn');
+
+phoneEl.addEventListener('input', function(){
+  this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4);
+});
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = nameEl.value.trim();
+  var phone4 = phoneEl.value.replace(/[^0-9]/g, '');
+  errEl.textContent = '';
+  if (!name || phone4.length !== 4){
+    errEl.textContent = T[currentLang].s1.errEmpty;
+    (name ? phoneEl : nameEl).focus();
+    return;
+  }
+  submitBtn.disabled = true;
+  submitBtn.classList.add('loading');
+
+  lookup(name, phone4).then(function(res){
+    submitBtn.disabled = false;
+    submitBtn.classList.remove('loading');
+    if (res && res.ok) { showResult(res); }
+    else if (res && /시도가 너무 많습니다/.test(res.message || '')) errEl.textContent = T[currentLang].s1.errBusy;
+    else if (res && res.message && /연결|오류/.test(res.message)) errEl.textContent = T[currentLang].s1.errNet;
+    else errEl.textContent = T[currentLang].s1.errNotFound;
+  }).catch(function(){
+    submitBtn.disabled = false;
+    submitBtn.classList.remove('loading');
+    errEl.textContent = T[currentLang].s1.errNet;
+  });
+});
+
+/* ---------- API 호출 (CORS 실패 시 JSONP) ---------- */
+function lookup(name, phone4){
+  if (DEMO) return Promise.resolve(demoResult(name));
+  var q = '?name=' + encodeURIComponent(name) + '&phone4=' + encodeURIComponent(phone4);
+  var url = API_URL + q;
+  return fetch(url, { cache:'no-store', redirect:'follow' })
+    .then(function(r){
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    })
+    .catch(function(){ return jsonpT(url); });
+}
+
+function jsonpT(url){
+  return new Promise(function(resolve, reject){
+    var cb = 'sohaCb_' + Math.random().toString(36).slice(2);
+    var s = document.createElement('script');
+    var done = false;
+    var timer = setTimeout(function(){ if (!done){ done = true; cleanup(); reject(new Error('timeout')); } }, 15000);
+    function cleanup(){
+      clearTimeout(timer);
+      try { delete window[cb]; } catch(e){ window[cb] = undefined; }
+      if (s.parentNode) s.parentNode.removeChild(s);
+    }
+    window[cb] = function(data){ if (done) return; done = true; cleanup(); resolve(data); };
+    s.onerror = function(){ if (done) return; done = true; cleanup(); reject(new Error('network')); };
+    s.src = url + '&callback=' + cb;
+    document.body.appendChild(s);
+  });
+}
+
+function demoResult(name){
+  return { ok:true, unit:'2동 (B)', alias:'B동', pw:'0000', wifi:'',
+           checkin:'16:00', checkout:'11:00', guestName: name || '홍길동', demo:true };
+}
+
+/* ---------- 2단계 ---------- */
+function showResult(res){
+  state = {
+    guestName: res.guestName || '', alias: res.alias || res.unit || '',
+    pw: res.pw || '', wifi: res.wifi || '',
+    checkin: res.checkin || '16:00', checkout: res.checkout || '11:00',
+    unitNo: unitNoFrom(res.alias || '', res.unit || ''), demo: !!res.demo
+  };
+  renderResult(false);
+  $('#panel1').style.display = 'none';
+  $('#panel2').classList.add('on');
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+function unitNoFrom(alias, unit){
+  var m = String(alias).match(/([A-Ha-h])\s*동?/);
+  if (m) return m[1].toUpperCase().charCodeAt(0) - 64;
+  var n = String(unit).match(/(\d)\s*동/);
+  if (n) return Number(n[1]);
+  return 0;
+}
+
+function renderResult(repaintOnly){
+  var d = T[currentLang];
+
+  $('#okBadge').textContent = d.s2.okBadge + (state.demo ? ' · ' + T[currentLang].demoBadge : '');
+  $('#greet').textContent = d.s2.greet.replace('{name}', state.guestName || '');
+  $('#unitName').textContent = state.alias + (state.unitNo ? ' · ' + d.map.unitSub.replace('{n}', state.unitNo) : '');
+  $('#pw').textContent = state.pw || '—';
+  $('#inTime').textContent = state.checkin;
+  $('#outTime').textContent = state.checkout;
+
+  // 와이파이
+  if (state.wifi) { $('#wifiText').textContent = state.wifi; $('#wifiNote').textContent = ''; }
+  else { $('#wifiText').textContent = '—'; $('#wifiNote').textContent = d.s2.wifiEmpty; }
+
+  // 길안내
+  $('#dirText').textContent = d.dirs[state.unitNo] || '';
+
+  // 목록
+  $('#notices').innerHTML = d.notices.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
+  $('#facilities').innerHTML = d.facilities.map(function(f){
+    return '<li><b>' + esc(f.t) + '</b><span class="sub">' + esc(f.d) + '</span></li>';
+  }).join('');
+  $('#nearby').innerHTML = d.nearby.map(function(p){
+    return '<li><b>' + esc(p.t) + '</b> <span style="font-size:12px;color:#9a938a;">· ' + esc(p.c) + '</span>' +
+           '<span class="sub">' + esc(p.d) + '</span></li>';
+  }).join('');
+
+  // FAQ
+  $('#faq').innerHTML = d.faq.map(function(f, i){
+    return '<details' + (i === 0 ? ' open' : '') + '>' +
+      '<summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>';
+  }).join('');
+
+  paintMap();
+
+  if (!repaintOnly) { $('#copy').classList.remove('done'); $('#copy').textContent = d.s2.copy; }
+}
+
+function paintMap(){
+  var g = $('#hl');
+  $$('.unit').forEach(function(u){
+    u.classList.remove('on');
+    var r = u.querySelector('rect');
+    if (r){ r.setAttribute('fill', '#fffefb'); r.setAttribute('stroke', '#ded3bf'); r.setAttribute('stroke-width', '1.5'); }
+    var t = u.querySelector('text'); if (t) t.setAttribute('fill', '#2d5a43');
+    var s = u.querySelector('.usub'); if (s) s.setAttribute('fill', '#8a8175');
+  });
+  g.style.display = 'none';
+  g.innerHTML = '';
+
+  if (!state.unitNo) return;
+  var unit = $('.unit[data-unit="' + state.unitNo + '"]');
+  if (!unit) return;
+  var r = unit.querySelector('rect');
+  var x = Number(r.getAttribute('x')), y = Number(r.getAttribute('y'));
+  var w = Number(r.getAttribute('width')), h = Number(r.getAttribute('height'));
+  var cx = x + w / 2;
+
+  r.setAttribute('fill', '#2d5a43');
+  r.setAttribute('stroke', '#1f4030');
+  r.setAttribute('stroke-width', '2');
+  unit.querySelector('text').setAttribute('fill', '#ffffff');
+  unit.querySelector('.usub').setAttribute('fill', '#c9ded1');
+
+  var above = y < 200;                 // 위쪽 줄이면 위에, 아래쪽 줄이면 위쪽(도로 쪽)에 핀
+  var pinY = above ? y - 16 : y - 16;
+  var ring = '<rect x="' + (x - 7) + '" y="' + (y - 7) + '" width="' + (w + 14) + '" height="' + (h + 14) +
+             '" rx="17" fill="none" stroke="#2d5a43" stroke-width="2.5" opacity=".28"/>';
+  var pin = '<g><circle cx="' + cx + '" cy="' + pinY + '" r="13" fill="#b08b46"/>' +
+            '<circle cx="' + cx + '" cy="' + pinY + '" r="4.5" fill="#fff"/>' +
+            '<path d="M ' + (cx - 5) + ' ' + (pinY + 10) + ' L ' + (cx + 5) + ' ' + (pinY + 10) + ' L ' + cx + ' ' + (pinY + 18) + ' Z" fill="#b08b46"/></g>';
+  g.innerHTML = ring + pin;
+  g.style.display = 'block';
+
+  // 핀이 화면 밖으로 나가지 않게
+  if (above) { unit.parentNode.appendChild(g); } 
+}
+
+/* ---------- 복사 · 초기화 ---------- */
+$('#copy').addEventListener('click', function(){
+  var btn = this, txt = state.pw;
+  var done = function(){
+    btn.classList.add('done');
+    btn.textContent = T[currentLang].s2.copied;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent = T[currentLang].s2.copy; }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(fallback);
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly','');
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(e){}
+    document.body.removeChild(ta);
+  }
+});
+
+/* ---------- 문의 보내기 ---------- */
+$('#inqForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var d = T[currentLang].s2;
+  var contact = $('#inq-contact').value.trim();
+  var message = $('#inq-message').value.trim();
+  var err = $('#inqErr'), btn = $('#inqBtn');
+  err.textContent = '';
+  err.style.color = '';
+  if (contact.length < 5 || message.length < 2){
+    err.textContent = d.inqErr;
+    return;
+  }
+  var original = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = d.inqSending;
+
+  var payload = JSON.stringify({
+    unit: state.alias || '',
+    name: state.guestName || '',
+    contact: contact,
+    message: message
+  });
+
+  var done = function(ok){
+    btn.disabled = false;
+    btn.textContent = original;
+    if (ok){
+      $('#inqForm').reset();
+      err.style.color = '#15803d';
+      err.textContent = d.inqSent;
+      setTimeout(function(){ err.textContent = ''; err.style.color = ''; }, 6000);
+    } else {
+      err.textContent = d.inqErrNet;
+    }
+  };
+
+  if (DEMO) { setTimeout(function(){ done(true); }, 400); return; }
+
+  // 프리플라이트를 피하려고 text/plain + no-cors 로 보낸다(응답 본문은 읽지 않음)
+  fetch(API_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    cache: 'no-store',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: payload
+  }).then(function(){ done(true); }).catch(function(){ done(false); });
+});
+
+$('#reset').addEventListener('click', function(){
+  $('#panel2').classList.remove('on');
+  $('#panel1').style.display = '';
+  form.reset(); errEl.textContent = '';
+  nameEl.focus();
+  window.scrollTo({ top:0, behavior:'smooth' });
+});
+
+/* ---------- 시작 ---------- */
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+  return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+
+setLang(detectLang());
+</script>
+</body>
+</html>
