@@ -58,7 +58,12 @@
   .field input:focus{border-color:var(--green); box-shadow:0 0 0 4px rgba(45,90,67,.1);}
   .field input::placeholder{color:#b7b0a6;}
   #f-phone{letter-spacing:.32em; font-weight:700;}
+  /* 동명이인일 때만 열리는 2차 확인 칸 */
+  .field.more{overflow:hidden;}
+  .field.more.show{animation:reveal .35s ease;}
+  @keyframes reveal{from{opacity:0; transform:translateY(-6px);} to{opacity:1; transform:none;}}
   .err{margin:4px 2px 0; min-height:20px; font-size:13.5px; color:var(--danger); font-weight:600;}
+  .err.info{color:#8a6a2f;}
   .btn{
     display:flex; align-items:center; justify-content:center; gap:8px; width:100%;
     padding:16px; font:inherit; font-size:16.5px; font-weight:700; color:#fff;
@@ -224,12 +229,13 @@
       <div class="field">
         <label for="f-name" data-t="s1.nameLabel"></label>
         <input id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words"
-               enterkeyhint="next" data-t-ph="s1.namePh">
+               enterkeyhint="go" data-t-ph="s1.namePh">
       </div>
-      <div class="field">
-        <label for="f-phone" data-t="s1.phoneLabel"></label>
+      <!-- 같은 이름의 예약이 있을 때만 JS가 열어 주는 2차 확인 칸 -->
+      <div class="field more" id="phoneField" hidden>
+        <label for="f-phone" data-t="s1.phoneLabelExtra"></label>
         <input id="f-phone" name="phone4" type="tel" inputmode="numeric" maxlength="4"
-               pattern="[0-9]*" autocomplete="off" enterkeyhint="done" data-t-ph="s1.phonePh">
+               pattern="[0-9]*" autocomplete="off" enterkeyhint="done" data-t-ph="s1.phonePhExtra">
       </div>
       <p class="err" id="formErr" role="alert" aria-live="assertive"></p>
       <button class="btn" id="submitBtn" type="submit">
@@ -495,14 +501,17 @@ var T = {
   ko: {
     docTitle:'소하스테이 셀프 체크인 | SOHA STAY Self Check-in',
     s1:{ badge:'도착을 환영합니다', title:'셀프 체크인',
-      lead:'예약자 성함과 휴대폰 번호 뒤 4자리를 입력하시면, 배정된 동과 도어락 비밀번호를 바로 확인하실 수 있습니다.',
+      lead:'예약자 성함을 입력하시면, 배정된 동과 도어락 비밀번호를 바로 확인하실 수 있습니다. 같은 이름의 예약이 있을 때만 전화번호 뒤 4자리를 확인합니다.',
       nameLabel:'예약자 성함', namePh:'예약자 성함을 입력해 주세요',
-      phoneLabel:'휴대폰 뒤 4자리', phonePh:'예: 1234',
+      phoneLabelExtra:'전화번호 뒤 4자리 · 확인코드', phonePhExtra:'예: 1234',
       submit:'객실 및 비밀번호 확인',
       privacy:'입력하신 정보는 오늘의 예약 확인에만 사용되며 저장되지 않습니다.',
       helpPrefix:'확인이 안 되시면 소하스테이',
-      errEmpty:'성함과 휴대폰 뒤 4자리를 모두 입력해 주세요.',
-      errNotFound:'일치하는 오늘 예약을 찾지 못했습니다. 성함과 뒤 4자리를 확인해 주세요.',
+      errNameEmpty:'예약자 성함을 입력해 주세요.',
+      errPhone4:'전화번호 뒤 4자리 또는 확인코드를 입력해 주세요.',
+      errNotFound:'일치하는 오늘 예약을 찾지 못했습니다. 예약자 성함을 확인해 주세요.',
+      needExtra:'같은 이름의 예약이 있습니다. 예약하실 때 안내받은 전화번호 뒤 4자리(또는 확인코드)를 입력해 주세요.',
+      needExtraWrong:'입력하신 번호가 예약 정보와 일치하지 않습니다. 다시 확인해 주세요.',
       errNet:'연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.',
       errBusy:'시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.'
     },
@@ -574,7 +583,7 @@ var T = {
     faq:[
       {q:'입실과 퇴실 시간은 몇 시인가요?', a:'입실 16:00, 퇴실 11:00입니다. 숙소 사정에 따라 조정될 수 있습니다.'},
       {q:'조기 입실·지연 퇴실이 가능한가요?', a:'기본 제공은 아니며, 당일 청소와 예약 상황에 따라 가능합니다. 방문 전 010-7941-4172로 문의해 주세요.'},
-      {q:'도어락 비밀번호를 잊어버렸어요.', a:'이 페이지에서 예약자 성함과 휴대폰 뒤 4자리를 다시 입력하시면 확인하실 수 있습니다. 확인이 안 되면 운영 번호로 연락해 주세요.'},
+      {q:'도어락 비밀번호를 잊어버렸어요.', a:'이 페이지에서 예약자 성함을 다시 입력하시면 확인하실 수 있습니다. 같은 이름의 예약이 있으면 전화번호 뒤 4자리를 함께 입력해 주세요. 확인이 안 되면 운영 번호로 연락해 주세요.'},
       {q:'Wi-Fi는 어떻게 사용하나요?', a:'전 객실 무료 Wi-Fi와 OTT를 이용하실 수 있습니다. 비밀번호는 객실 안내문에 적혀 있습니다.'},
       {q:'바베큐 이용료와 이용 시간은?', a:'4인 기준 35,000원, 1인 추가 5,000원이며 15:00~23:00 이용입니다. 1일 전 예약이 필요하고 현장 결제입니다.'},
       {q:'야외수영장은 언제나 이용할 수 있나요?', a:'사계절 이용 가능한 온천수 수영장입니다. 숙박 2일 전 예약은 80,000원, 당일 예약은 100,000원이며 현장 결제입니다.'},
@@ -627,14 +636,17 @@ var T = {
   en: {
     docTitle:'SOHA STAY Self Check-in',
     s1:{ badge:'Welcome', title:'Self Check-in',
-      lead:'Enter the reservation name and the last 4 digits of your mobile number to see your assigned building and door lock code.',
+      lead:'Enter the reservation name to see your assigned building and door lock code. Only when another reservation has the same name do we ask for the last 4 digits of your phone.',
       nameLabel:'Reservation name', namePh:'Enter the reservation name',
-      phoneLabel:'Last 4 digits of mobile', phonePh:'e.g. 1234',
+      phoneLabelExtra:'Last 4 digits · confirmation code', phonePhExtra:'e.g. 1234',
       submit:'Find my room & code',
       privacy:'Your details are used only to look up today\u2019s reservation and are not stored.',
       helpPrefix:'Need help? Call SOHA STAY',
-      errEmpty:'Please enter both your name and the last 4 digits.',
-      errNotFound:'No reservation found for today. Please check your name and the last 4 digits.',
+      errNameEmpty:'Please enter the reservation name.',
+      errPhone4:'Please enter the last 4 digits or the confirmation code.',
+      errNotFound:'No reservation found for today. Please check the reservation name.',
+      needExtra:'Another reservation has the same name. Please enter the last 4 digits of the phone number on your booking (or the confirmation code we sent).',
+      needExtraWrong:'That number does not match the reservation. Please check and try again.',
       errNet:'Connection problem. Please try again in a moment.',
       errBusy:'Too many attempts. Please try again in a moment.'
     },
@@ -706,7 +718,7 @@ var T = {
     faq:[
       {q:'What are the check-in and check-out times?', a:'Check-in is 16:00 and check-out is 11:00. Times may be adjusted by the property.'},
       {q:'Can I check in early or check out late?', a:'It is not guaranteed and depends on same-day cleaning and bookings. Please call 010-7941-4172 before you arrive.'},
-      {q:'I forgot the door lock code.', a:'You can look it up again on this page with the reservation name and the last 4 digits of your phone. If it still fails, please call us.'},
+      {q:'I forgot the door lock code.', a:'You can look it up again on this page with your reservation name. If another reservation has the same name, enter the last 4 digits of your phone too. If it still fails, please call us.'},
       {q:'How do I use the Wi-Fi?', a:'Free Wi-Fi and OTT are available in every building. The password is on the notice inside your room.'},
       {q:'What is the BBQ fee and when can I use it?', a:'KRW 35,000 for 4 people, plus KRW 5,000 per extra person, 15:00-23:00. Book one day ahead and pay on site.'},
       {q:'Can I use the outdoor pool anytime?', a:'It is a hot spring pool open year-round. KRW 80,000 if booked two days ahead, KRW 100,000 on the day, paid on site.'},
@@ -759,14 +771,17 @@ var T = {
   ja: {
     docTitle:'SOHA STAY セルフチェックイン',
     s1:{ badge:'ようこそ', title:'セルフチェックイン',
-      lead:'予約者名と携帯電話番号の下4桁を入力すると、割り当てられた棟とドアロックの暗証番号が表示されます。',
+      lead:'予約者名を入力すると、割り当てられた棟とドアロックの暗証番号が表示されます。同じ名前の予約がある場合のみ、電話番号の下4桁を確認します。',
       nameLabel:'予約者名', namePh:'予約者名を入力してください',
-      phoneLabel:'携帯電話番号の下4桁', phonePh:'例：1234',
+      phoneLabelExtra:'電話番号の下4桁・確認コード', phonePhExtra:'例：1234',
       submit:'部屋と暗証番号を確認',
       privacy:'入力された情報は本日の予約確認にのみ使用され、保存されません。',
       helpPrefix:'確認できない場合はSOHA STAYまで',
-      errEmpty:'お名前と下4桁の両方を入力してください。',
-      errNotFound:'本日の予約が見つかりませんでした。お名前と下4桁をご確認ください。',
+      errNameEmpty:'予約者名を入力してください。',
+      errPhone4:'電話番号の下4桁または確認コードを入力してください。',
+      errNotFound:'本日の予約が見つかりませんでした。予約者名をご確認ください。',
+      needExtra:'同じ名前の予約があります。ご予約時にお知らせした電話番号の下4桁（または確認コード）を入力してください。',
+      needExtraWrong:'入力された番号が予約情報と一致しません。もう一度ご確認ください。',
       errNet:'通信が不安定です。しばらくしてからもう一度お試しください。',
       errBusy:'試行回数が多すぎます。しばらくしてからお試しください。'
     },
@@ -838,7 +853,7 @@ var T = {
     faq:[
       {q:'チェックイン・チェックアウトは何時ですか？', a:'チェックイン16:00、チェックアウト11:00です。宿の都合により変更となる場合があります。'},
       {q:'アーリーチェックイン・レイトチェックアウトはできますか？', a:'基本サービスではなく、当日の清掃・予約状況により可能な場合があります。ご到着前に010-7941-4172までお問い合わせください。'},
-      {q:'ドアロックの暗証番号を忘れました。', a:'このページで予約者名と携帯電話番号の下4桁を入力すると再確認できます。うまくいかない場合は宿までご連絡ください。'},
+      {q:'ドアロックの暗証番号を忘れました。', a:'このページで予約者名を入力すると再確認できます。同じ名前の予約がある場合は、電話番号の下4桁もご入力ください。うまくいかない場合は宿までご連絡ください。'},
       {q:'Wi-Fiはどう使いますか？', a:'全棟で無料Wi-FiとOTTが利用できます。パスワードは客室内の案内に記載しています。'},
       {q:'バーベキューの料金と利用時間は？', a:'4名様35,000ウォン、1名追加5,000ウォン、15:00〜23:00です。前日までの予約が必要で、現地払いです。'},
       {q:'屋外プールはいつでも使えますか？', a:'通年利用できる温泉プールです。2日前予約80,000ウォン、当日予約100,000ウォン、現地払いです。'},
@@ -891,14 +906,17 @@ var T = {
   zh: {
     docTitle:'SOHA STAY 自助入住',
     s1:{ badge:'欢迎光临', title:'自助入住',
-      lead:'请输入预订人姓名和手机号后4位，即可查看分配给您的客房栋和门锁密码。',
+      lead:'请输入预订人姓名，即可查看分配给您的客房栋和门锁密码。仅当有同名预订时，才需要输入手机号后4位。',
       nameLabel:'预订人姓名', namePh:'请输入预订人姓名',
-      phoneLabel:'手机号后4位', phonePh:'例：1234',
+      phoneLabelExtra:'手机号后4位 · 确认码', phonePhExtra:'例：1234',
       submit:'查询房间和密码',
       privacy:'所填信息仅用于查询今日预订，不会保存。',
       helpPrefix:'如无法查询，请联系SOHA STAY',
-      errEmpty:'请填写姓名和手机号后4位。',
-      errNotFound:'未找到今日的预订，请确认姓名和手机号后4位。',
+      errNameEmpty:'请输入预订人姓名。',
+      errPhone4:'请输入手机号后4位或确认码。',
+      errNotFound:'未找到今日的预订，请确认预订人姓名。',
+      needExtra:'有同名预订。请输入预订时告知的手机号后4位（或确认码）。',
+      needExtraWrong:'输入的号码与预订信息不一致，请重新确认。',
       errNet:'网络连接不稳定，请稍后重试。',
       errBusy:'尝试次数过多，请稍后重试。'
     },
@@ -970,7 +988,7 @@ var T = {
     faq:[
       {q:'入住和退房时间是几点？', a:'入住16:00，退房11:00，可能根据住宿情况调整。'},
       {q:'可以提前入住或延迟退房吗？', a:'不保证提供，视当天清洁和预订情况而定。抵达前请拨打010-7941-4172咨询。'},
-      {q:'忘记门锁密码了。', a:'可在本页输入预订人姓名和手机号后4位重新查询。如仍无法查询，请联系住宿。'},
+      {q:'忘记门锁密码了。', a:'可在本页输入预订人姓名重新查询。如有同名预订，请一并输入手机号后4位。如仍无法查询，请联系住宿。'},
       {q:'如何使用Wi-Fi？', a:'所有客房提供免费Wi-Fi和OTT，密码写在客房内的说明上。'},
       {q:'烧烤费用和使用时间？', a:'4人35,000韩元，每增加1人5,000韩元，15:00~23:00。需提前1天预约，现场付款。'},
       {q:'室外泳池随时可以使用吗？', a:'是四季可用的温泉泳池。入住2天前预约80,000韩元，当天预约100,000韩元，现场付款。'},
@@ -1074,10 +1092,12 @@ function setLang(lang){
   try { localStorage.setItem('soha-lang', lang); } catch(e){}
 
   // 언어를 바꾸면 이전 언어로 남아 있던 안내·오류 문구를 지운다
-  ['#inqErr', '#cbErr'].forEach(function(s){
+  ['#inqErr', '#cbErr', '#formErr'].forEach(function(s){
     var el = $(s);
-    if (el) { el.textContent = ''; el.style.color = ''; }
+    if (el) { el.textContent = ''; el.style.color = ''; el.classList.remove('info'); }
   });
+  // 동명이인 안내가 떠 있는 중이면 새 언어로 다시 써 준다
+  if (phoneShown()) { errEl.classList.add('info'); errEl.textContent = d.s1.needExtra; }
 
   // 이미 결과 화면이면 다시 그린다
   if ($('#panel2').classList.contains('on')) renderResult(true);
@@ -1090,20 +1110,55 @@ $('#langs').addEventListener('click', function(e){
 
 /* ---------- 1단계 ---------- */
 var form = $('#form'), nameEl = $('#f-name'), phoneEl = $('#f-phone'), errEl = $('#formErr');
+var phoneField = $('#phoneField');
 var submitBtn = $('#submitBtn');
 
 phoneEl.addEventListener('input', function(){
   this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4);
 });
 
+/* 2차 확인 칸(전화번호 뒤 4자리/확인코드)은 같은 이름의 예약이 있을 때만 연다. */
+function phoneShown(){ return !phoneField.hidden; }
+function openPhoneField(){
+  if (phoneShown()) return;
+  phoneField.hidden = false;
+  phoneField.classList.add('show');
+  try { phoneField.scrollIntoView({ behavior:'smooth', block:'center' }); } catch(e){}
+  setTimeout(function(){ try { phoneEl.focus({ preventScroll:true }); } catch(e){} }, 60);
+}
+function closePhoneField(){
+  phoneField.hidden = true;
+  phoneField.classList.remove('show');
+  phoneEl.value = '';
+}
+function askExtra(){
+  var d = T[currentLang].s1;
+  if (!phoneShown()){
+    openPhoneField();
+    errEl.classList.add('info');
+    errEl.textContent = d.needExtra;
+  } else {
+    errEl.classList.remove('info');
+    errEl.textContent = d.needExtraWrong;
+    phoneEl.focus();
+  }
+}
+
 form.addEventListener('submit', function(e){
   e.preventDefault();
+  var d = T[currentLang].s1;
   var name = nameEl.value.trim();
   var phone4 = phoneEl.value.replace(/[^0-9]/g, '');
   errEl.textContent = '';
-  if (!name || phone4.length !== 4){
-    errEl.textContent = T[currentLang].s1.errEmpty;
-    (name ? phoneEl : nameEl).focus();
+  errEl.classList.remove('info');
+  if (!name){
+    errEl.textContent = d.errNameEmpty;
+    nameEl.focus();
+    return;
+  }
+  if (phoneShown() && phone4.length !== 4){
+    errEl.textContent = d.errPhone4;
+    phoneEl.focus();
     return;
   }
   submitBtn.disabled = true;
@@ -1113,20 +1168,23 @@ form.addEventListener('submit', function(e){
     submitBtn.disabled = false;
     submitBtn.classList.remove('loading');
     if (res && res.ok) { showResult(res, phone4); }
-    else if (res && /시도가 너무 많습니다/.test(res.message || '')) errEl.textContent = T[currentLang].s1.errBusy;
-    else if (res && res.message && /연결|오류/.test(res.message)) errEl.textContent = T[currentLang].s1.errNet;
-    else errEl.textContent = T[currentLang].s1.errNotFound;
+    else if (res && res.needExtra) { askExtra(); }
+    else if (res && /시도가 너무 많습니다/.test(res.message || '')) errEl.textContent = d.errBusy;
+    else if (res && res.message && /연결|오류/.test(res.message)) errEl.textContent = d.errNet;
+    else errEl.textContent = d.errNotFound;
   }).catch(function(){
     submitBtn.disabled = false;
     submitBtn.classList.remove('loading');
-    errEl.textContent = T[currentLang].s1.errNet;
+    errEl.textContent = d.errNet;
   });
 });
 
 /* ---------- API 호출 (CORS 실패 시 JSONP) ---------- */
 function lookup(name, phone4){
   if (DEMO) return Promise.resolve(demoResult(name));
-  var q = '?name=' + encodeURIComponent(name) + '&phone4=' + encodeURIComponent(phone4);
+  /* 이름만으로 먼저 조회하고, 동명이인일 때만 phone4 를 붙여 다시 부른다. */
+  var q = '?name=' + encodeURIComponent(name);
+  if (phone4) q += '&phone4=' + encodeURIComponent(phone4);
   var url = API_URL + q;
   return fetch(url, { cache:'no-store', redirect:'follow' })
     .then(function(r){
@@ -1489,7 +1547,10 @@ $('#reset').addEventListener('click', function(){
   $('#panel2').classList.remove('on');
   $('#panel1').style.display = '';
   state.coState = '';
-  form.reset(); errEl.textContent = '';
+  form.reset();
+  errEl.textContent = '';
+  errEl.classList.remove('info');
+  closePhoneField();
   nameEl.focus();
   window.scrollTo({ top:0, behavior:'smooth' });
 });
