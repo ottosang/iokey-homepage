@@ -134,7 +134,7 @@ function saveCheckout(body) {
     if (already) {
       return {
         ok: true, already: true, unit: String(already[&#x27;동&#x27;] || &#x27;&#x27;),
-        at: String(already[&#x27;체크아웃시각&#x27;] || &#x27;&#x27;),
+        at: cellTime(already[&#x27;체크아웃시각&#x27;], ss.getSpreadsheetTimeZone()),
         message: &#x27;이미 체크아웃이 완료된 예약입니다. 이용해 주셔서 감사합니다!&#x27;
       };
     }
@@ -167,6 +167,14 @@ function unitMatches(rowUnit, wanted) {
   if (wl) return wl === rl;
   if (wn) return wn === rn;
   return normKey(rowUnit).indexOf(normKey(wanted)) === 0;
+}
+
+/** 시트 셀 값을 &#x27;yyyy-MM-dd HH:mm&#x27; 문구로. Date 로 저장돼 있으면 시트 시간대 기준으로 읽는다. */
+function cellTime(v, tz) {
+  if (v instanceof Date &amp;&amp; !isNaN(v.getTime())) {
+    return Utilities.formatDate(v, tz || TZ, &#x27;yyyy-MM-dd HH:mm&#x27;);
+  }
+  return String(v == null ? &#x27;&#x27; : v).trim();
 }
 
 /** [입실명단] 한 행을 &#x27;체크아웃완료&#x27;로 바꾸고 &#x27;체크아웃시각&#x27;을 기록한다. 기록한 시각을 돌려준다. */
