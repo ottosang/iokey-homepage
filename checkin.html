@@ -1201,8 +1201,9 @@ function applyPhone(){
 $$('.tabs button').forEach(function(b){
   b.addEventListener('click', function(){
     var key = b.getAttribute('data-tab');
+    var panes = { call:'paneCall', note:'paneNote' };
     $$('.tabs button').forEach(function(x){ x.setAttribute('aria-selected', String(x === b)); });
-    $$('.pane').forEach(function(p){ p.classList.toggle('on', p.id === 'pane-' + key); });
+    $$('.pane').forEach(function(p){ p.classList.toggle('on', p.id === panes[key]); });
     var first = $('.pane.on input, .pane.on textarea');
     if (first) setTimeout(function(){ try { first.focus({ preventScroll:true }); } catch(e){} }, 30);
   });
