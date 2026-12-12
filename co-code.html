@@ -177,8 +177,11 @@ function markCheckout(sheet, sheetRow) {
 
   var outCol = head.indexOf(&#x27;체크아웃시각&#x27;) + 1;
   if (!outCol) {
-    outCol = head.length + 1;
-    head.push(&#x27;체크아웃시각&#x27;);
+    // 빈 머리글 칸이 있으면 그 칸에, 없으면 끝 다음 칸에 새로 만든다(중간 빈 열을 남기지 않음)
+    for (var c = 0; c &lt; head.length; c++) {
+      if (!head[c]) { outCol = c + 1; break; }
+    }
+    if (!outCol) outCol = head.length + 1;
     sheet.getRange(1, outCol).setValue(&#x27;체크아웃시각&#x27;);
   }
   sheet.getRange(sheetRow, outCol).setValue(now);
