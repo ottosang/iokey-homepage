@@ -114,6 +114,13 @@
   .mini .v{font-size:15px; font-weight:700; margin:0; line-height:1.4;}
   .mini .s{font-size:12px; color:var(--muted); margin:3px 0 0; font-weight:500;}
   .note{font-size:12px; color:var(--faint); margin:8px 2px 0; line-height:1.5;}
+  /* 퇴실(체크아웃 완료) 버튼 */
+  .co-card{background:linear-gradient(180deg,#fffdf8,#faf5ea); border-color:#e8dcc3;}
+  .co-card h2::before{background:var(--gold);}
+  .co-btn{background:#8a6a2f; box-shadow:0 6px 16px rgba(138,106,47,.22); line-height:1.4;}
+  .co-btn.done{background:var(--green); box-shadow:none;}
+  .co-msg{margin:10px 2px 0; min-height:18px; font-size:13.5px; font-weight:700; color:var(--danger); line-height:1.5;}
+  .co-msg.ok{color:#15803d;}
 
   /* 약도 */
   .mapbox{margin-top:2px; background:var(--card-2); border-radius:14px; overflow:hidden; border:1px solid #efe8da;}
@@ -251,6 +258,15 @@
       </div>
     </div>
     <p class="note" data-t="s2.timeNote"></p>
+
+    <div class="card co-card" id="coCard">
+      <h2 data-t="s2.coTitle"></h2>
+      <p class="note" style="margin:-4px 0 12px;" data-t="s2.coDesc"></p>
+      <button class="btn co-btn" type="button" id="coBtn">
+        <span class="spin" aria-hidden="true"></span><span id="coBtnLabel" data-t="s2.coBtn"></span>
+      </button>
+      <p class="co-msg" id="coMsg" role="status" aria-live="polite"></p>
+    </div>
 
     <div class="card">
       <h2 data-t="s2.wifiLabel"></h2>
@@ -476,6 +492,15 @@ var T = {
       copy:'복사', copied:'복사됨',
       inLabel:'입실', outLabel:'퇴실',
       timeNote:'입실·퇴실 시간은 숙소 사정에 따라 조정될 수 있습니다.',
+      coTitle:'퇴실 안내',
+      coDesc:'짐을 챙기고 문을 잠근 뒤, 아래 버튼을 눌러 퇴실을 알려 주세요. 운영자가 바로 확인합니다.',
+      coBtn:'🚪 체크아웃 완료 (퇴실 알림)',
+      coConfirm:'체크아웃을 완료로 알릴까요? 한 번 보내면 되돌릴 수 없습니다.',
+      coSending:'보내는 중…',
+      coDone:'✅ 체크아웃 완료',
+      coMsgDone:'체크아웃이 완료되었습니다. 이용해 주셔서 감사합니다!',
+      coMsgAlready:'이미 체크아웃이 완료된 예약입니다. 이용해 주셔서 감사합니다!',
+      coMsgFail:'전송하지 못했습니다. 잠시 후 다시 시도하시거나 010-7941-4172로 연락해 주세요.',
       wifiLabel:'공용 Wi-Fi',
       wifiEmpty:'객실 안내문의 Wi-Fi 정보를 확인해 주세요.',
       mapTitle:'동 안내 약도',
@@ -595,6 +620,15 @@ var T = {
       copy:'Copy', copied:'Copied',
       inLabel:'Check-in', outLabel:'Check-out',
       timeNote:'Check-in and check-out times may be adjusted by the property.',
+      coTitle:'Check-out',
+      coDesc:'Pack up and lock the door, then tap the button below to let us know you have checked out.',
+      coBtn:'🚪 Check-out Complete',
+      coConfirm:'Mark your check-out as complete? This cannot be undone.',
+      coSending:'Sending…',
+      coDone:'✅ Checked out',
+      coMsgDone:'Your check-out is complete. Thank you for staying with us!',
+      coMsgAlready:'Your check-out is already recorded. Thank you for staying with us!',
+      coMsgFail:'Could not send. Please try again later or call 010-7941-4172.',
       wifiLabel:'Wi-Fi',
       wifiEmpty:'Please see the Wi-Fi notice inside your room.',
       mapTitle:'Building map',
@@ -714,6 +748,15 @@ var T = {
       copy:'コピー', copied:'コピーしました',
       inLabel:'チェックイン', outLabel:'チェックアウト',
       timeNote:'チェックイン・アウトの時間は宿の都合により変更となる場合があります。',
+      coTitle:'チェックアウトのご案内',
+      coDesc:'お荷物をまとめて鍵をかけ、下のボタンを押してお知らせください。',
+      coBtn:'🚪 チェックアウト完了',
+      coConfirm:'チェックアウト完了として送信しますか？送信後は取り消せません。',
+      coSending:'送信中…',
+      coDone:'✅ チェックアウト済み',
+      coMsgDone:'チェックアウトが完了しました。ご利用いただきありがとうございました。',
+      coMsgAlready:'すでにチェックアウト済みです。ご利用いただきありがとうございました。',
+      coMsgFail:'送信できませんでした。しばらくしてから再度お試しいただくか、010-7941-4172までご連絡ください。',
       wifiLabel:'Wi-Fi',
       wifiEmpty:'客室内の案内でWi-Fi情報をご確認ください。',
       mapTitle:'棟の案内図',
@@ -833,6 +876,15 @@ var T = {
       copy:'复制', copied:'已复制',
       inLabel:'入住', outLabel:'退房',
       timeNote:'入住和退房时间可能根据住宿情况调整。',
+      coTitle:'退房提醒',
+      coDesc:'收拾好行李并锁好门后，请按下方按钮通知我们您已退房。',
+      coBtn:'🚪 退房完成',
+      coConfirm:'确认要提交退房吗？提交后无法撤销。',
+      coSending:'提交中…',
+      coDone:'✅ 已退房',
+      coMsgDone:'退房已完成，感谢您的入住！',
+      coMsgAlready:'您的退房已记录，感谢您的入住！',
+      coMsgFail:'发送失败，请稍后重试，或拨打 010-7941-4172 联系我们。',
       wifiLabel:'Wi-Fi',
       wifiEmpty:'请查看客房内的Wi-Fi说明。',
       mapTitle:'楼栋示意图',
@@ -937,7 +989,7 @@ var T = {
    상태
    ========================================================= */
 var currentLang = 'ko';
-var state = { guestName:'', unitNo:0, alias:'', pw:'', wifi:'', checkin:'16:00', checkout:'11:00' };
+var state = { guestName:'', unitNo:0, alias:'', pw:'', wifi:'', checkin:'16:00', checkout:'11:00', last4:'', coState:'' };
 
 function $(s, r){ return (r||document).querySelector(s); }
 function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
@@ -1024,7 +1076,7 @@ form.addEventListener('submit', function(e){
   lookup(name, phone4).then(function(res){
     submitBtn.disabled = false;
     submitBtn.classList.remove('loading');
-    if (res && res.ok) { showResult(res); }
+    if (res && res.ok) { showResult(res, phone4); }
     else if (res && /시도가 너무 많습니다/.test(res.message || '')) errEl.textContent = T[currentLang].s1.errBusy;
     else if (res && res.message && /연결|오류/.test(res.message)) errEl.textContent = T[currentLang].s1.errNet;
     else errEl.textContent = T[currentLang].s1.errNotFound;
@@ -1072,12 +1124,13 @@ function demoResult(name){
 }
 
 /* ---------- 2단계 ---------- */
-function showResult(res){
+function showResult(res, last4){
   state = {
     guestName: res.guestName || '', alias: res.alias || res.unit || '',
     pw: res.pw || '', wifi: res.wifi || '',
     checkin: res.checkin || '16:00', checkout: res.checkout || '11:00',
-    unitNo: unitNoFrom(res.alias || '', res.unit || ''), demo: !!res.demo
+    unitNo: unitNoFrom(res.alias || '', res.unit || ''), demo: !!res.demo,
+    last4: last4 || '', coState: ''
   };
   renderResult(false);
   $('#panel1').style.display = 'none';
@@ -1133,6 +1186,8 @@ function renderResult(repaintOnly){
   }).join('');
 
   paintMap();
+
+  renderCoBtn();
 
   if (!repaintOnly) { $('#copy').classList.remove('done'); $('#copy').textContent = d.s2.copy; }
 }
@@ -1318,9 +1373,82 @@ $('#inqForm').addEventListener('submit', function(e){
   }).then(function(){ done(true); }).catch(function(){ done(false); });
 });
 
+/* ---------- 🚪 체크아웃 완료 (퇴실 알림) ---------- */
+function renderCoBtn(){
+  var d = T[currentLang].s2;
+  var btn = $('#coBtn'), label = $('#coBtnLabel'), msg = $('#coMsg');
+  if (!btn) return;
+  if (state.coState){
+    btn.disabled = true;
+    btn.classList.add('done');
+    label.textContent = d.coDone;
+    msg.className = 'co-msg ok';
+    msg.textContent = state.coState === 'already' ? d.coMsgAlready : d.coMsgDone;
+  } else {
+    btn.disabled = false;
+    btn.classList.remove('done');
+    label.textContent = d.coBtn;
+    msg.className = 'co-msg';
+    msg.textContent = '';
+  }
+}
+
+function sendCheckout(){
+  var payload = JSON.stringify({
+    type: 'checkout',
+    name: state.guestName || '',
+    last4: state.last4 || '',
+    unit: state.alias || ''
+  });
+  if (DEMO) return Promise.resolve({ ok: true, demo: true });
+  var opts = {
+    method: 'POST',
+    cache: 'no-store',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: payload
+  };
+  // 응답 본문(JSON)을 읽어 '이미 완료'까지 구분하고, 읽지 못하면 no-cors 로 한 번 더 보낸다.
+  return fetch(API_URL, Object.assign({ mode: 'cors', redirect: 'follow' }, opts))
+    .then(function(r){ return r.json(); })
+    .catch(function(){
+      return fetch(API_URL, Object.assign({ mode: 'no-cors' }, opts))
+        .then(function(){ return { ok: true, sent: true }; })
+        .catch(function(){ return { ok: false }; });
+    });
+}
+
+$('#coBtn').addEventListener('click', function(){
+  var d = T[currentLang].s2;
+  if (state.coState) return;
+  if (!window.confirm(d.coConfirm)) return;
+  var btn = this, msg = $('#coMsg');
+  btn.disabled = true;
+  btn.classList.add('loading');
+  msg.className = 'co-msg';
+  msg.textContent = d.coSending;
+
+  sendCheckout().then(function(res){
+    btn.classList.remove('loading');
+    if (res && res.ok === false){
+      btn.disabled = false;
+      msg.className = 'co-msg';
+      msg.textContent = d.coMsgFail;
+      return;
+    }
+    state.coState = (res && res.already) ? 'already' : 'done';
+    renderCoBtn();
+  }).catch(function(){
+    btn.classList.remove('loading');
+    btn.disabled = false;
+    msg.className = 'co-msg';
+    msg.textContent = d.coMsgFail;
+  });
+});
+
 $('#reset').addEventListener('click', function(){
   $('#panel2').classList.remove('on');
   $('#panel1').style.display = '';
+  state.coState = '';
   form.reset(); errEl.textContent = '';
   nameEl.focus();
   window.scrollTo({ top:0, behavior:'smooth' });
