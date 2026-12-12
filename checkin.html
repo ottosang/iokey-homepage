@@ -157,6 +157,18 @@
   .tabs button[aria-selected="true"]{background:#fff; color:var(--green); box-shadow:0 1px 4px rgba(31,29,26,.1);}
   .pane{display:none;}
   .pane.on{display:block;}
+  /* 문자문의 — 문의 유형 알약 3가지 */
+  .type-pills{display:flex; flex-wrap:wrap; gap:8px;}
+  .type-pills .type-pill{position:relative; flex:1 1 auto; display:block; margin:0;}
+  .type-pill input{position:absolute; width:1px; height:1px; opacity:0; margin:0; pointer-events:none;}
+  .type-pill span{
+    display:flex; align-items:center; justify-content:center; min-height:44px; padding:10px 13px;
+    font-size:12.5px; font-weight:700; line-height:1.35; color:var(--muted); text-align:center;
+    background:#fff; border:1.5px solid var(--line); border-radius:999px; cursor:pointer; transition:.15s;
+    white-space:nowrap;
+  }
+  .type-pill input:checked + span{background:var(--green); border-color:var(--green); color:#fff; box-shadow:0 4px 10px rgba(45,90,67,.18);}
+  .type-pill input:focus-visible + span{outline:2px solid var(--green); outline-offset:2px;}
   .emerg-card{background:#fdf3f2; border-color:#f1dad6;}
   .emerg-card h2::before{background:var(--danger);}
   .emerg-desc{font-size:13px; color:#8a3a33; margin:0 0 14px; line-height:1.55;}
@@ -427,6 +439,14 @@
         <p class="note" style="margin:0 0 14px;" data-t="s2.inqDesc"></p>
         <form id="inqForm" novalidate>
           <div class="field">
+            <label id="inqTypeLabel" data-t="s2.inqType"></label>
+            <div class="type-pills" role="radiogroup" aria-labelledby="inqTypeLabel">
+              <label class="type-pill"><input type="radio" name="inqType" value="general" checked><span data-t="s2.inqTypeGeneral"></span></label>
+              <label class="type-pill"><input type="radio" name="inqType" value="complaint"><span data-t="s2.inqTypeComplaint"></span></label>
+              <label class="type-pill"><input type="radio" name="inqType" value="repair"><span data-t="s2.inqTypeRepair"></span></label>
+            </div>
+          </div>
+          <div class="field">
             <label for="inq-contact" data-t="s2.inqContact"></label>
             <input id="inq-contact" type="text" autocomplete="tel" data-t-ph="s2.inqContactPh">
           </div>
@@ -519,6 +539,10 @@ var T = {
       faqSub:'궁금한 점을 눌러 확인해 보세요.',
       inqTitle:'기타 문의 남기기',
       inqDesc:'남겨 주시면 운영자가 확인 후 연락드립니다. 연락처는 문의 응대 목적으로만 사용합니다.',
+      inqType:'문의 유형',
+      inqTypeGeneral:'일반 문의',
+      inqTypeComplaint:'불편·컴플레인',
+      inqTypeRepair:'시설 고장·보수 요청',
       inqContact:'연락처 (휴대폰·이메일)',
       inqContactPh:'예: 010-1234-5678',
       inqMessage:'문의내용',
@@ -647,6 +671,10 @@ var T = {
       faqSub:'Tap a question to see the answer.',
       inqTitle:'Ask us anything',
       inqDesc:'Leave a message and our team will get back to you. Your contact is used only to reply to this inquiry.',
+      inqType:'Inquiry type',
+      inqTypeGeneral:'General Inquiry',
+      inqTypeComplaint:'Complaint',
+      inqTypeRepair:'Repair Request',
       inqContact:'Contact (mobile or email)',
       inqContactPh:'e.g. +82 10-1234-5678',
       inqMessage:'Your message',
@@ -775,6 +803,10 @@ var T = {
       faqSub:'質問をタップすると回答が表示されます。',
       inqTitle:'その他のお問い合わせ',
       inqDesc:'ご記入いただければ担当者が確認のうえご連絡します。連絡先はお問い合わせ対応のみに使用します。',
+      inqType:'お問い合わせ種別',
+      inqTypeGeneral:'一般お問い合わせ',
+      inqTypeComplaint:'不便・クレーム',
+      inqTypeRepair:'設備故障・修理依頼',
       inqContact:'連絡先（携帯電話・メール）',
       inqContactPh:'例：010-1234-5678',
       inqMessage:'お問い合わせ内容',
@@ -903,6 +935,10 @@ var T = {
       faqSub:'点击问题即可查看回答。',
       inqTitle:'其他咨询',
       inqDesc:'留下信息后，工作人员会确认并与您联系。联系方式仅用于回复本次咨询。',
+      inqType:'咨询类型',
+      inqTypeGeneral:'一般咨询',
+      inqTypeComplaint:'投诉与建议',
+      inqTypeRepair:'设施故障报修',
       inqContact:'联系方式（手机·邮箱）',
       inqContactPh:'例：010-1234-5678',
       inqMessage:'咨询内容',
@@ -1324,11 +1360,15 @@ $('#cbForm').addEventListener('submit', function(e){
 });
 
 /* ---------- 문의 보내기 ---------- */
+/* 문의 유형 → 관리 보드가 알아보는 접수 태그. 이 태그로 3분 감시가 보드 이슈·수리로 올린다. */
+var INQ_TAGS = { general:'[일반문의] ', complaint:'[불편접수] ', repair:'[보수요청] ' };
 $('#inqForm').addEventListener('submit', function(e){
   e.preventDefault();
   var d = T[currentLang].s2;
   var contact = $('#inq-contact').value.trim();
   var message = $('#inq-message').value.trim();
+  var typeEl = document.querySelector('input[name="inqType"]:checked');
+  var tag = INQ_TAGS[typeEl ? typeEl.value : 'general'] || INQ_TAGS.general;
   var err = $('#inqErr'), btn = $('#inqBtn');
   err.textContent = '';
   err.style.color = '';
@@ -1345,7 +1385,7 @@ $('#inqForm').addEventListener('submit', function(e){
     unit: state.alias || '',
     name: state.guestName || '',
     contact: contact,
-    message: message
+    message: tag + message
   });
 
   var done = function(ok){
