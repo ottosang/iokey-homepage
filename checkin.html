@@ -140,9 +140,26 @@
   .video-wrap{position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000;}
   .video-wrap iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
   .vlink{display:inline-block; margin-top:10px; font-size:12.5px; font-weight:700; color:var(--green); text-decoration:none;}
-  .contact-card{background:var(--gold-soft); border-color:#ecdfc4;}
-  .contact-card h2::before{background:var(--gold);}
-  .tel{font-size:24px; font-weight:800; color:#6b5320; text-decoration:none; letter-spacing:.01em; display:inline-block; margin-top:2px;}
+  /* 문의 탭 · AI 매니저 통화 요청 · 긴급 전화 */
+  .tabs{display:flex; gap:6px; background:var(--card-2); border:1px solid var(--line); border-radius:12px; padding:4px; margin:0 0 16px;}
+  .tabs button{
+    flex:1; appearance:none; border:0; background:transparent; color:var(--muted); font:inherit;
+    font-size:13.5px; font-weight:700; padding:10px 6px; border-radius:9px; cursor:pointer; transition:.15s;
+    white-space:nowrap;
+  }
+  .tabs button[aria-selected="true"]{background:#fff; color:var(--green); box-shadow:0 1px 4px rgba(31,29,26,.1);}
+  .pane{display:none;}
+  .pane.on{display:block;}
+  .emerg-card{background:#fdf3f2; border-color:#f1dad6;}
+  .emerg-card h2::before{background:var(--danger);}
+  .emerg-desc{font-size:13px; color:#8a3a33; margin:0 0 14px; line-height:1.55;}
+  .emerg-btn{
+    display:flex; align-items:center; justify-content:center; gap:7px; width:100%;
+    padding:17px 14px; font:inherit; font-size:19px; font-weight:800; color:#fff;
+    background:var(--danger); border-radius:14px; text-decoration:none; letter-spacing:.01em;
+    box-shadow:0 6px 16px rgba(179,38,30,.24); font-variant-numeric:tabular-nums;
+  }
+  .emerg-btn:active{transform:translateY(1px);}
   footer{margin-top:26px; text-align:center; color:var(--faint); font-size:11.5px; line-height:1.7;}
   footer b{color:var(--muted); font-weight:700;}
   /* FAQ */
@@ -365,27 +382,54 @@
     </div>
 
     <div class="card">
-      <h2 data-t="s2.inqTitle"></h2>
-      <p class="note" style="margin:-4px 0 12px;" data-t="s2.inqDesc"></p>
-      <form id="inqForm" novalidate>
-        <div class="field">
-          <label for="inq-contact" data-t="s2.inqContact"></label>
-          <input id="inq-contact" type="text" autocomplete="tel" data-t-ph="s2.inqContactPh">
-        </div>
-        <div class="field">
-          <label for="inq-message" data-t="s2.inqMessage"></label>
-          <textarea id="inq-message" rows="4" maxlength="1000" data-t-ph="s2.inqMessagePh"
-                    style="width:100%; padding:14px 16px; font:inherit; font-size:16px; color:var(--ink); background:#fff; border:1.5px solid var(--line); border-radius:14px; outline:none; resize:vertical; min-height:110px;"></textarea>
-        </div>
-        <p class="err" id="inqErr" role="alert" aria-live="polite"></p>
-        <button class="btn" id="inqBtn" type="submit" data-t="s2.inqSend"></button>
-      </form>
+      <h2 data-t="s2.helpTitle"></h2>
+      <div class="tabs" role="tablist">
+        <button type="button" id="tabCall" role="tab" aria-selected="true" aria-controls="paneCall" data-tab="call" data-t="s2.tabCall"></button>
+        <button type="button" id="tabNote" role="tab" aria-selected="false" aria-controls="paneNote" data-tab="note" data-t="s2.tabNote"></button>
+      </div>
+
+      <!-- AI 매니저 통화 요청 (콜백) -->
+      <div class="pane on" id="paneCall" role="tabpanel" aria-labelledby="tabCall">
+        <p class="note" style="margin:0 0 14px;" data-t="s2.cbDesc"></p>
+        <form id="cbForm" novalidate>
+          <div class="field">
+            <label for="cb-phone" data-t="s2.cbPhone"></label>
+            <input id="cb-phone" type="tel" inputmode="tel" autocomplete="tel" data-t-ph="s2.cbPhonePh">
+          </div>
+          <div class="field">
+            <label for="cb-memo" data-t="s2.cbMemo"></label>
+            <input id="cb-memo" type="text" maxlength="200" data-t-ph="s2.cbMemoPh">
+          </div>
+          <p class="err" id="cbErr" role="alert" aria-live="polite"></p>
+          <button class="btn" id="cbBtn" type="submit" data-t="s2.cbSend"></button>
+        </form>
+        <p class="tiny" style="margin-top:12px;" data-t="s2.cbPrivacy"></p>
+      </div>
+
+      <!-- 기타 텍스트 문의 -->
+      <div class="pane" id="paneNote" role="tabpanel" aria-labelledby="tabNote">
+        <p class="note" style="margin:0 0 14px;" data-t="s2.inqDesc"></p>
+        <form id="inqForm" novalidate>
+          <div class="field">
+            <label for="inq-contact" data-t="s2.inqContact"></label>
+            <input id="inq-contact" type="text" autocomplete="tel" data-t-ph="s2.inqContactPh">
+          </div>
+          <div class="field">
+            <label for="inq-message" data-t="s2.inqMessage"></label>
+            <textarea id="inq-message" rows="4" maxlength="1000" data-t-ph="s2.inqMessagePh"
+                      style="width:100%; padding:14px 16px; font:inherit; font-size:16px; color:var(--ink); background:#fff; border:1.5px solid var(--line); border-radius:14px; outline:none; resize:vertical; min-height:110px;"></textarea>
+          </div>
+          <p class="err" id="inqErr" role="alert" aria-live="polite"></p>
+          <button class="btn" id="inqBtn" type="submit" data-t="s2.inqSend"></button>
+        </form>
+      </div>
     </div>
 
-    <div class="card contact-card">
-      <h2 data-t="s2.contactTitle"></h2>
-      <p class="note" style="margin:0 0 6px; color:#7a6134;" data-t="s2.contactDesc"></p>
-      <a class="tel" href="tel:+821079414172">010-7941-4172</a>
+    <!-- 긴급 응대 전화 -->
+    <div class="card emerg-card">
+      <h2 data-t="s2.emergTitle"></h2>
+      <p class="emerg-desc" data-t="s2.emergDesc"></p>
+      <a class="emerg-btn" data-phone-link href="tel:+821079414172"><span data-t="s2.emergBtn"></span><span data-phone-text>010-7941-4172</span></a>
     </div>
 
     <button class="btn ghost" type="button" id="reset" style="margin-top:18px;" data-t="s2.reset"></button>
@@ -404,6 +448,9 @@
 var API_URL = 'https://script.google.com/macros/s/AKfycbzpxDxpihO4Y7ZZq90HmorsPFRgipiFE4UarsRaBAnpUo0qHrTsm6kxBXe85MPGLnxaZA/exec';
 var DEMO_FORCED = /[?&]demo=1/.test(location.search);
 var DEMO = DEMO_FORCED || !API_URL || API_URL.indexOf('PLACEHOLDER') >= 0;
+
+/* 긴급 응대 전화번호 — 050 안심번호 등으로 바꿀 때는 이 두 값만 고치면 된다. */
+var HELP_PHONE = { tel:'+821079414172', display:'010-7941-4172' };
 
 /* =========================================================
    다국어 사전
@@ -455,7 +502,24 @@ var T = {
       inqSending:'보내는 중…',
       inqSent:'문의가 접수되었습니다. 확인 후 연락드리겠습니다.',
       inqErr:'연락처와 문의내용을 확인해 주세요.',
-      inqErrNet:'전송이 어렵습니다. 잠시 후 다시 시도하시거나 010-7941-4172로 연락해 주세요.'
+      inqErrNet:'전송이 어렵습니다. 잠시 후 다시 시도하시거나 010-7941-4172로 연락해 주세요.',
+      helpTitle:'문의 · 연결',
+      tabCall:'AI 매니저 통화',
+      tabNote:'문의 남기기',
+      cbDesc:'전화번호를 남겨 주시면 소하스테이 AI 매니저가 곧 전화드립니다. 궁금한 점을 바로 안내받으실 수 있습니다.',
+      cbPhone:'연락받을 전화번호',
+      cbPhonePh:'예: 010-1234-5678',
+      cbMemo:'용건 (선택)',
+      cbMemoPh:'예: 조기 입실이 가능한가요?',
+      cbSend:'AI 매니저 통화 요청',
+      cbSending:'요청 보내는 중…',
+      cbSent:'요청이 접수되었습니다. 잠시 후 소하스테이 AI 매니저가 연락드리겠습니다.',
+      cbErr:'전화번호를 확인해 주세요.',
+      cbErrNet:'요청을 보내지 못했습니다. 잠시 후 다시 시도하시거나 010-7941-4172로 연락해 주세요.',
+      cbPrivacy:'남겨 주신 번호는 이 통화 요청 응대에만 사용합니다.',
+      emergTitle:'긴급 응대 전화',
+      emergDesc:'시설·안전 문제처럼 바로 도움이 필요할 때는 아래 번호로 전화해 주세요.',
+      emergBtn:'긴급 전화'
     },
     map:{ entrance:'입구', parking:'주차', in:'진입', walk:'산책로', unitSub:'{n}동' },
     faq:[
@@ -557,7 +621,24 @@ var T = {
       inqSending:'Sending…',
       inqSent:'Your message has been received. We will contact you soon.',
       inqErr:'Please check your contact and message.',
-      inqErrNet:'Could not send. Please try again later or call 010-7941-4172.'
+      inqErrNet:'Could not send. Please try again later or call 010-7941-4172.',
+      helpTitle:'Contact us',
+      tabCall:'AI manager call',
+      tabNote:'Leave a message',
+      cbDesc:'Leave your phone number and the SOHA STAY AI manager will call you shortly to help right away.',
+      cbPhone:'Phone number to call',
+      cbPhonePh:'e.g. +82 10-1234-5678',
+      cbMemo:'What is it about? (optional)',
+      cbMemoPh:'e.g. Can I check in early?',
+      cbSend:'Request an AI manager call',
+      cbSending:'Sending request…',
+      cbSent:'Your request has been received. The SOHA STAY AI manager will call you shortly.',
+      cbErr:'Please check your phone number.',
+      cbErrNet:'Could not send. Please try again later or call 010-7941-4172.',
+      cbPrivacy:'Your number is used only to return this call.',
+      emergTitle:'Emergency call',
+      emergDesc:'If you need help right now, such as a facility or safety issue, please call the number below.',
+      emergBtn:'Call now'
     },
     map:{ entrance:'Gate', parking:'Parking', in:'IN', walk:'Walking path', unitSub:'Bldg {n}' },
     faq:[
@@ -659,7 +740,24 @@ var T = {
       inqSending:'送信中…',
       inqSent:'お問い合わせを受け付けました。確認のうえご連絡します。',
       inqErr:'連絡先とお問い合わせ内容をご確認ください。',
-      inqErrNet:'送信できませんでした。しばらくしてから再度お試しいただくか、010-7941-4172までご連絡ください。'
+      inqErrNet:'送信できませんでした。しばらくしてから再度お試しいただくか、010-7941-4172までご連絡ください。',
+      helpTitle:'お問い合わせ',
+      tabCall:'AIマネージャー電話',
+      tabNote:'メッセージ',
+      cbDesc:'電話番号をご記入いただければ、SOHA STAYのAIマネージャーからすぐにお電話します。',
+      cbPhone:'ご連絡先の電話番号',
+      cbPhonePh:'例：090-1234-5678',
+      cbMemo:'ご用件（任意）',
+      cbMemoPh:'例：アーリーチェックインは可能ですか？',
+      cbSend:'AIマネージャーに電話を依頼',
+      cbSending:'送信中…',
+      cbSent:'リクエストを受け付けました。まもなくSOHA STAYのAIマネージャーからご連絡します。',
+      cbErr:'電話番号をご確認ください。',
+      cbErrNet:'送信できませんでした。しばらくしてから再度お試しいただくか、010-7941-4172までご連絡ください。',
+      cbPrivacy:'ご記入いただいた番号は、この折り返し連絡のみに使用します。',
+      emergTitle:'緊急連絡先',
+      emergDesc:'設備・安全など、すぐに助けが必要な場合は下記の番号へお電話ください。',
+      emergBtn:'緊急電話'
     },
     map:{ entrance:'入口', parking:'駐車場', in:'進入', walk:'散策路', unitSub:'{n}棟' },
     faq:[
@@ -761,7 +859,24 @@ var T = {
       inqSending:'发送中…',
       inqSent:'已收到您的咨询，我们会尽快与您联系。',
       inqErr:'请确认联系方式和咨询内容。',
-      inqErrNet:'发送失败。请稍后重试，或拨打 010-7941-4172 联系我们。'
+      inqErrNet:'发送失败。请稍后重试，或拨打 010-7941-4172 联系我们。',
+      helpTitle:'咨询 · 联系',
+      tabCall:'AI经理来电',
+      tabNote:'留言咨询',
+      cbDesc:'留下电话号码，SOHA STAY 的 AI 经理会尽快致电为您解答。',
+      cbPhone:'联系电话',
+      cbPhonePh:'例：+82 10-1234-5678',
+      cbMemo:'事由（选填）',
+      cbMemoPh:'例：可以提前入住吗？',
+      cbSend:'请求AI经理来电',
+      cbSending:'发送中…',
+      cbSent:'已收到您的请求，SOHA STAY 的 AI 经理稍后会与您联系。',
+      cbErr:'请确认电话号码。',
+      cbErrNet:'发送失败。请稍后重试，或拨打 010-7941-4172 联系我们。',
+      cbPrivacy:'您留下的号码仅用于本次回电。',
+      emergTitle:'紧急联系电话',
+      emergDesc:'如遇设施或安全问题需要立即协助，请拨打以下电话。',
+      emergBtn:'紧急电话'
     },
     map:{ entrance:'入口', parking:'停车场', in:'进入', walk:'散步道', unitSub:'{n}栋' },
     faq:[
@@ -1077,6 +1192,75 @@ $('#copy').addEventListener('click', function(){
   }
 });
 
+/* ---------- 문의 탭 · AI 매니저 통화 요청 · 긴급 전화 ---------- */
+function applyPhone(){
+  $$('[data-phone-link]').forEach(function(a){ a.href = 'tel:' + HELP_PHONE.tel; });
+  $$('[data-phone-text]').forEach(function(el){ el.textContent = HELP_PHONE.display; });
+}
+
+$$('.tabs button').forEach(function(b){
+  b.addEventListener('click', function(){
+    var key = b.getAttribute('data-tab');
+    $$('.tabs button').forEach(function(x){ x.setAttribute('aria-selected', String(x === b)); });
+    $$('.pane').forEach(function(p){ p.classList.toggle('on', p.id === 'pane-' + key); });
+    var first = $('.pane.on input, .pane.on textarea');
+    if (first) setTimeout(function(){ try { first.focus({ preventScroll:true }); } catch(e){} }, 30);
+  });
+});
+
+/* AI 매니저 통화 요청 → 고객문의 시트에 상태 '콜백요청' 으로 접수된다. */
+$('#cbForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var d = T[currentLang].s2;
+  var phone = $('#cb-phone').value.trim();
+  var memo = $('#cb-memo').value.trim();
+  var err = $('#cbErr'), btn = $('#cbBtn');
+  err.textContent = '';
+  err.style.color = '';
+  if (phone.replace(/[^0-9]/g, '').length < 7){
+    err.textContent = d.cbErr;
+    $('#cb-phone').focus();
+    return;
+  }
+  var original = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = d.cbSending;
+
+  var payload = JSON.stringify({
+    type: 'callback',
+    unit: state.alias || '',
+    name: state.guestName || '',
+    contact: phone,
+    memo: memo,
+    lang: currentLang
+  });
+
+  var done = function(ok){
+    btn.disabled = false;
+    btn.textContent = original;
+    if (ok){
+      $('#cbForm').reset();
+      err.style.color = '#15803d';
+      err.textContent = d.cbSent;
+      setTimeout(function(){ err.textContent = ''; err.style.color = ''; }, 8000);
+    } else {
+      err.style.color = '';
+      err.textContent = d.cbErrNet;
+    }
+  };
+
+  if (DEMO) { setTimeout(function(){ done(true); }, 500); return; }
+
+  // 프리플라이트를 피하려고 text/plain + no-cors 로 보낸다(응답 본문은 읽지 않음)
+  fetch(API_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    cache: 'no-store',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: payload
+  }).then(function(){ done(true); }).catch(function(){ done(false); });
+});
+
 /* ---------- 문의 보내기 ---------- */
 $('#inqForm').addEventListener('submit', function(e){
   e.preventDefault();
@@ -1095,6 +1279,7 @@ $('#inqForm').addEventListener('submit', function(e){
   btn.textContent = d.inqSending;
 
   var payload = JSON.stringify({
+    type: 'inquiry',
     unit: state.alias || '',
     name: state.guestName || '',
     contact: contact,
@@ -1139,6 +1324,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
   return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 
 setLang(detectLang());
+applyPhone();
 </script>
 </body>
 </html>
