@@ -980,7 +980,7 @@ function renderResult(repaintOnly){
   var sub = state.unitNo ? d.map.unitSub.replace('{n}', state.unitNo) : '';
   var letter = String(state.alias).replace(/[^A-Ha-h]/g, '').toUpperCase();
   if (currentLang === 'ko') {
-    $('#unitName').textContent = state.alias + (sub ? ' · ' + sub : '');
+    $('#unitName').textContent = state.alias || sub;
   } else {
     $('#unitName').textContent = (letter ? letter + ' · ' : '') + sub;
   }
