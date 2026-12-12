@@ -977,7 +977,13 @@ function renderResult(repaintOnly){
 
   $('#okBadge').textContent = d.s2.okBadge + (state.demo ? ' · ' + T[currentLang].demoBadge : '');
   $('#greet').textContent = d.s2.greet.replace('{name}', state.guestName || '');
-  $('#unitName').textContent = state.alias + (state.unitNo ? ' · ' + d.map.unitSub.replace('{n}', state.unitNo) : '');
+  var sub = state.unitNo ? d.map.unitSub.replace('{n}', state.unitNo) : '';
+  var letter = String(state.alias).replace(/[^A-Ha-h]/g, '').toUpperCase();
+  if (currentLang === 'ko') {
+    $('#unitName').textContent = state.alias + (sub ? ' · ' + sub : '');
+  } else {
+    $('#unitName').textContent = (letter ? letter + ' · ' : '') + sub;
+  }
   $('#pw').textContent = state.pw || '—';
   $('#inTime').textContent = state.checkin;
   $('#outTime').textContent = state.checkout;
