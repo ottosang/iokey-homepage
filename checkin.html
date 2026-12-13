@@ -295,79 +295,114 @@
     <div class="card">
       <h2 data-t="s2.mapTitle"></h2>
       <div class="mapbox">
-        <svg class="map" viewBox="0 0 760 400" role="img" aria-labelledby="mapTitle">
+        <svg class="map" viewBox="0 0 440 720" role="img" aria-labelledby="mapTitle">
           <title id="mapTitle">SOHA STAY building map</title>
-          <rect x="0" y="0" width="760" height="400" fill="#fbf9f4"/>
+          <rect x="0" y="0" width="440" height="720" fill="#fbf9f4"/>
 
-          <!-- 산책로 -->
-          <path d="M 636 176 C 676 168 690 120 712 66" fill="none" stroke="#dcd0b8" stroke-width="7" stroke-linecap="round"/>
-          <text x="718" y="52" text-anchor="end" font-size="12" fill="#9a8f7c" font-weight="600" data-i18n-text="map.walk">산책로</text>
+          <!-- 산책로 (맨 위) -->
+          <path d="M 220 160 C 220 108 300 96 392 56" fill="none" stroke="#dcd0b8" stroke-width="7" stroke-linecap="round"/>
+          <text x="432" y="44" text-anchor="end" font-size="12" fill="#9a8f7c" font-weight="600" data-i18n-text="map.walk">산책로</text>
 
-          <!-- 중앙 도로 -->
-          <rect x="74" y="188" width="630" height="46" rx="12" fill="#efe9dd"/>
-          <!-- 진입 화살표 -->
-          <path d="M 132 211 H 620" fill="none" stroke="#c3b7a1" stroke-width="3" stroke-linecap="round"/>
-          <path d="M 612 202 L 626 211 L 612 220" fill="none" stroke="#c3b7a1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="132" y="180" font-size="11.5" fill="#a89d8b" font-weight="700" data-i18n-text="map.in">진입</text>
-          <!-- 차량 -->
+          <!-- 중앙 도로 (아래 입구 → 위쪽) -->
+          <rect x="178" y="156" width="84" height="484" rx="18" fill="#efe9dd"/>
+          <path d="M 220 601 V 188" fill="none" stroke="#c9bda6" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M 212 192 L 220 176 L 228 192" fill="none" stroke="#c9bda6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="220" y="624" text-anchor="middle" font-size="11.5" fill="#a89d8b" font-weight="700" data-i18n-text="map.in">진입</text>
           <g fill="#c9bda6">
-            <rect x="150" y="203" width="26" height="13" rx="4"/>
-            <circle cx="156" cy="218" r="3.2"/><circle cx="170" cy="218" r="3.2"/>
+            <rect x="206" y="560" width="28" height="14" rx="4"/>
+            <circle cx="212" cy="576" r="3.2"/><circle cx="228" cy="576" r="3.2"/>
           </g>
 
           <!-- 입구 게이트 -->
-          <rect x="52" y="176" width="10" height="70" rx="4" fill="#d9cfbd"/>
-          <rect x="46" y="170" width="7" height="18" rx="3" fill="#cfc3ad"/>
-          <rect x="46" y="234" width="7" height="18" rx="3" fill="#cfc3ad"/>
-          <text x="40" y="168" font-size="12.5" fill="#8a8175" font-weight="700" data-i18n-text="map.entrance">입구</text>
-          <g>
-            <circle cx="46" cy="300" r="13" fill="#e7ddc8"/>
-            <text x="46" y="305" text-anchor="middle" font-size="14" font-weight="800" fill="#8a7a54">P</text>
-            <text x="66" y="305" font-size="12" fill="#9a8f7c" font-weight="600" data-i18n-text="map.parking">주차</text>
-          </g>
+          <rect x="168" y="596" width="9" height="52" rx="4.5" fill="#d9cfbd"/>
+          <rect x="263" y="596" width="9" height="52" rx="4.5" fill="#d9cfbd"/>
 
-          <!-- 위쪽 줄: H G F E -->
-          <g class="unit" data-unit="8">
-            <rect x="100" y="92" width="116" height="68" rx="12" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
-            <text x="158" y="126" text-anchor="middle" font-size="23" font-weight="800" fill="#2d5a43">H</text>
-            <text class="usub" x="158" y="146" text-anchor="middle" font-size="11" fill="#8a8175" data-n="8">8동</text>
-          </g>
-          <g class="unit" data-unit="7">
-            <rect x="236" y="92" width="116" height="68" rx="12" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
-            <text x="294" y="126" text-anchor="middle" font-size="23" font-weight="800" fill="#2d5a43">G</text>
-            <text class="usub" x="294" y="146" text-anchor="middle" font-size="11" fill="#8a8175" data-n="7">7동</text>
-          </g>
-          <g class="unit" data-unit="6">
-            <rect x="372" y="92" width="116" height="68" rx="12" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
-            <text x="430" y="126" text-anchor="middle" font-size="23" font-weight="800" fill="#2d5a43">F</text>
-            <text class="usub" x="430" y="146" text-anchor="middle" font-size="11" fill="#8a8175" data-n="6">6동</text>
-          </g>
+          <!-- 각 동으로 들어가는 차량 동선 -->
+          <path d="M 220 218 H 158" fill="none" stroke="#b9ac93" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M 158 213 L 147 218 L 158 223 Z" fill="#b9ac93"/>
+          <path d="M 220 218 H 282" fill="none" stroke="#b9ac93" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M 282 213 L 293 218 L 282 223 Z" fill="#b9ac93"/>
+          <path d="M 220 318 H 158" fill="none" stroke="#b9ac93" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M 158 313 L 147 318 L 158 323 Z" fill="#b9ac93"/>
+          <path d="M 220 318 H 282" fill="none" stroke="#b9ac93" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M 282 313 L 293 318 L 282 323 Z" fill="#b9ac93"/>
+          <path d="M 220 418 H 158" fill="none" stroke="#b9ac93" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M 158 413 L 147 418 L 158 423 Z" fill="#b9ac93"/>
+          <path d="M 220 418 H 282" fill="none" stroke="#b9ac93" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M 282 413 L 293 418 L 282 423 Z" fill="#b9ac93"/>
+          <path d="M 220 518 H 158" fill="none" stroke="#b9ac93" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M 158 513 L 147 518 L 158 523 Z" fill="#b9ac93"/>
+          <path d="M 220 518 H 282" fill="none" stroke="#b9ac93" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M 282 513 L 293 518 L 282 523 Z" fill="#b9ac93"/>
+
+          <!-- 동 (왼쪽 줄: H·G·F·E / 오른쪽 줄: A·B·C·D, 아래 → 위) -->
           <g class="unit" data-unit="5">
-            <rect x="508" y="92" width="116" height="68" rx="12" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
-            <text x="566" y="126" text-anchor="middle" font-size="23" font-weight="800" fill="#2d5a43">E</text>
-            <text class="usub" x="566" y="146" text-anchor="middle" font-size="11" fill="#8a8175" data-n="5">5동</text>
-          </g>
-
-          <!-- 아래쪽 줄: A B C D -->
-          <g class="unit" data-unit="1">
-            <rect x="100" y="252" width="116" height="68" rx="12" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
-            <text x="158" y="286" text-anchor="middle" font-size="23" font-weight="800" fill="#2d5a43">A</text>
-            <text class="usub" x="158" y="306" text-anchor="middle" font-size="11" fill="#8a8175" data-n="1">1동</text>
-          </g>
-          <g class="unit" data-unit="2">
-            <rect x="236" y="252" width="116" height="68" rx="12" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
-            <text x="294" y="286" text-anchor="middle" font-size="23" font-weight="800" fill="#2d5a43">B</text>
-            <text class="usub" x="294" y="306" text-anchor="middle" font-size="11" fill="#8a8175" data-n="2">2동</text>
-          </g>
-          <g class="unit" data-unit="3">
-            <rect x="372" y="252" width="116" height="68" rx="12" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
-            <text x="430" y="286" text-anchor="middle" font-size="23" font-weight="800" fill="#2d5a43">C</text>
-            <text class="usub" x="430" y="306" text-anchor="middle" font-size="11" fill="#8a8175" data-n="3">3동</text>
+            <rect x="18" y="180" width="126" height="76" rx="14" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
+            <text x="81" y="224" text-anchor="middle" font-size="26" font-weight="800" fill="#2d5a43">E</text>
+            <text class="usub" x="81" y="244" text-anchor="middle" font-size="11" fill="#8a8175" data-n="5">5동</text>
           </g>
           <g class="unit" data-unit="4">
-            <rect x="508" y="252" width="116" height="68" rx="12" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
-            <text x="566" y="286" text-anchor="middle" font-size="23" font-weight="800" fill="#2d5a43">D</text>
-            <text class="usub" x="566" y="306" text-anchor="middle" font-size="11" fill="#8a8175" data-n="4">4동</text>
+            <rect x="296" y="180" width="126" height="76" rx="14" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
+            <text x="359" y="224" text-anchor="middle" font-size="26" font-weight="800" fill="#2d5a43">D</text>
+            <text class="usub" x="359" y="244" text-anchor="middle" font-size="11" fill="#8a8175" data-n="4">4동</text>
+          </g>
+          <g class="unit" data-unit="6">
+            <rect x="18" y="280" width="126" height="76" rx="14" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
+            <text x="81" y="324" text-anchor="middle" font-size="26" font-weight="800" fill="#2d5a43">F</text>
+            <text class="usub" x="81" y="344" text-anchor="middle" font-size="11" fill="#8a8175" data-n="6">6동</text>
+          </g>
+          <g class="unit" data-unit="3">
+            <rect x="296" y="280" width="126" height="76" rx="14" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
+            <text x="359" y="324" text-anchor="middle" font-size="26" font-weight="800" fill="#2d5a43">C</text>
+            <text class="usub" x="359" y="344" text-anchor="middle" font-size="11" fill="#8a8175" data-n="3">3동</text>
+          </g>
+          <g class="unit" data-unit="7">
+            <rect x="18" y="380" width="126" height="76" rx="14" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
+            <text x="81" y="424" text-anchor="middle" font-size="26" font-weight="800" fill="#2d5a43">G</text>
+            <text class="usub" x="81" y="444" text-anchor="middle" font-size="11" fill="#8a8175" data-n="7">7동</text>
+          </g>
+          <g class="unit" data-unit="2">
+            <rect x="296" y="380" width="126" height="76" rx="14" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
+            <text x="359" y="424" text-anchor="middle" font-size="26" font-weight="800" fill="#2d5a43">B</text>
+            <text class="usub" x="359" y="444" text-anchor="middle" font-size="11" fill="#8a8175" data-n="2">2동</text>
+          </g>
+          <g class="unit" data-unit="8">
+            <rect x="18" y="480" width="126" height="76" rx="14" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
+            <text x="81" y="524" text-anchor="middle" font-size="26" font-weight="800" fill="#2d5a43">H</text>
+            <text class="usub" x="81" y="544" text-anchor="middle" font-size="11" fill="#8a8175" data-n="8">8동</text>
+          </g>
+          <g class="unit" data-unit="1">
+            <rect x="296" y="480" width="126" height="76" rx="14" fill="#fffefb" stroke="#ded3bf" stroke-width="1.5"/>
+            <text x="359" y="524" text-anchor="middle" font-size="26" font-weight="800" fill="#2d5a43">A</text>
+            <text class="usub" x="359" y="544" text-anchor="middle" font-size="11" fill="#8a8175" data-n="1">1동</text>
+          </g>
+
+          <!-- 객실 앞 주차 (P) -->
+          <g><circle cx="161" cy="196" r="9" fill="#f6efe1" stroke="#d8c9a8" stroke-width="1.2"/><text x="161" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#8a6a2f">P</text></g>
+          <g><circle cx="279" cy="196" r="9" fill="#f6efe1" stroke="#d8c9a8" stroke-width="1.2"/><text x="279" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#8a6a2f">P</text></g>
+          <g><circle cx="161" cy="296" r="9" fill="#f6efe1" stroke="#d8c9a8" stroke-width="1.2"/><text x="161" y="300" text-anchor="middle" font-size="11" font-weight="800" fill="#8a6a2f">P</text></g>
+          <g><circle cx="279" cy="296" r="9" fill="#f6efe1" stroke="#d8c9a8" stroke-width="1.2"/><text x="279" y="300" text-anchor="middle" font-size="11" font-weight="800" fill="#8a6a2f">P</text></g>
+          <g><circle cx="161" cy="396" r="9" fill="#f6efe1" stroke="#d8c9a8" stroke-width="1.2"/><text x="161" y="400" text-anchor="middle" font-size="11" font-weight="800" fill="#8a6a2f">P</text></g>
+          <g><circle cx="279" cy="396" r="9" fill="#f6efe1" stroke="#d8c9a8" stroke-width="1.2"/><text x="279" y="400" text-anchor="middle" font-size="11" font-weight="800" fill="#8a6a2f">P</text></g>
+          <g><circle cx="161" cy="496" r="9" fill="#f6efe1" stroke="#d8c9a8" stroke-width="1.2"/><text x="161" y="500" text-anchor="middle" font-size="11" font-weight="800" fill="#8a6a2f">P</text></g>
+          <g><circle cx="279" cy="496" r="9" fill="#f6efe1" stroke="#d8c9a8" stroke-width="1.2"/><text x="279" y="500" text-anchor="middle" font-size="11" font-weight="800" fill="#8a6a2f">P</text></g>
+
+          <!-- 입구 배지 · 현위치 핀 -->
+          <rect x="178" y="650" width="84" height="30" rx="15" fill="#2d5a43"/>
+          <text x="220" y="671" text-anchor="middle" font-size="15.5" font-weight="800" fill="#ffffff" data-i18n-text="map.entrance">입구</text>
+          <g>
+            <circle cx="220" cy="700" r="21" fill="#b08b46" opacity=".16"/>
+            <circle cx="220" cy="700" r="13.5" fill="#b08b46"/>
+            <circle cx="220" cy="700" r="4.6" fill="#ffffff"/>
+            <path d="M 214 708 L 226 708 L 220 718 Z" fill="#b08b46"/>
+            <text x="240" y="705" font-size="14.5" font-weight="800" fill="#8a6a2f" data-i18n-text="map.here">현위치</text>
+          </g>
+
+          <!-- P 안내 -->
+          <g>
+            <circle cx="30" cy="694" r="9.5" fill="#f6efe1" stroke="#d8c9a8" stroke-width="1.2"/>
+            <text x="30" y="698" text-anchor="middle" font-size="11" font-weight="800" fill="#8a6a2f">P</text>
+            <text x="45" y="698" font-size="11" fill="#9a8f7c" font-weight="600" data-i18n-text="map.parking">주차</text>
           </g>
 
           <!-- 강조 (JS가 채움) -->
@@ -478,7 +513,7 @@
   </section>
 
   <footer>
-    <b>SOHA STAY</b> · Hot spring Pool villa<br>
+    <b>SOHA STAY</b> · Seawater Family Pool villa<br>
     <span data-t="footerAddr"></span>
   </footer>
 </div>
@@ -533,7 +568,7 @@ var T = {
       wifiLabel:'공용 Wi-Fi',
       wifiEmpty:'객실 안내문의 Wi-Fi 정보를 확인해 주세요.',
       mapTitle:'동 안내 약도',
-      mapLegend:'색으로 표시된 동이 고객님의 객실입니다. 입구에서 차량이 들어오는 방향을 기준으로 안내드립니다.',
+      mapLegend:'색으로 표시된 동이 고객님의 객실입니다. 입구에서 중앙 도로를 따라 위쪽으로 들어오시면 되고, 각 동 앞(P)에 주차하실 수 있습니다.',
       dirTitle:'찾아가는 길',
       dirNote:'건물 입구의 동 표지판도 함께 확인해 주세요.',
       noticeTitle:'이용안내 및 주의사항',
@@ -579,36 +614,36 @@ var T = {
       emergDesc:'시설·안전 문제처럼 바로 도움이 필요할 때는 아래 번호로 전화해 주세요.',
       emergBtn:'전화 연결'
     },
-    map:{ entrance:'입구', parking:'주차', in:'진입', walk:'산책로', unitSub:'{n}동' },
+    map:{ entrance:'입구', here:'현위치', parking:'객실 앞 주차', in:'진입', walk:'산책로', unitSub:'{n}동' },
     faq:[
       {q:'입실과 퇴실 시간은 몇 시인가요?', a:'입실 16:00, 퇴실 11:00입니다. 숙소 사정에 따라 조정될 수 있습니다.'},
       {q:'조기 입실·지연 퇴실이 가능한가요?', a:'기본 제공은 아니며, 당일 청소와 예약 상황에 따라 가능합니다. 방문 전 010-7941-4172로 문의해 주세요.'},
       {q:'도어락 비밀번호를 잊어버렸어요.', a:'이 페이지에서 예약자 성함을 다시 입력하시면 확인하실 수 있습니다. 같은 이름의 예약이 있으면 전화번호 뒤 4자리를 함께 입력해 주세요. 확인이 안 되면 운영 번호로 연락해 주세요.'},
       {q:'Wi-Fi는 어떻게 사용하나요?', a:'전 객실 무료 Wi-Fi와 OTT를 이용하실 수 있습니다. 비밀번호는 객실 안내문에 적혀 있습니다.'},
       {q:'바베큐 이용료와 이용 시간은?', a:'4인 기준 35,000원, 1인 추가 5,000원이며 15:00~23:00 이용입니다. 1일 전 예약이 필요하고 현장 결제입니다.'},
-      {q:'야외수영장은 언제나 이용할 수 있나요?', a:'사계절 이용 가능한 온천수 수영장입니다. 숙박 2일 전 예약은 80,000원, 당일 예약은 100,000원이며 현장 결제입니다.'},
+      {q:'야외 해수가족수영장은 언제나 이용할 수 있나요?', a:'사계절 이용 가능한 해수가족수영장입니다. 숙박 2일 전 예약은 80,000원, 당일 예약은 100,000원이며 현장 결제입니다.'},
       {q:'불멍 이용료는 얼마인가요?', a:'1망당 30,000원입니다.'},
       {q:'인원을 추가하면 요금이 어떻게 되나요?', a:'기준 4명·최대 8명이며, 12개월 이상 1인당 20,000원입니다. 12개월 미만은 무료입니다.'},
       {q:'반려동물과 함께 갈 수 있나요?', a:'반려동물 동반은 어렵습니다.'},
       {q:'실내에서 흡연할 수 있나요?', a:'전 객실 금연입니다. 흡연은 각 동 마당(야외)에서 부탁드립니다.'},
       {q:'취소하면 환불은 어떻게 되나요?', a:'투숙일 10일 전까지 전액 환불되며, 9일 전 10% 공제부터 시작해 날짜가 가까울수록 공제율이 올라갑니다. 숙박 당일 취소는 환불되지 않습니다.'},
-      {q:'주차는 어떻게 하나요?', a:'주차 위치와 가능 대수는 숙소로 문의해 주세요. (010-7941-4172)'},
+      {q:'주차는 어떻게 하나요?', a:'각 객실 앞에 자유롭게 주차하실 수 있습니다.'},
       {q:'조리·취사가 가능한가요?', a:'가스레인지·인덕션, 취사도구, 전자레인지, 전기밥솥, 냉장고가 준비되어 있습니다.'}
     ],
     dirs:{
-      1:'입구 게이트를 지나 오른쪽 첫 번째 건물입니다. (도로 아래쪽)',
+      1:'입구를 지나 오른쪽 첫 번째 건물입니다. (오른쪽 줄 맨 아래)',
       2:'입구에서 오른쪽으로 두 번째, A동 바로 다음 건물입니다.',
-      3:'안쪽으로 더 들어와 오른쪽 세 번째 건물입니다. (D동 바로 앞)',
-      4:'도로 오른쪽 끝, 가장 안쪽에 있는 건물입니다.',
-      5:'도로 왼쪽 끝, 가장 안쪽에 있는 건물입니다. (산책로 입구 옆)',
-      6:'도로 왼쪽, 입구에서 세 번째 건물입니다.',
-      7:'도로 왼쪽, 입구에서 두 번째 건물입니다.',
-      8:'입구 게이트를 지나 왼쪽 첫 번째 건물입니다. (도로 위쪽)'
+      3:'오른쪽 줄 세 번째 건물입니다. (D동 바로 앞)',
+      4:'오른쪽 줄 맨 끝, 가장 안쪽에 있는 건물입니다. (산책로 입구 쪽)',
+      5:'왼쪽 줄 맨 끝, 가장 안쪽에 있는 건물입니다. (산책로 입구 옆)',
+      6:'입구에서 왼쪽으로 세 번째 건물입니다.',
+      7:'입구에서 왼쪽으로 두 번째 건물입니다.',
+      8:'입구를 지나 왼쪽 첫 번째 건물입니다. (왼쪽 줄 맨 아래)'
     },
     notices:[
       '전 객실 실내 금연입니다. 흡연은 각 동 마당(야외)에서만 부탁드립니다.',
       '실내 염색·파마는 금지입니다. (원상복구 비용이 청구될 수 있습니다)',
-      '야외수영장은 온천수입니다. 음식물·거품·오일류 반입은 삼가 주세요.',
+      '야외 해수가족수영장에는 음식물·거품·오일류 반입을 삼가 주세요.',
       '개별 바베큐장은 사용 후 불씨를 완전히 끄고 정리해 주세요.',
       '쓰레기는 일반·재활용·음식물로 분리해 주세요. (분리수거장 안내판 참조)',
       '퇴실 시 소등과 문단속, 이용하신 부대시설 정리를 부탁드립니다.',
@@ -617,7 +652,7 @@ var T = {
     ],
     facilities:[
       {t:'개별 바베큐', d:'4인 기준 35,000원 · 1인 추가 5,000원 / 15:00~23:00 · 1일 전 예약 · 현장 결제'},
-      {t:'야외 온천수 수영장', d:'사계절 이용 · 숙박 2일 전 예약 80,000원, 당일 예약 100,000원 · 현장 결제'},
+      {t:'야외 해수가족수영장', d:'사계절 이용 · 숙박 2일 전 예약 80,000원, 당일 예약 100,000원 · 현장 결제'},
       {t:'불멍', d:'1망 30,000원'},
       {t:'무료 Wi-Fi · OTT', d:'객실 내 이용 가능'},
       {t:'인원 추가', d:'12개월 미만 무료 · 12개월 이상 1인 20,000원'}
@@ -668,7 +703,7 @@ var T = {
       wifiLabel:'Wi-Fi',
       wifiEmpty:'Please see the Wi-Fi notice inside your room.',
       mapTitle:'Building map',
-      mapLegend:'The highlighted building is yours. Directions are given as you drive in from the gate.',
+      mapLegend:'The highlighted building is yours. Drive in from the gate and follow the central road up. You can park in front of your building (P).',
       dirTitle:'How to get there',
       dirNote:'Please also check the building sign at each entrance.',
       noticeTitle:'House rules',
@@ -714,36 +749,36 @@ var T = {
       emergDesc:'If you need help right now, such as a facility or safety issue, please call the number below.',
       emergBtn:'Call now'
     },
-    map:{ entrance:'Gate', parking:'Parking', in:'IN', walk:'Walking path', unitSub:'Bldg {n}' },
+    map:{ entrance:'Gate', here:'You are here', parking:'Park at your bldg', in:'IN', walk:'Walking path', unitSub:'Bldg {n}' },
     faq:[
       {q:'What are the check-in and check-out times?', a:'Check-in is 16:00 and check-out is 11:00. Times may be adjusted by the property.'},
       {q:'Can I check in early or check out late?', a:'It is not guaranteed and depends on same-day cleaning and bookings. Please call 010-7941-4172 before you arrive.'},
       {q:'I forgot the door lock code.', a:'You can look it up again on this page with your reservation name. If another reservation has the same name, enter the last 4 digits of your phone too. If it still fails, please call us.'},
       {q:'How do I use the Wi-Fi?', a:'Free Wi-Fi and OTT are available in every building. The password is on the notice inside your room.'},
       {q:'What is the BBQ fee and when can I use it?', a:'KRW 35,000 for 4 people, plus KRW 5,000 per extra person, 15:00-23:00. Book one day ahead and pay on site.'},
-      {q:'Can I use the outdoor pool anytime?', a:'It is a hot spring pool open year-round. KRW 80,000 if booked two days ahead, KRW 100,000 on the day, paid on site.'},
+      {q:'Can I use the outdoor seawater family pool anytime?', a:'It is a seawater family pool open year-round. KRW 80,000 if booked two days ahead, KRW 100,000 on the day, paid on site.'},
       {q:'How much is the fire pit?', a:'KRW 30,000 per net.'},
       {q:'What does an extra guest cost?', a:'Base occupancy is 4 and the maximum is 8. KRW 20,000 per person aged 12 months or more; under 12 months is free.'},
       {q:'Can I bring a pet?', a:'Pets are not allowed.'},
       {q:'Can I smoke indoors?', a:'All rooms are non-smoking. Please smoke in the outdoor yard of your building.'},
       {q:'What is the cancellation policy?', a:'Full refund up to 10 days before the stay. From 9 days before, 10% is deducted and the rate rises as the date approaches; no refund on the day of stay.'},
-      {q:'Where can I park?', a:'Please ask the property about parking spaces and capacity (010-7941-4172).'},
+      {q:'Where can I park?', a:'You can park freely in front of your building.'},
       {q:'Can I cook?', a:'A gas stove/induction, cookware, microwave, rice cooker and fridge are provided.'}
     ],
     dirs:{
-      1:'First building on your right after the gate (below the road).',
-      2:'Second on your right from the gate, right after A.',
-      3:'Third on your right, further inside (just before D).',
-      4:'The last building on the right, deepest inside.',
+      1:'First building on your right after the gate (bottom of the right row).',
+      2:'Second on your right, right after A.',
+      3:'Third on your right (just before D).',
+      4:'The last building on the right, deepest inside (by the walking path).',
       5:'The last building on the left, deepest inside (next to the walking path).',
       6:'Third building on your left from the gate.',
       7:'Second building on your left from the gate.',
-      8:'First building on your left after the gate (above the road).'
+      8:'First building on your left after the gate (bottom of the left row).'
     },
     notices:[
       'All rooms are non-smoking. Please smoke only in each building\u2019s outdoor yard.',
       'No hair dyeing or perms indoors. (Restoration costs may be charged)',
-      'The outdoor pool uses hot spring water. Please do not bring food, bubbles or oils into the water.',
+      'Please do not bring food, bubbles or oils into the outdoor seawater family pool.',
       'After using a private BBQ area, put the fire out completely and tidy up.',
       'Please sort waste into general, recycling and food. (See the signs at the waste station)',
       'On check-out, please turn off lights, lock the door and tidy the facilities you used.',
@@ -752,7 +787,7 @@ var T = {
     ],
     facilities:[
       {t:'Private BBQ', d:'KRW 35,000 for 4 · +KRW 5,000 per extra person / 15:00\u201323:00 · book 1 day ahead · pay on site'},
-      {t:'Outdoor hot spring pool', d:'Open year-round · KRW 80,000 if booked 2 days ahead, KRW 100,000 on the day · pay on site'},
+      {t:'Outdoor seawater family pool', d:'Open year-round · KRW 80,000 if booked 2 days ahead, KRW 100,000 on the day · pay on site'},
       {t:'Fire pit', d:'KRW 30,000 per net'},
       {t:'Free Wi-Fi & OTT', d:'Available in your room'},
       {t:'Extra guest', d:'Free under 12 months · KRW 20,000 per person from 12 months'}
@@ -803,7 +838,7 @@ var T = {
       wifiLabel:'Wi-Fi',
       wifiEmpty:'客室内の案内でWi-Fi情報をご確認ください。',
       mapTitle:'棟の案内図',
-      mapLegend:'色の付いた棟がお客様のお部屋です。入口から車で入る向きを基準にご案内します。',
+      mapLegend:'色の付いた棟がお客様のお部屋です。入口から中央の道路を奥へお進みください。各棟の前（P）に駐車できます。',
       dirTitle:'道順',
       dirNote:'各棟入口の表示もご確認ください。',
       noticeTitle:'ご利用案内・注意事項',
@@ -849,36 +884,36 @@ var T = {
       emergDesc:'設備・安全など、すぐに助けが必要な場合は下記の番号へお電話ください。',
       emergBtn:'電話する'
     },
-    map:{ entrance:'入口', parking:'駐車場', in:'進入', walk:'散策路', unitSub:'{n}棟' },
+    map:{ entrance:'入口', here:'現在地', parking:'各棟の前駐車', in:'進入', walk:'散策路', unitSub:'{n}棟' },
     faq:[
       {q:'チェックイン・チェックアウトは何時ですか？', a:'チェックイン16:00、チェックアウト11:00です。宿の都合により変更となる場合があります。'},
       {q:'アーリーチェックイン・レイトチェックアウトはできますか？', a:'基本サービスではなく、当日の清掃・予約状況により可能な場合があります。ご到着前に010-7941-4172までお問い合わせください。'},
       {q:'ドアロックの暗証番号を忘れました。', a:'このページで予約者名を入力すると再確認できます。同じ名前の予約がある場合は、電話番号の下4桁もご入力ください。うまくいかない場合は宿までご連絡ください。'},
       {q:'Wi-Fiはどう使いますか？', a:'全棟で無料Wi-FiとOTTが利用できます。パスワードは客室内の案内に記載しています。'},
       {q:'バーベキューの料金と利用時間は？', a:'4名様35,000ウォン、1名追加5,000ウォン、15:00〜23:00です。前日までの予約が必要で、現地払いです。'},
-      {q:'屋外プールはいつでも使えますか？', a:'通年利用できる温泉プールです。2日前予約80,000ウォン、当日予約100,000ウォン、現地払いです。'},
+      {q:'屋外海水ファミリープールはいつでも使えますか？', a:'通年利用できる海水ファミリープールです。2日前予約80,000ウォン、当日予約100,000ウォン、現地払いです。'},
       {q:'焚き火の料金は？', a:'1網30,000ウォンです。'},
       {q:'人数を追加すると料金は？', a:'基準4名・最大8名で、12か月以上は1名20,000ウォン、12か月未満は無料です。'},
       {q:'ペット同伴はできますか？', a:'ペットの同伴はできません。'},
       {q:'室内で喫煙できますか？', a:'全室禁煙です。喫煙は各棟の中庭（屋外）でお願いします。'},
       {q:'キャンセル時の返金は？', a:'ご宿泊日の10日前までは全額返金、9日前から10%の手数料が発生し、日が近づくほど率が上がります。当日キャンセルは返金されません。'},
-      {q:'駐車場はありますか？', a:'駐車場所と台数は宿までお問い合わせください（010-7941-4172）。'},
+      {q:'駐車場はありますか？', a:'各棟の前に自由に駐車いただけます。'},
       {q:'自炊はできますか？', a:'ガスコンロ/IH、調理器具、電子レンジ、炊飯器、冷蔵庫が用意されています。'}
     ],
     dirs:{
-      1:'入口ゲートを入って右側の最初の棟です。（道路の下側）',
+      1:'入口ゲートを入って右側の最初の棟です。（右列の一番手前）',
       2:'入口から右に2番目、A棟のすぐ次の棟です。',
-      3:'さらに奥へ進んで右側の3番目の棟です。（D棟の手前）',
-      4:'道路の右端、最も奥にある棟です。',
-      5:'道路の左端、最も奥にある棟です。（散策路の入口脇）',
-      6:'道路の左側、入口から3番目の棟です。',
-      7:'道路の左側、入口から2番目の棟です。',
-      8:'入口ゲートを入って左側の最初の棟です。（道路の上側）'
+      3:'右側の3番目の棟です。（D棟の手前）',
+      4:'右列の一番奥にある棟です。（散策路の入口側）',
+      5:'左列の一番奥にある棟です。（散策路の入口脇）',
+      6:'入口から左に3番目の棟です。',
+      7:'入口から左に2番目の棟です。',
+      8:'入口ゲートを入って左側の最初の棟です。（左列の一番手前）'
     },
     notices:[
       '全室禁煙です。喫煙は各棟の中庭（屋外）のみでお願いします。',
       '室内でのヘアカラー・パーマは禁止です。（原状回復費用を申し受ける場合があります）',
-      '屋外プールは温泉のお湯です。飲食物・泡・オイルの持ち込みはご遠慮ください。',
+      '屋外海水ファミリープールへの飲食物・泡・オイルの持ち込みはご遠慮ください。',
       '個別バーベキュー場は、使用後に火を完全に消して片付けてください。',
       'ゴミは一般・リサイクル・生ゴミに分別してください。（分別場の案内板をご参照ください）',
       'チェックアウト時は消灯・施錠・ご利用施設の片付けをお願いします。',
@@ -887,7 +922,7 @@ var T = {
     ],
     facilities:[
       {t:'個別バーベキュー', d:'4名様35,000ウォン・1名追加5,000ウォン / 15:00〜23:00・前日までの予約・現地払い'},
-      {t:'屋外温泉プール', d:'通年利用・2日前予約80,000ウォン、当日予約100,000ウォン・現地払い'},
+      {t:'屋外海水ファミリープール', d:'通年利用・2日前予約80,000ウォン、当日予約100,000ウォン・現地払い'},
       {t:'焚き火（プルモン）', d:'1網30,000ウォン'},
       {t:'無料Wi-Fi・OTT', d:'客室内で利用可能'},
       {t:'人数追加', d:'12か月未満無料・12か月以上1名20,000ウォン'}
@@ -938,7 +973,7 @@ var T = {
       wifiLabel:'Wi-Fi',
       wifiEmpty:'请查看客房内的Wi-Fi说明。',
       mapTitle:'楼栋示意图',
-      mapLegend:'高亮显示的楼栋是您的房间，方位以从入口驾车进入的方向为准。',
+      mapLegend:'高亮显示的楼栋是您的房间。从入口沿中央道路向里行驶即可，可在各栋楼前（P）停车。',
       dirTitle:'前往路线',
       dirNote:'请同时确认各栋入口的标识。',
       noticeTitle:'入住须知',
@@ -984,36 +1019,36 @@ var T = {
       emergDesc:'如遇设施或安全问题需要立即协助，请拨打以下电话。',
       emergBtn:'立即拨打'
     },
-    map:{ entrance:'入口', parking:'停车场', in:'进入', walk:'散步道', unitSub:'{n}栋' },
+    map:{ entrance:'入口', here:'当前位置', parking:'楼前停车', in:'进入', walk:'散步道', unitSub:'{n}栋' },
     faq:[
       {q:'入住和退房时间是几点？', a:'入住16:00，退房11:00，可能根据住宿情况调整。'},
       {q:'可以提前入住或延迟退房吗？', a:'不保证提供，视当天清洁和预订情况而定。抵达前请拨打010-7941-4172咨询。'},
       {q:'忘记门锁密码了。', a:'可在本页输入预订人姓名重新查询。如有同名预订，请一并输入手机号后4位。如仍无法查询，请联系住宿。'},
       {q:'如何使用Wi-Fi？', a:'所有客房提供免费Wi-Fi和OTT，密码写在客房内的说明上。'},
       {q:'烧烤费用和使用时间？', a:'4人35,000韩元，每增加1人5,000韩元，15:00~23:00。需提前1天预约，现场付款。'},
-      {q:'室外泳池随时可以使用吗？', a:'是四季可用的温泉泳池。入住2天前预约80,000韩元，当天预约100,000韩元，现场付款。'},
+      {q:'室外海水家庭泳池随时可以使用吗？', a:'是四季可用的海水家庭泳池。入住2天前预约80,000韩元，当天预约100,000韩元，现场付款。'},
       {q:'篝火费用是多少？', a:'每网30,000韩元。'},
       {q:'加人费用如何计算？', a:'基准4人，最多8人，12个月以上每人20,000韩元，未满12个月免费。'},
       {q:'可以带宠物吗？', a:'不可携带宠物入住。'},
       {q:'室内可以吸烟吗？', a:'所有客房禁烟，请在各栋院子（室外）吸烟。'},
       {q:'取消如何退款？', a:'入住日10天前全额退款，9天前起扣除10%并逐日增加，当天取消不予退款。'},
-      {q:'如何停车？', a:'停车位置和数量请咨询住宿（010-7941-4172）。'},
+      {q:'如何停车？', a:'可在各栋客房前自由停车。'},
       {q:'可以做饭吗？', a:'配备燃气灶/电磁炉、厨具、微波炉、电饭煲和冰箱。'}
     ],
     dirs:{
-      1:'进大门后右侧第一栋。（道路下方）',
+      1:'进大门后右侧第一栋。（右列最前方）',
       2:'进大门后右侧第二栋，紧挨A栋。',
-      3:'继续往里，右侧第三栋。（D栋前面）',
-      4:'道路右侧最里面的一栋。',
-      5:'道路左侧最里面的一栋。（散步道入口旁）',
-      6:'道路左侧，从入口数第三栋。',
-      7:'道路左侧，从入口数第二栋。',
-      8:'进大门后左侧第一栋。（道路上方）'
+      3:'右侧第三栋。（D栋前面）',
+      4:'右列最里面的一栋。（散步道入口一侧）',
+      5:'左列最里面的一栋。（散步道入口旁）',
+      6:'从入口数左侧第三栋。',
+      7:'从入口数左侧第二栋。',
+      8:'进大门后左侧第一栋。（左列最前方）'
     },
     notices:[
       '所有客房均为禁烟房，请仅在各栋院子（室外）吸烟。',
       '室内禁止染发、烫发。（可能收取恢复原状费用）',
-      '室外泳池为温泉水，请勿将食物、泡沫或油类带入水中。',
+      '室外海水家庭泳池请勿将食物、泡沫或油类带入水中。',
       '使用独立烧烤区后，请务必完全熄灭炭火并清理干净。',
       '垃圾请分为一般、可回收和厨余。（请参照垃圾分类处标识）',
       '退房时请关灯、锁门，并整理使用过的设施。',
@@ -1022,7 +1057,7 @@ var T = {
     ],
     facilities:[
       {t:'独立烧烤', d:'4人35,000韩元 · 每增加1人5,000韩元 / 15:00~23:00 · 需提前1天预约 · 现场付款'},
-      {t:'室外温泉泳池', d:'四季可用 · 入住2天前预约80,000韩元，当天预约100,000韩元 · 现场付款'},
+      {t:'室外海水家庭泳池', d:'四季可用 · 入住2天前预约80,000韩元，当天预约100,000韩元 · 现场付款'},
       {t:'篝火', d:'每网30,000韩元'},
       {t:'免费Wi-Fi·OTT', d:'客房内可用'},
       {t:'加人', d:'未满12个月免费 · 12个月以上每人20,000韩元'}
@@ -1043,6 +1078,7 @@ var T = {
    상태
    ========================================================= */
 var currentLang = 'ko';
+var ROAD_CX = 220;   // 세로 약도의 중앙 도로 중심선 x (viewBox 0 0 440 720)
 var state = { guestName:'', unitNo:0, alias:'', pw:'', wifi:'', checkin:'16:00', checkout:'11:00', last4:'', coState:'' };
 
 function $(s, r){ return (r||document).querySelector(s); }
@@ -1302,9 +1338,11 @@ function paintMap(){
   var unit = $('.unit[data-unit="' + state.unitNo + '"]');
   if (!unit) return;
   var r = unit.querySelector('rect');
+  if (!r) return;
   var x = Number(r.getAttribute('x')), y = Number(r.getAttribute('y'));
   var w = Number(r.getAttribute('width')), h = Number(r.getAttribute('height'));
-  var cx = x + w / 2;
+  var cx = x + w / 2, cy = y + h / 2;
+  var leftCol = cx < ROAD_CX;          // 중앙 도로 기준 왼쪽 줄 / 오른쪽 줄
 
   r.setAttribute('fill', '#2d5a43');
   r.setAttribute('stroke', '#1f4030');
@@ -1312,18 +1350,25 @@ function paintMap(){
   unit.querySelector('text').setAttribute('fill', '#ffffff');
   unit.querySelector('.usub').setAttribute('fill', '#c9ded1');
 
-  var above = y < 200;                 // 위쪽 줄이면 위에, 아래쪽 줄이면 위쪽(도로 쪽)에 핀
-  var pinY = above ? y - 16 : y - 16;
-  var ring = '<rect x="' + (x - 7) + '" y="' + (y - 7) + '" width="' + (w + 14) + '" height="' + (h + 14) +
-             '" rx="17" fill="none" stroke="#2d5a43" stroke-width="2.5" opacity=".28"/>';
-  var pin = '<g><circle cx="' + cx + '" cy="' + pinY + '" r="13" fill="#b08b46"/>' +
-            '<circle cx="' + cx + '" cy="' + pinY + '" r="4.5" fill="#fff"/>' +
-            '<path d="M ' + (cx - 5) + ' ' + (pinY + 10) + ' L ' + (cx + 5) + ' ' + (pinY + 10) + ' L ' + cx + ' ' + (pinY + 18) + ' Z" fill="#b08b46"/></g>';
-  g.innerHTML = ring + pin;
-  g.style.display = 'block';
+  // 강조 링 (세로 약도 좌표 기준 사방 6px)
+  var ring = '<rect x="' + (x - 6) + '" y="' + (y - 6) + '" width="' + (w + 12) + '" height="' + (h + 12) +
+             '" rx="18" fill="none" stroke="#b08b46" stroke-width="2.5" opacity=".55"/>';
 
-  // 핀이 화면 밖으로 나가지 않게
-  if (above) { unit.parentNode.appendChild(g); } 
+  // 중앙 도로 → 해당 동 진입 동선
+  var edge = leftCol ? x + w : x;
+  var base = leftCol ? edge + 14 : edge - 14;
+  var tip  = leftCol ? edge + 2  : edge - 2;
+  var arrow = '<path d="M ' + ROAD_CX + ' ' + cy + ' H ' + (leftCol ? edge + 12 : edge - 12) +
+              '" fill="none" stroke="#2d5a43" stroke-width="3.2" stroke-linecap="round"/>' +
+              '<path d="M ' + base + ' ' + (cy - 6) + ' L ' + tip + ' ' + cy + ' L ' + base + ' ' + (cy + 6) + ' Z" fill="#2d5a43"/>';
+
+  // 해당 동 안쪽 위 모서리에 핀
+  var px = leftCol ? x + w - 20 : x + 20, py = y + 18;
+  var pin = '<circle cx="' + px + '" cy="' + py + '" r="10.5" fill="#b08b46" stroke="#ffffff" stroke-width="1.6"/>' +
+            '<circle cx="' + px + '" cy="' + py + '" r="3.6" fill="#ffffff"/>';
+
+  g.innerHTML = ring + arrow + pin;
+  g.style.display = 'block';
 }
 
 /* ---------- 복사 · 초기화 ---------- */
