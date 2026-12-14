@@ -545,7 +545,8 @@ var DEMO = DEMO_FORCED || !API_URL || API_URL.indexOf('PLACEHOLDER') >= 0;
      그래서 현장에서 공용 QR(checkin.html)을 다시 찍어도 입력 없이 바로 열린다.
    - '다른 예약 조회'를 누르면 저장된 세션을 지우고 입력 화면으로 돌아간다.
    ========================================================= */
-var SESSION_KEY = 'soha-checkin-session';
+var SESSION_KEY = 'soha-checkin-session';        // 실연동 체크인 세션
+var DEMO_KEY    = 'soha-checkin-demo';           // 데모(미리보기) 세션 — 실연동 세션과 섞이지 않게 따로 둔다
 var SESSION_TTL = 36 * 60 * 60 * 1000;   // 36시간
 
 var QS = (function () {
@@ -705,7 +706,7 @@ var T = {
       {t:'동남갈비', d:'성산의 갈비·흑돼지 식당', c:'식당'},
       {t:'카페 코델리아', d:'코델리아호텔 1층 카페', c:'카페'}
     ],
-    bannerDemo:'지금은 미리보기(데모) 화면입니다. 실제 예약 조회는 백엔드 연결 후 동작합니다.',
+    bannerDemo:'지금은 미리보기(데모) 화면입니다. 실제 예약 정보가 아니며, 열어 본 내용은 이 기기에 데모로만 저장됩니다.',
     demoBadge:'데모',
     footerAddr:'제주특별자치도 서귀포시 성산읍 오조로 8-12'
   },
@@ -843,7 +844,7 @@ var T = {
       {t:'Dongnam Galbi', d:'Galbi and black pork restaurant in Seongsan', c:'Restaurant'},
       {t:'Cafe Cordelia', d:'Cafe on the 1st floor of Cordelia Hotel', c:'Cafe'}
     ],
-    bannerDemo:'Preview (demo) mode. Live lookups work once the backend URL is connected.',
+    bannerDemo:'Preview (demo) mode. This is not a real reservation, and what you open is saved on this device as a demo only.',
     demoBadge:'Demo',
     footerAddr:'8-12 Ojo-ro, Seongsan-eup, Seogwipo-si, Jeju, Korea'
   },
@@ -981,7 +982,7 @@ var T = {
       {t:'トンナムカルビ', d:'城山のカルビ・黒豚焼肉店', c:'食堂'},
       {t:'カフェ・コルデリア', d:'コルデリアホテル1階のカフェ', c:'カフェ'}
     ],
-    bannerDemo:'現在はプレビュー（デモ）画面です。実際の照会はバックエンド接続後に動作します。',
+    bannerDemo:'現在はプレビュー（デモ）画面です。実際の予約情報ではなく、開いた内容はこの端末にデモとしてのみ保存されます。',
     demoBadge:'デモ',
     footerAddr:'済州特別自治道 西帰浦市 城山邑 オジョロ 8-12'
   },
@@ -1119,7 +1120,7 @@ var T = {
       {t:'东南排骨', d:'城山的排骨·黑猪肉餐厅', c:'餐厅'},
       {t:'Cordelia咖啡', d:'Cordelia酒店1层咖啡厅', c:'咖啡'}
     ],
-    bannerDemo:'当前为预览（演示）画面。连接后端后即可实际查询。',
+    bannerDemo:'当前为预览（演示）画面。这不是真实预订信息，打开的内容仅作为演示保存在本机。',
     demoBadge:'演示',
     footerAddr:'济州特别自治道 西归浦市 城山邑 五照路 8-12'
   }
@@ -1334,7 +1335,7 @@ function jsonpT(url){
 }
 
 function demoResult(name, resNo){
-  return { ok:true, unit:'2동 (B)', alias:'B동', pw:'0000', wifi:'',
+  return { ok:true, unit:'1동 (A)', alias:'A동', pw:'0000', wifi:'',
            checkin:'16:00', checkout:'11:00',
            guestName: name || '홍길동', resNo: resNo || '', demo:true };
 }
@@ -1358,41 +1359,48 @@ function showResult(res, last4, resNo){
   window.scrollTo({ top:0, behavior:'smooth' });
 }
 
-/* ---------- 브라우저 세션 기억 (localStorage, 36시간) ---------- */
+/* ---------- 브라우저 세션 기억 (localStorage, 36시간) ----------
+   실연동 세션(`soha-checkin-session`)과 데모 세션(`soha-checkin-demo`)을 따로 저장한다.
+   그래서 데모로 둘러본 기록이 진짜 손님 화면에 나타나지 않고, 그 반대도 없다. */
+function sessionKey(){ return DEMO ? DEMO_KEY : SESSION_KEY; }
+
 function saveSession(){
-  if (DEMO || state.demo) return;      // 데모 화면은 저장하지 않는다
   if (!state.guestName || !state.pw) return;
   var payload = {
-    v:1, savedAt: Date.now(),
+    v:1, savedAt: Date.now(), demo: !!DEMO,
     guestName: state.guestName, unitNo: state.unitNo, alias: state.alias, unit: state.unit,
     pw: state.pw, wifi: state.wifi, checkin: state.checkin, checkout: state.checkout,
     last4: state.last4, coState: state.coState, resNo: state.resNo
   };
-  try { localStorage.setItem(SESSION_KEY, JSON.stringify(payload)); } catch(e){}
+  try { localStorage.setItem(sessionKey(), JSON.stringify(payload)); } catch(e){}
 }
 
-function loadSession(){
-  var raw = null;
-  try { raw = localStorage.getItem(SESSION_KEY); } catch(e){ return null; }
+function loadSession(key){
+  var k = key || sessionKey(), raw = null;
+  try { raw = localStorage.getItem(k); } catch(e){ return null; }
   if (!raw) return null;
   var s = null;
   try { s = JSON.parse(raw); } catch(e){ s = null; }
-  if (!s || s.v !== 1 || !s.savedAt || !s.guestName || !s.pw) { clearSession(); return null; }
-  if (Date.now() - Number(s.savedAt) > SESSION_TTL) { clearSession(); return null; }
+  if (!s || s.v !== 1 || !s.savedAt || !s.guestName || !s.pw) { try { localStorage.removeItem(k); } catch(e){} return null; }
+  if (Date.now() - Number(s.savedAt) > SESSION_TTL) { try { localStorage.removeItem(k); } catch(e){} return null; }
   return s;
 }
 
+/* '다른 예약 조회'·초기화 — 저장된 세션은 실연동·데모 모두 지운다. */
 function clearSession(){
   try { localStorage.removeItem(SESSION_KEY); } catch(e){}
+  try { localStorage.removeItem(DEMO_KEY); } catch(e){}
 }
 
-/* 공용 QR(checkin.html)을 다시 찍었을 때: 저장된 세션으로 바로 객실 화면을 연다. */
+function anySession(){ return loadSession(SESSION_KEY) || loadSession(DEMO_KEY); }
+
+/* 공용 QR(checkin.html)을 다시 찍었을 때: 저장된 세션으로 바로 객실 화면을 연다.(데모는 ?demo=1) */
 function restoreSession(s){
   state = {
     guestName: s.guestName, alias: s.alias || '', unit: s.unit || '',
     pw: s.pw, wifi: s.wifi || '',
     checkin: s.checkin || '16:00', checkout: s.checkout || '11:00',
-    unitNo: s.unitNo || unitNoFrom(s.alias || '', s.unit || ''), demo: false,
+    unitNo: s.unitNo || unitNoFrom(s.alias || '', s.unit || ''), demo: !!DEMO,
     last4: s.last4 || '', coState: s.coState || '', resNo: s.resNo || ''
   };
   renderResult(false);
@@ -1416,10 +1424,12 @@ function syncStatus(){
   }).catch(function(){});
 }
 
-/* 주소창에 남은 예약번호를 지운다(성공한 뒤, 데모가 아닐 때) — 공유·이력에 번호가 남지 않게. */
+/* 주소창에 남은 예약번호를 지운다(조회 성공 뒤) — 공유·이력에 번호가 남지 않게.
+   데모는 ?demo=1 만 남겨 두어, 새로고침해도 데모 화면으로 다시 열린다. */
 function stripQuery(){
-  if (DEMO_FORCED) return;
-  try { history.replaceState(null, '', location.pathname); } catch(e){}
+  try {
+    history.replaceState(null, '', location.pathname + (DEMO_FORCED ? '?demo=1' : ''));
+  } catch(e){}
 }
 
 /* 문자 링크(?no=예약번호)로 들어왔을 때: 폼 없이 바로 조회한다. */
@@ -1776,7 +1786,7 @@ $('#coBtn').addEventListener('click', function(){
 });
 
 $('#reset').addEventListener('click', function(){
-  var saved = loadSession();
+  var saved = anySession();
   if (saved && !window.confirm(T[currentLang].s2.resetConfirm)) return;
   clearSession();
   $('#panel2').classList.remove('on');
@@ -1804,16 +1814,15 @@ applyPhone();
 boot();
 
 /* ---------- 시작 ----------
-   ① 문자 링크(?no=예약번호)면 바로 자동 로그인
-   ② 아니면 저장된 체크인 세션(36시간)으로 바로 객실 화면
+   ① 문자 링크(?no=예약번호)면 바로 자동 로그인 — 데모는 ?demo=1&no=아무값
+   ② 아니면 이 기기에 저장된 세션(36시간)으로 바로 객실 화면 — 데모는 ?demo=1
    ③ 둘 다 없으면 예약자명 입력 폼
    ①을 ②보다 먼저 본다 — 다른 예약 링크를 새로 받은 경우 오래된 세션보다 링크가 우선이다. */
 function boot(){
   if (AUTO_NO) { autoLogin(AUTO_NO); return; }
-  if (!DEMO_FORCED){
-    var saved = loadSession();
-    if (saved) { restoreSession(saved); return; }
-  }
+  // ?demo=1 이면 데모 세션을, 일반 주소면 실연동 세션을 복원한다(서로 섞이지 않음).
+  var saved = loadSession();
+  if (saved) { restoreSession(saved); return; }
 }
 </script>
 </body>
