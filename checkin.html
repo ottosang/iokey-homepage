@@ -1129,6 +1129,7 @@ var T = {
    상태
    ========================================================= */
 var currentLang = 'ko';
+var autoErrKey = '';   // 링크(?no=) 조회 실패 안내를 언어 전환해도 유지하려고 기억해 둔다
 var ROAD_CX = 220;   // 세로 약도의 중앙 도로 중심선 x (viewBox 0 0 440 720)
 var state = { guestName:'', unitNo:0, alias:'', unit:'', pw:'', wifi:'', checkin:'16:00', checkout:'11:00', last4:'', coState:'', resNo:'', demo:false };
 
@@ -1185,6 +1186,8 @@ function setLang(lang){
   });
   // 동명이인 안내가 떠 있는 중이면 새 언어로 다시 써 준다
   if (phoneShown()) { errEl.classList.add('info'); errEl.textContent = d.s1.needExtra; }
+  // 링크(?no=) 조회 실패 안내도 새 언어로 다시 써 준다
+  else if (autoErrKey) { errEl.classList.add('info'); errEl.textContent = d.s1[autoErrKey] || d.s1.errNoLink; }
 
   // 이미 결과 화면이면 다시 그린다
   if ($('#panel2').classList.contains('on')) renderResult(true);
@@ -1238,6 +1241,7 @@ form.addEventListener('submit', function(e){
   var phone4 = phoneEl.value.replace(/[^0-9]/g, '');
   errEl.textContent = '';
   errEl.classList.remove('info');
+  autoErrKey = '';
   if (!name){
     errEl.textContent = d.errNameEmpty;
     nameEl.focus();
@@ -1428,10 +1432,11 @@ function autoLogin(resNo){
     box.hidden = true;
     $('#form').style.display = '';
   }
-  function fail(msg){
+  function fail(msg, key){
     backToForm();
+    autoErrKey = key || 'errNoLink';
     errEl.classList.add('info');
-    errEl.textContent = msg || T[currentLang].s1.errNoLink;
+    errEl.textContent = msg || T[currentLang].s1[autoErrKey];
   }
   function tryName(){
     if (!AUTO_NAME || AUTO_NAME === resNo) { fail(); return; }
@@ -1444,9 +1449,9 @@ function autoLogin(resNo){
 
   withTimeout(lookupByNo(resNo), 15000).then(function(res){
     if (res && res.ok) { backToForm(); showResult(res, res.last4 || '', resNo); return; }
-    if (res === null && !AUTO_NAME) { fail(T[currentLang].s1.errNet); return; }
+    if (res === null && !AUTO_NAME) { fail(T[currentLang].s1.errNet, 'errNet'); return; }
     tryName();
-  }).catch(function(){ fail(T[currentLang].s1.errNet); });
+  }).catch(function(){ fail(T[currentLang].s1.errNet, 'errNet'); });
 }
 
 function unitNoFrom(alias, unit){
@@ -1783,6 +1788,7 @@ $('#reset').addEventListener('click', function(){
   form.reset();
   errEl.textContent = '';
   errEl.classList.remove('info');
+  autoErrKey = '';
   closePhoneField();
   stripQuery();
   nameEl.focus();
