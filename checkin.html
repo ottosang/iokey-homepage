@@ -80,6 +80,16 @@
   .spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.45); border-top-color:#fff; border-radius:50%; animation:sp .8s linear infinite; display:none;}
   .loading .spin{display:inline-block;}
   @keyframes sp{to{transform:rotate(360deg)}}
+  /* 문자 링크(?no=예약번호)로 들어왔을 때의 확인 중 표시 */
+  .auto-box{
+    margin-top:26px; padding:32px 18px; text-align:center;
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
+  }
+  .auto-box p{margin:0; font-size:14px; color:var(--muted); font-weight:600;}
+  .auto-box .spin{
+    display:inline-block; width:19px; height:19px; vertical-align:-4px; margin-right:9px;
+    border-color:rgba(45,90,67,.18); border-top-color:var(--green);
+  }
 
   /* 2단계 */
   #panel2{display:none;}
@@ -225,6 +235,11 @@
       <h1 data-t="s1.title"></h1>
       <p class="lead" data-t="s1.lead"></p>
     </div>
+    <!-- 문자로 받은 링크(?no=예약번호)로 들어오면 폼 대신 이 칸을 잠깐 보여 준다 -->
+    <div class="auto-box" id="autoBox" hidden>
+      <p><span class="spin" aria-hidden="true"></span><span data-t="s1.autoChecking"></span></p>
+    </div>
+
     <form id="form" novalidate>
       <div class="field">
         <label for="f-name" data-t="s1.nameLabel"></label>
@@ -522,6 +537,34 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbzpxDxpihO4Y7ZZq90HmorsPF
 var DEMO_FORCED = /[?&]demo=1/.test(location.search);
 var DEMO = DEMO_FORCED || !API_URL || API_URL.indexOf('PLACEHOLDER') >= 0;
 
+/* =========================================================
+   문자로 받은 손님 전용 링크(?no=예약번호) 자동 로그인 · 브라우저 세션 기억
+   ---------------------------------------------------------
+   - ?no=... 로 들어오면 이름 입력 없이 바로 조회해 객실 화면을 연다.
+   - 조회에 성공하면 객실 정보를 이 기기(localStorage)에 36시간 저장한다.
+     그래서 현장에서 공용 QR(checkin.html)을 다시 찍어도 입력 없이 바로 열린다.
+   - '다른 예약 조회'를 누르면 저장된 세션을 지우고 입력 화면으로 돌아간다.
+   ========================================================= */
+var SESSION_KEY = 'soha-checkin-session';
+var SESSION_TTL = 36 * 60 * 60 * 1000;   // 36시간
+
+var QS = (function () {
+  var out = {}, q = String(location.search || '').replace(/^\?/, '');
+  if (!q) return out;
+  q.split('&').forEach(function (kv) {
+    if (!kv) return;
+    var i = kv.indexOf('='), k, v;
+    try {
+      k = decodeURIComponent(i < 0 ? kv : kv.slice(0, i)).toLowerCase();
+      v = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
+    } catch (e) { return; }
+    if (!(k in out)) out[k] = String(v).replace(/^\s+|\s+$/g, '');
+  });
+  return out;
+})();
+var AUTO_NO   = QS.no || QS.resno || QS.reservno || QS['예약번호'] || '';
+var AUTO_NAME = QS.name || QS.n || QS['예약자'] || '';
+
 /* 긴급 응대 전화번호 — 050 안심번호 등으로 바꿀 때는 이 두 값만 고치면 된다. */
 var HELP_PHONE = { tel:'+821079414172', display:'010-7941-4172' };
 
@@ -536,7 +579,7 @@ var T = {
       nameLabel:'예약자 성함', namePh:'예약자 성함을 입력해 주세요',
       phoneLabelExtra:'전화번호 뒤 4자리 · 확인코드', phonePhExtra:'예: 1234',
       submit:'객실 및 비밀번호 확인',
-      privacy:'입력하신 정보는 오늘의 예약 확인에만 사용되며 저장되지 않습니다.',
+      privacy:'입력하신 정보는 예약 확인에만 사용되며, 확인된 객실·도어락 정보는 이 기기에 36시간 저장되어 다시 QR을 찍어도 바로 열립니다.',
       helpPrefix:'확인이 안 되시면 소하스테이',
       errNameEmpty:'예약자 성함을 입력해 주세요.',
       errPhone4:'전화번호 뒤 4자리 또는 확인코드를 입력해 주세요.',
@@ -544,7 +587,9 @@ var T = {
       needExtra:'같은 이름의 예약이 있습니다. 예약하실 때 안내받은 전화번호 뒤 4자리(또는 확인코드)를 입력해 주세요.',
       needExtraWrong:'입력하신 번호가 예약 정보와 일치하지 않습니다. 다시 확인해 주세요.',
       errNet:'연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.',
-      errBusy:'시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.'
+      errBusy:'시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.',
+      autoChecking:'보내 주신 링크로 예약을 확인하고 있습니다…',
+      errNoLink:'링크에 담긴 예약 정보를 확인하지 못했습니다. 예약자 성함을 입력해 조회해 주세요.'
     },
     s2:{ okBadge:'체크인 완료', greet:'{name}님, 어서 오세요.',
       unitLabel:'배정된 객실', pwLabel:'도어락 비밀번호',
@@ -575,6 +620,7 @@ var T = {
       contactTitle:'문의 · 비상연락처',
       contactDesc:'체크인·시설 이용 문의는 아래 번호로 연락해 주세요.',
       reset:'다른 예약 조회',
+      resetConfirm:'이 기기에 저장된 체크인 정보를 지우고 처음 화면으로 돌아갈까요?',
       faqTitle:'자주 묻는 질문',
       faqSub:'궁금한 점을 눌러 확인해 보세요.',
       inqTitle:'기타 문의 남기기',
@@ -671,7 +717,7 @@ var T = {
       nameLabel:'Reservation name', namePh:'Enter the reservation name',
       phoneLabelExtra:'Last 4 digits · confirmation code', phonePhExtra:'e.g. 1234',
       submit:'Find my room & code',
-      privacy:'Your details are used only to look up today\u2019s reservation and are not stored.',
+      privacy:'Your details are used only to confirm your reservation. The room and door code are saved on this device for 36 hours, so the page opens right away the next time you scan the QR.',
       helpPrefix:'Need help? Call SOHA STAY',
       errNameEmpty:'Please enter the reservation name.',
       errPhone4:'Please enter the last 4 digits or the confirmation code.',
@@ -679,7 +725,9 @@ var T = {
       needExtra:'Another reservation has the same name. Please enter the last 4 digits of the phone number on your booking (or the confirmation code we sent).',
       needExtraWrong:'That number does not match the reservation. Please check and try again.',
       errNet:'Connection problem. Please try again in a moment.',
-      errBusy:'Too many attempts. Please try again in a moment.'
+      errBusy:'Too many attempts. Please try again in a moment.',
+      autoChecking:'Checking the reservation in your link…',
+      errNoLink:'We could not find the reservation in this link. Please enter the reservation name to look it up.'
     },
     s2:{ okBadge:'Checked in', greet:'Welcome, {name}.',
       unitLabel:'Your room', pwLabel:'Door lock code',
@@ -710,6 +758,7 @@ var T = {
       contactTitle:'Contact',
       contactDesc:'For check-in or facility questions, please call us.',
       reset:'Look up another reservation',
+      resetConfirm:'Clear the saved check-in on this device and start over?',
       faqTitle:'Frequently asked questions',
       faqSub:'Tap a question to see the answer.',
       inqTitle:'Ask us anything',
@@ -806,7 +855,7 @@ var T = {
       nameLabel:'予約者名', namePh:'予約者名を入力してください',
       phoneLabelExtra:'電話番号の下4桁・確認コード', phonePhExtra:'例：1234',
       submit:'部屋と暗証番号を確認',
-      privacy:'入力された情報は本日の予約確認にのみ使用され、保存されません。',
+      privacy:'入力された情報は予約確認のみに使用されます。確認された部屋・暗証番号は、次回QRを読み取った際にすぐ表示できるよう、この端末に36時間保存されます。',
       helpPrefix:'確認できない場合はSOHA STAYまで',
       errNameEmpty:'予約者名を入力してください。',
       errPhone4:'電話番号の下4桁または確認コードを入力してください。',
@@ -814,7 +863,9 @@ var T = {
       needExtra:'同じ名前の予約があります。ご予約時にお知らせした電話番号の下4桁（または確認コード）を入力してください。',
       needExtraWrong:'入力された番号が予約情報と一致しません。もう一度ご確認ください。',
       errNet:'通信が不安定です。しばらくしてからもう一度お試しください。',
-      errBusy:'試行回数が多すぎます。しばらくしてからお試しください。'
+      errBusy:'試行回数が多すぎます。しばらくしてからお試しください。',
+      autoChecking:'リンクの予約を確認しています…',
+      errNoLink:'リンクの予約情報を確認できませんでした。予約者名を入力して照会してください。'
     },
     s2:{ okBadge:'チェックイン完了', greet:'{name}様、ようこそ。',
       unitLabel:'ご利用の棟', pwLabel:'ドアロック暗証番号',
@@ -845,6 +896,7 @@ var T = {
       contactTitle:'お問い合わせ・緊急連絡先',
       contactDesc:'チェックインや施設のご質問は下記までご連絡ください。',
       reset:'別の予約を確認',
+      resetConfirm:'この端末に保存されたチェックイン情報を消して最初の画面に戻りますか？',
       faqTitle:'よくあるご質問',
       faqSub:'質問をタップすると回答が表示されます。',
       inqTitle:'その他のお問い合わせ',
@@ -941,7 +993,7 @@ var T = {
       nameLabel:'预订人姓名', namePh:'请输入预订人姓名',
       phoneLabelExtra:'手机号后4位 · 确认码', phonePhExtra:'例：1234',
       submit:'查询房间和密码',
-      privacy:'所填信息仅用于查询今日预订，不会保存。',
+      privacy:'所填信息仅用于确认预订。查到的房间和门锁密码会在本机保存36小时，以便再次扫码时直接显示。',
       helpPrefix:'如无法查询，请联系SOHA STAY',
       errNameEmpty:'请输入预订人姓名。',
       errPhone4:'请输入手机号后4位或确认码。',
@@ -949,7 +1001,9 @@ var T = {
       needExtra:'有同名预订。请输入预订时告知的手机号后4位（或确认码）。',
       needExtraWrong:'输入的号码与预订信息不一致，请重新确认。',
       errNet:'网络连接不稳定，请稍后重试。',
-      errBusy:'尝试次数过多，请稍后重试。'
+      errBusy:'尝试次数过多，请稍后重试。',
+      autoChecking:'正在通过链接确认您的预订…',
+      errNoLink:'未能确认链接中的预订信息。请输入预订人姓名进行查询。'
     },
     s2:{ okBadge:'入住确认', greet:'{name}，欢迎入住。',
       unitLabel:'您入住的客房', pwLabel:'门锁密码',
@@ -980,6 +1034,7 @@ var T = {
       contactTitle:'咨询·紧急联系',
       contactDesc:'入住或设施问题请拨打以下电话。',
       reset:'查询其他预订',
+      resetConfirm:'要清除本机保存的入住信息并返回首页吗？',
       faqTitle:'常见问题',
       faqSub:'点击问题即可查看回答。',
       inqTitle:'其他咨询',
@@ -1075,7 +1130,7 @@ var T = {
    ========================================================= */
 var currentLang = 'ko';
 var ROAD_CX = 220;   // 세로 약도의 중앙 도로 중심선 x (viewBox 0 0 440 720)
-var state = { guestName:'', unitNo:0, alias:'', pw:'', wifi:'', checkin:'16:00', checkout:'11:00', last4:'', coState:'' };
+var state = { guestName:'', unitNo:0, alias:'', unit:'', pw:'', wifi:'', checkin:'16:00', checkout:'11:00', last4:'', coState:'', resNo:'', demo:false };
 
 function $(s, r){ return (r||document).querySelector(s); }
 function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
@@ -1212,18 +1267,48 @@ form.addEventListener('submit', function(e){
 });
 
 /* ---------- API 호출 (CORS 실패 시 JSONP) ---------- */
-function lookup(name, phone4){
-  if (DEMO) return Promise.resolve(demoResult(name));
-  /* 이름만으로 먼저 조회하고, 동명이인일 때만 phone4 를 붙여 다시 부른다. */
-  var q = '?name=' + encodeURIComponent(name);
-  if (phone4) q += '&phone4=' + encodeURIComponent(phone4);
-  var url = API_URL + q;
+function apiGet(params){
+  if (DEMO) return Promise.resolve(null);
+  var q = [];
+  for (var k in params){
+    if (!params.hasOwnProperty(k)) continue;
+    if (params[k] === '' || params[k] == null) continue;
+    q.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+  }
+  var url = API_URL + '?' + q.join('&');
   return fetch(url, { cache:'no-store', redirect:'follow' })
     .then(function(r){
       if (!r.ok) throw new Error('http ' + r.status);
       return r.json();
     })
     .catch(function(){ return jsonpT(url); });
+}
+
+function lookup(name, phone4){
+  if (DEMO) return Promise.resolve(demoResult(name));
+  /* 이름만으로 먼저 조회하고, 동명이인일 때만 phone4 를 붙여 다시 부른다. */
+  var p = { name: name };
+  if (phone4) p.phone4 = phone4;
+  return apiGet(p);
+}
+
+/* 문자 링크의 예약번호(?no=)로 바로 조회한다. */
+function lookupByNo(resNo){
+  if (DEMO) return Promise.resolve(demoResult('', resNo));
+  return apiGet({ no: resNo });
+}
+
+/* 저장된 세션의 퇴실 상태 등을 가볍게 맞춰 본다(백엔드가 mode=status 를 모르면 그냥 무시). */
+function lookupStatus(){
+  if (DEMO) return Promise.resolve(null);
+  return apiGet({ mode:'status', no: state.resNo || '', name: state.guestName || '', last4: state.last4 || '' });
+}
+
+function withTimeout(promise, ms){
+  return Promise.race([
+    promise,
+    new Promise(function(resolve){ setTimeout(function(){ resolve(null); }, ms); })
+  ]);
 }
 
 function jsonpT(url){
@@ -1244,24 +1329,124 @@ function jsonpT(url){
   });
 }
 
-function demoResult(name){
+function demoResult(name, resNo){
   return { ok:true, unit:'2동 (B)', alias:'B동', pw:'0000', wifi:'',
-           checkin:'16:00', checkout:'11:00', guestName: name || '홍길동', demo:true };
+           checkin:'16:00', checkout:'11:00',
+           guestName: name || '홍길동', resNo: resNo || '', demo:true };
 }
 
 /* ---------- 2단계 ---------- */
-function showResult(res, last4){
+function showResult(res, last4, resNo){
   state = {
     guestName: res.guestName || '', alias: res.alias || res.unit || '',
+    unit: res.unit || '',
     pw: res.pw || '', wifi: res.wifi || '',
     checkin: res.checkin || '16:00', checkout: res.checkout || '11:00',
     unitNo: unitNoFrom(res.alias || '', res.unit || ''), demo: !!res.demo,
-    last4: last4 || '', coState: ''
+    last4: last4 || res.last4 || '', coState: res.coState || '',
+    resNo: resNo || res.resNo || ''
   };
   renderResult(false);
   $('#panel1').style.display = 'none';
   $('#panel2').classList.add('on');
+  saveSession();
+  stripQuery();
   window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+/* ---------- 브라우저 세션 기억 (localStorage, 36시간) ---------- */
+function saveSession(){
+  if (DEMO || state.demo) return;      // 데모 화면은 저장하지 않는다
+  if (!state.guestName || !state.pw) return;
+  var payload = {
+    v:1, savedAt: Date.now(),
+    guestName: state.guestName, unitNo: state.unitNo, alias: state.alias, unit: state.unit,
+    pw: state.pw, wifi: state.wifi, checkin: state.checkin, checkout: state.checkout,
+    last4: state.last4, coState: state.coState, resNo: state.resNo
+  };
+  try { localStorage.setItem(SESSION_KEY, JSON.stringify(payload)); } catch(e){}
+}
+
+function loadSession(){
+  var raw = null;
+  try { raw = localStorage.getItem(SESSION_KEY); } catch(e){ return null; }
+  if (!raw) return null;
+  var s = null;
+  try { s = JSON.parse(raw); } catch(e){ s = null; }
+  if (!s || s.v !== 1 || !s.savedAt || !s.guestName || !s.pw) { clearSession(); return null; }
+  if (Date.now() - Number(s.savedAt) > SESSION_TTL) { clearSession(); return null; }
+  return s;
+}
+
+function clearSession(){
+  try { localStorage.removeItem(SESSION_KEY); } catch(e){}
+}
+
+/* 공용 QR(checkin.html)을 다시 찍었을 때: 저장된 세션으로 바로 객실 화면을 연다. */
+function restoreSession(s){
+  state = {
+    guestName: s.guestName, alias: s.alias || '', unit: s.unit || '',
+    pw: s.pw, wifi: s.wifi || '',
+    checkin: s.checkin || '16:00', checkout: s.checkout || '11:00',
+    unitNo: s.unitNo || unitNoFrom(s.alias || '', s.unit || ''), demo: false,
+    last4: s.last4 || '', coState: s.coState || '', resNo: s.resNo || ''
+  };
+  renderResult(false);
+  $('#panel1').style.display = 'none';
+  $('#panel2').classList.add('on');
+  syncStatus();
+}
+
+/* 저장된 세션의 최신 퇴실 상태·비번만 조용히 맞춰 본다. 실패하면 저장된 값을 그대로 쓴다. */
+function syncStatus(){
+  if (DEMO || !state.guestName) return;
+  withTimeout(lookupStatus(), 8000).then(function(res){
+    if (!res || !res.ok) return;
+    var changed = false;
+    if ((res.coState === 'done' || res.coState === 'already') && state.coState !== res.coState){
+      state.coState = res.coState; changed = true;
+    }
+    if (res.pw && res.pw !== state.pw) { state.pw = String(res.pw); changed = true; }
+    if (res.wifi && res.wifi !== state.wifi) { state.wifi = String(res.wifi); changed = true; }
+    if (changed) { renderResult(true); saveSession(); }
+  }).catch(function(){});
+}
+
+/* 주소창에 남은 예약번호를 지운다(성공한 뒤, 데모가 아닐 때) — 공유·이력에 번호가 남지 않게. */
+function stripQuery(){
+  if (DEMO_FORCED) return;
+  try { history.replaceState(null, '', location.pathname); } catch(e){}
+}
+
+/* 문자 링크(?no=예약번호)로 들어왔을 때: 폼 없이 바로 조회한다. */
+function autoLogin(resNo){
+  var box = $('#autoBox');
+  box.hidden = false;
+  $('#form').style.display = 'none';
+
+  function backToForm(){
+    box.hidden = true;
+    $('#form').style.display = '';
+  }
+  function fail(msg){
+    backToForm();
+    errEl.classList.add('info');
+    errEl.textContent = msg || T[currentLang].s1.errNoLink;
+  }
+  function tryName(){
+    if (!AUTO_NAME || AUTO_NAME === resNo) { fail(); return; }
+    lookup(AUTO_NAME, '').then(function(r){
+      if (r && r.ok) { backToForm(); showResult(r, r.last4 || '', resNo); return; }
+      if (r && r.needExtra) { backToForm(); askExtra(); return; }
+      fail();
+    }).catch(function(){ fail(); });
+  }
+
+  withTimeout(lookupByNo(resNo), 15000).then(function(res){
+    if (res && res.ok) { backToForm(); showResult(res, res.last4 || '', resNo); return; }
+    if (res === null && !AUTO_NAME) { fail(T[currentLang].s1.errNet); return; }
+    tryName();
+  }).catch(function(){ fail(T[currentLang].s1.errNet); });
 }
 
 function unitNoFrom(alias, unit){
@@ -1576,6 +1761,7 @@ $('#coBtn').addEventListener('click', function(){
     }
     state.coState = (res && res.already) ? 'already' : 'done';
     renderCoBtn();
+    saveSession();
   }).catch(function(){
     btn.classList.remove('loading');
     btn.disabled = false;
@@ -1585,13 +1771,20 @@ $('#coBtn').addEventListener('click', function(){
 });
 
 $('#reset').addEventListener('click', function(){
+  var saved = loadSession();
+  if (saved && !window.confirm(T[currentLang].s2.resetConfirm)) return;
+  clearSession();
   $('#panel2').classList.remove('on');
   $('#panel1').style.display = '';
-  state.coState = '';
+  $('#autoBox').hidden = true;
+  $('#form').style.display = '';
+  state = { guestName:'', unitNo:0, alias:'', unit:'', pw:'', wifi:'',
+            checkin:'16:00', checkout:'11:00', last4:'', coState:'', resNo:'', demo:false };
   form.reset();
   errEl.textContent = '';
   errEl.classList.remove('info');
   closePhoneField();
+  stripQuery();
   nameEl.focus();
   window.scrollTo({ top:0, behavior:'smooth' });
 });
@@ -1602,6 +1795,20 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
 
 setLang(detectLang());
 applyPhone();
+boot();
+
+/* ---------- 시작 ----------
+   ① 문자 링크(?no=예약번호)면 바로 자동 로그인
+   ② 아니면 저장된 체크인 세션(36시간)으로 바로 객실 화면
+   ③ 둘 다 없으면 예약자명 입력 폼
+   ①을 ②보다 먼저 본다 — 다른 예약 링크를 새로 받은 경우 오래된 세션보다 링크가 우선이다. */
+function boot(){
+  if (AUTO_NO) { autoLogin(AUTO_NO); return; }
+  if (!DEMO_FORCED){
+    var saved = loadSession();
+    if (saved) { restoreSession(saved); return; }
+  }
+}
 </script>
 </body>
 </html>
