@@ -84,7 +84,7 @@
     var vis = function(s){ var e = q1(s); return !!(e && e.offsetParent !== null && !e.hidden); };
     var out = { width: W, steps: [], overflow: [], errors: [] };
 
-    function shot(name){ out.steps.push({ label: name, board: txt('.unit[data-k="B"] .u-status'), pill: txt('#guestPill'), ov: overflow(d).docOverflowPx, wide: overflow(d).wideCount }); }
+    function shot(name){ out.steps.push({ label: name, step: (q1('#appStep')||{}).textContent, board: txt('.unit[data-k="B"] .u-status'), pill: txt('#guestPill'), ov: overflow(d).docOverflowPx, wide: overflow(d).wideCount }); }
 
     return (async function(){
       out.overflow.push({ at: 'landing', ...overflow(d) });
@@ -96,7 +96,7 @@
       q1('#s1submit').click(); await wait(250);
       out.s1 = { done: vis('#s1done'), msg: (txt('#s1done')||'').slice(0,60) };
       shot('s1-done');
-      q1('#next1').click(); await wait(300);
+      q1('#next1 [data-next]').click(); await wait(300);
 
       // STEP 2
       q1('#codeToggle').click(); await wait(120);
@@ -106,7 +106,7 @@
       out.s2 = { pass: vis('#s2done'), text: (txt('#s2doneText')||'').slice(0,50) };
       out.overflow.push({ at: 's2-pass', ...overflow(d) });
       shot('s2-pass');
-      q1('#next2').click(); await wait(350);
+      q1('#next2 [data-next]').click(); await wait(350);
 
       // STEP 3
       out.s3 = { room: txt('.uh-v'), pw: txt('.pw-v'), board: txt('.unit[data-k="B"] .u-status'), pill: txt('#guestPill') };
@@ -129,7 +129,7 @@
       q1('#consentBtn').click(); await wait(1000);
       out.s4 = { done: vis('#s4done'), board: txt('.unit[data-k="B"] .u-status') };
       shot('s4-done');
-      q1('#next4').click(); await wait(350);
+      q1('#next4 [data-next]').click(); await wait(350);
 
       // STEP 5
       q1('.inq[data-inq="msg"]').click(); await wait(150);
@@ -138,7 +138,7 @@
       out.inq = txt('#inqRes1');
       out.overflow.push({ at: 's5', ...overflow(d) });
       shot('s5');
-      q1('#next6').click(); await wait(350);
+      q1('#next6 [data-next]').click(); await wait(350);
 
       // STEP 6
       out.overflow.push({ at: 's6', ...overflow(d) });
