@@ -138,7 +138,7 @@
       out.inq = txt('#inqRes1');
       out.overflow.push({ at: 's5', ...overflow(d) });
       shot('s5');
-      q1('#next6 [data-next]').click(); await wait(350);
+      q1('[data-page="5"] [data-next="6"]').click(); await wait(350);
 
       // STEP 6
       out.overflow.push({ at: 's6', ...overflow(d) });
