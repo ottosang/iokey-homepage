@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>board check temp</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: #e9e6e0; min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+    padding: 20px 0; box-sizing: border-box; }
+  .phone { width: 390px; height: 844px; border-radius: 28px; overflow: hidden; flex: 0 0 auto;
+    box-shadow: 0 18px 50px rgba(31, 29, 26, .25); border: 1px solid #d5ccbc; background: #fff; }
+  iframe { width: 390px; height: 844px; border: 0; display: block; }
+  pre#result { position: fixed; left: 10px; top: 10px; max-width: 440px; font-size: 11px; white-space: pre-wrap;
+    background: #fff; padding: 8px; z-index: 10; border: 1px solid #ccc; max-height: 90vh; overflow: auto; }
+</style>
+</head>
+<body>
+<div class="phone"><iframe id="frame"></iframe></div>
+<pre id="result">running…</pre>
+<script>
+(async function () {
+  const params = new URLSearchParams(location.search);
+  const W = Number(params.get('w') || 390);
+  const H = Number(params.get('h') || 844);
+  const testMode = params.get('test') === '1';
+  const tab = params.get('tab') || 'today';
+  const iframe = document.getElementById('frame');
+  const phone = document.querySelector('.phone');
+  const resultEl = document.getElementById('result');
+  phone.style.width = W + 'px'; phone.style.height = H + 'px';
+  iframe.style.width = W + 'px'; iframe.style.height = H + 'px';
+  if (!testMode) resultEl.style.display = 'none';
+
+  try {
+    sessionStorage.removeItem('board0880:active_tab');
+    if (testMode) sessionStorage.removeItem('board0880:unlocked');
+    else sessionStorage.setItem('board0880:unlocked', '1');
+  } catch (e) {}
+
+  window.__errors = [];
+  const raw = await (await fetch('/iokey-homepage/board.html?v=' + Date.now(), { cache: 'no-store' })).text();
+  const prelude = '<script>' +
+    'window.parent.__errors = window.parent.__errors || [];' +
+    'window.addEventListener("error", function (e) {' +
+    '  var m = e.message || (e.target && (e.target.src || e.target.href)) || "resource error";' +
+    '  window.parent.__errors.push("error: " + m);' +
+    '}, true);' +
+    'window.addEventListener("unhandledrejection", function (e) { window.parent.__errors.push("rejection: " + String(e.reason)); });' +
+    '(function(){ var ce = console.error; console.error = function () { window.parent.__errors.push("console.error: " + Array.prototype.map.call(arguments, String).join(" ")); return ce.apply(console, arguments); }; })();' +
+    '<\/script>';
+  const html = raw.replace('<head>', function () { return '<head>' + prelude; });
+
+  const d0 = iframe.contentDocument;
+  d0.open(); d0.write(html); d0.close();
+  await new Promise(function (r) { setTimeout(r, 900); });
+  const d = iframe.contentDocument;
+  const w = iframe.contentWindow;
+
+  if (!testMode) {
+    if (tab !== 'today') {
+      const tb = d.querySelector('.tab-btn[data-tab="' + tab + '"]');
+      if (tb) tb.click();
+    }
+    window.__shotReady = true;
+    return;
+  }
+
+  const sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  const out = { viewport: { w: w.innerWidth, h: w.innerHeight } };
+  const overflowInfo = function () {
+    const sw = d.documentElement.scrollWidth, cw = d.documentElement.clientWidth;
+    const wide = Array.from(d.querySelectorAll('#pw-screen *, #main-content *')).filter(function (el) {
+      const r = el.getBoundingClientRect();
+      if (!r.width) return false;
+      if (el.closest('.tabs')) return false; // tabs scroll horizontally inside itself
+      return r.right > w.innerWidth + 0.5 || r.left < -0.5;
+    }).slice(0, 8).map(function (el) {
+      return el.tagName + '.' + (typeof el.className === 'string' ? el.className : '') + '@' + Math.round(el.getBoundingClientRect().right);
+    });
+    return { sw: sw, cw: cw, overflow: sw - cw, wide: wide };
+  };
+
+  // 1) locked state
+  out.locked = Object.assign({
+    unlockedClass: d.documentElement.classList.contains('unlocked'),
+    mainDisplay: w.getComputedStyle(d.getElementById('main-content')).display,
+    pwDisplay: w.getComputedStyle(d.getElementById('pw-screen')).display
+  }, overflowInfo());
+
+  // 2) wrong password via button
+  const input = d.getElementById('pw-input');
+  input.value = '1234';
+  d.getElementById('login-btn').click();
+  await sleep(120);
+  out.wrong = {
+    unlockedClass: d.documentElement.classList.contains('unlocked'),
+    mainDisplay: w.getComputedStyle(d.getElementById('main-content')).display,
+    err: d.getElementById('pw-error').textContent,
+    inputCleared: input.value === ''
+  };
+
+  // empty submit
+  d.getElementById('login-btn').click();
+  await sleep(80);
+  out.empty = { unlockedClass: d.documentElement.classList.contains('unlocked'), err: d.getElementById('pw-error').textContent };
+
+  // 3) correct password via button
+  input.value = '0880';
+  d.getElementById('login-btn').click();
+  await sleep(180);
+  out.unlock = {
+    unlockedClass: d.documentElement.classList.contains('unlocked'),
+    mainDisplay: w.getComputedStyle(d.getElementById('main-content')).display,
+    pwDisplay: w.getComputedStyle(d.getElementById('pw-screen')).display,
+    err: d.getElementById('pw-error').textContent,
+    ssUnlocked: sessionStorage.getItem('board0880:unlocked')
+  };
+  out.unlockedOverflow = overflowInfo();
+  out.stats = d.getElementById('finish-stats').textContent;
+  out.icons = d.querySelectorAll('svg.icn').length;
+  out.emojiLeft = (d.body.innerText.match(/[\u{1F000}-\u{1FAFF}]/gu) || []).length;
+  out.tabCount = d.querySelectorAll('.tab-btn').length;
+  out.tabs = {};
+  const tabBtns = Array.from(d.querySelectorAll('.tab-btn'));
+  for (const b of tabBtns) {
+    b.click(); await sleep(90);
+    const panel = d.getElementById('tab-' + b.dataset.tab);
+    out.tabs[b.dataset.tab] = Object.assign({ active: panel.classList.contains('active') }, overflowInfo());
+  }
+  d.querySelector('.tab-btn[data-tab="today"]').click(); await sleep(70);
+
+  // 4) status badge cycle
+  const before = d.getElementById('finish-stats').textContent;
+  d.querySelector('#today-list .item .badge').click(); await sleep(90);
+  out.badge = { before: before, after: d.getElementById('finish-stats').textContent };
+  for (let i = 0; i < 3; i++) { d.querySelector('#today-list .item .badge').click(); await sleep(70); }
+  out.badge.restored = d.getElementById('finish-stats').textContent;
+
+  // 5) memo (add / check / delete)
+  d.querySelector('.tab-btn[data-tab="memo"]').click(); await sleep(90);
+  const memoInput = d.getElementById('memo-input');
+  memoInput.value = '모바일 메모 테스트';
+  d.getElementById('memo-form').requestSubmit();
+  await sleep(120);
+  out.memo = {
+    countBefore: '3',
+    afterAdd: d.getElementById('memo-count').textContent,
+    rows: d.querySelectorAll('#memo-list .memo-row').length,
+    firstText: d.querySelector('#memo-list .memo-row .memo-text').textContent
+  };
+  d.querySelector('#memo-list .memo-row input[type=checkbox]').click(); await sleep(120);
+  out.memo.afterCheck = d.getElementById('memo-count').textContent;
+  out.memo.checkedClass = d.querySelector('#memo-list .memo-row').classList.contains('checked');
+  d.querySelector('#memo-list .memo-row .memo-del').click(); await sleep(120);
+  out.memo.afterDelete = d.querySelectorAll('#memo-list .memo-row').length;
+  out.memoOverflow = overflowInfo();
+
+  // 6) prompt button toast
+  d.querySelector('.tab-btn[data-tab="today"]').click(); await sleep(90);
+  const pb = d.querySelector('#today-list .ask-prompt');
+  if (pb) { pb.click(); await sleep(250); }
+  const tst = d.getElementById('board-toast');
+  out.toast = tst ? tst.textContent : null;
+
+  out.errors = (window.__errors || []).slice(0, 10);
+  out.errorCount = (window.__errors || []).length;
+
+  d.querySelector('.tab-btn[data-tab="today"]').click();
+  resultEl.textContent = JSON.stringify(out, null, 1);
+  window.__done = out;
+})();
+</script>
+</body>
+</html>
