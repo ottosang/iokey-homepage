@@ -60,7 +60,8 @@
   /* ==== 마스트헤드 ==== */
   .masthead{background:var(--ivory);text-align:center;padding:30px 0 0}
   .crest{display:inline-flex;flex-direction:column;align-items:center;gap:8px}
-  .crest svg{width:56px;height:56px}
+  .crest img{display:block;height:78px;width:auto}
+  @media (max-width:640px){.crest img{height:62px}}
   .masthead h1{font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(1.7rem,3.2vw,2.35rem);letter-spacing:.06em;color:var(--navy);line-height:1.3}
   .masthead .sub{font-family:'Cormorant Garamond',serif;font-size:12.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-top:2px}
   .mainnav{border-top:1px solid var(--line);margin-top:24px;background:rgba(253,251,247,.96);position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -117,6 +118,29 @@
   .sec-title .rule::before,.sec-title .rule::after{content:"";width:54px;height:1px;background:currentColor;opacity:.5}
   .sec-title p{margin-top:14px;color:var(--muted);font-size:15.5px}
   @media (max-width:640px){.sec{padding:64px 0}.sec-title{margin-bottom:34px}}
+
+  /* ==== 교회 소개 (에디토리얼 포토 프레임) ==== */
+  .about{background:var(--ivory);border-bottom:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+  .about-frame{position:relative;margin:0;padding:16px;background:#fff;border:1px solid var(--line);box-shadow:0 24px 60px rgba(16,31,55,.08)}
+  .about-frame::before{content:"";position:absolute;inset:8px;border:1px solid rgba(164,131,76,.4);pointer-events:none;z-index:2}
+  .about-frame img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+  .about-frame figcaption{padding:14px 4px 2px;text-align:center;font-family:'Noto Serif KR',serif;font-size:13px;color:var(--muted);letter-spacing:.02em;line-height:1.6}
+  .about-copy .tag{font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .about-copy h2{font-family:'Noto Serif KR',serif;font-weight:700;font-size:clamp(1.6rem,2.9vw,2.25rem);letter-spacing:-.02em;color:var(--navy);line-height:1.4;margin-top:10px}
+  .about-copy .rule{display:flex;align-items:center;gap:10px;margin-top:16px;color:var(--gold)}
+  .about-copy .rule::before{content:"";width:54px;height:1px;background:currentColor;opacity:.5}
+  .about-copy p.lead{margin-top:20px;font-size:16px;color:#3E4553;line-height:1.9}
+  .about-facts{margin-top:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 26px;border-top:1px solid var(--line);padding-top:22px}
+  .about-facts div{display:flex;flex-direction:column;gap:2px}
+  .about-facts dt{font-family:'Cormorant Garamond',serif;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .about-facts dd{margin:0;font-size:14.5px;color:var(--navy);font-weight:500;line-height:1.6}
+  .about-facts dd a:hover{color:var(--gold)}
+  @media (max-width:900px){
+    .about-grid{grid-template-columns:1fr;gap:36px}
+    .about-frame{max-width:520px;margin:0 auto;width:100%}
+  }
+  @media (max-width:520px){.about-facts{grid-template-columns:1fr}}
 
   /* ==== 3대 관계성 아키텍처 ==== */
   .arch{background:var(--ivory);border-bottom:1px solid var(--line)}
@@ -219,6 +243,7 @@
   /* ==== 푸터 ==== */
   .site-footer{background:var(--navy-deep);color:#B9B2A2;padding:50px 0 30px;text-align:center;border-top:1px solid rgba(201,173,124,.28)}
   .foot-crest{display:inline-grid;place-items:center;margin-bottom:14px}
+  .foot-crest img{display:block;height:72px;width:auto}
   .foot-name{font-family:'Noto Serif KR',serif;font-size:21px;font-weight:700;color:#F3EEE2;letter-spacing:.08em}
   .foot-sub{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-l);margin-top:4px}
   .foot-info{margin-top:18px;font-size:13.5px;line-height:1.85;color:#A9A292}
@@ -267,18 +292,14 @@
 <header>
   <div class="masthead wrap">
     <a class="crest" href="#top" aria-label="제주성광교회 처음으로">
-      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <circle cx="32" cy="32" r="30" stroke="#A4834C" stroke-width="1.4"/>
-        <circle cx="32" cy="32" r="25" stroke="#A4834C" stroke-width="1" stroke-dasharray="2 4"/>
-        <path d="M32 12v40M21 25h22" stroke="#182B49" stroke-width="3" stroke-linecap="round"/>
-      </svg>
+      <img src="assets/church-emblem.png" alt="제주성광교회 엠블럼 — 붉은 십자가와 청록 두루마리" width="506" height="748">
       <h1>제주성광교회</h1>
       <span class="sub">Jeju Sungkwang Presbyterian Church</span>
     </a>
   </div>
   <nav class="mainnav" aria-label="주 메뉴">
     <ul>
-      <li><a href="#top">교회 소개</a></li>
+      <li><a href="#about">교회 소개</a></li>
       <li><a href="#arch">3대 비전</a></li>
       <li><a href="#worship">예배 안내</a></li>
       <li><a href="#news">교회 소식</a></li>
@@ -304,6 +325,30 @@
     <div class="banner-actions">
       <a class="btn btn-gold" href="#worship">예배 시간 안내</a>
       <a class="btn btn-outline" href="#visit">오시는 길</a>
+    </div>
+  </div>
+</section>
+
+<!-- 교회 소개 (에디토리얼 포토 프레임) -->
+<section class="sec about" id="about" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <figure class="about-frame">
+      <img src="assets/church-building.jpg" alt="제주성광교회 예배당 전경 — 성산 오조리, 회색 석조 본당 위로 붉은 십자가가 세워져 있다" width="1080" height="1080" loading="lazy" decoding="async">
+      <figcaption>성산 오조리, 제주성광교회 예배당 — 붉은 십자가가 세워진 석조 본당</figcaption>
+    </figure>
+    <div class="about-copy">
+      <span class="tag">About the Church</span>
+      <h2 id="about-title">성산 오조리,<br>제주성광교회입니다</h2>
+      <div class="rule" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M7 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <p class="lead">2016년 7월 19일 성산 오조리에서 세워진 대한예수교장로회 통합측 함해노회 교회입니다. 하나님과의 관계, 성도와의 관계, 세상과의 관계 — 세 가지 관계성을 품고 함께 걸어갑니다. 회색 석조 본당 위로 세워진 붉은 십자가가 오시는 길의 표지입니다.</p>
+      <dl class="about-facts">
+        <div><dt>Established</dt><dd>2016년 7월 19일</dd></div>
+        <div><dt>Denomination</dt><dd>대한예수교장로회 통합측 · 함해노회</dd></div>
+        <div><dt>Address</dt><dd>제주특별자치도 서귀포시 성산읍 산성효자로114번길 131-1 C동 (오조리)</dd></div>
+        <div><dt>Tel</dt><dd><a href="tel:064-784-9085">064-784-9085</a></dd></div>
+      </dl>
     </div>
   </div>
 </section>
@@ -491,7 +536,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <span class="foot-crest" aria-hidden="true">
-      <svg width="42" height="42" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" stroke="#C9AD7C" stroke-width="1.2"/><path d="M32 14v36M22 26h20" stroke="#C9AD7C" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <img src="assets/church-emblem.png" alt="" width="506" height="748" loading="lazy">
     </span>
     <div class="foot-name">제주성광교회</div>
     <div class="foot-sub">Jeju Sungkwang Presbyterian Church</div>
@@ -501,7 +546,7 @@
       TEL <a href="tel:064-784-9085">064-784-9085</a> · 설립 2016년 7월 19일
     </p>
     <nav class="foot-links" aria-label="푸터 메뉴">
-      <a href="#top">교회 소개</a>
+      <a href="#about">교회 소개</a>
       <a href="#arch">3대 비전</a>
       <a href="#worship">예배 안내</a>
       <a href="#news">교회 소식</a>

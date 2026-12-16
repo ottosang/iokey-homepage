@@ -46,7 +46,8 @@
   .site-header{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
   .brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
-  .brand-mark{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:var(--olive);display:grid;place-items:center}
+  .brand-mark{width:44px;height:46px;flex:0 0 44px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;padding:4px}
+  .brand-mark img{display:block;height:34px;width:auto;max-width:100%;object-fit:contain}
   .brand-name{display:flex;flex-direction:column;line-height:1.25}
   .brand-name strong{font-family:'Noto Serif KR',serif;font-weight:900;font-size:19px;letter-spacing:-.01em;color:var(--olive-deep)}
   .brand-name span{font-size:11px;color:var(--muted);letter-spacing:.04em}
@@ -63,7 +64,8 @@
     .wrap{padding:0 18px}
     .compare-in{padding:8px 18px}
     .header-in{min-height:64px}
-    .brand-mark{width:38px;height:38px;flex-basis:38px}
+    .brand-mark{width:38px;height:40px;flex-basis:38px;padding:3px}
+    .brand-mark img{height:28px}
     .brand-name strong{font-size:16px}
     .brand-name span{display:none}
     .header-cta{padding:8px 12px;font-size:13px}
@@ -94,12 +96,14 @@
   .hero-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:13.5px;color:rgba(246,241,230,.72)}
   .hero-facts li{display:flex;align-items:center;gap:8px}
   .hero-facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold-l);flex:0 0 5px}
-  .hero-art{position:relative}
-  .hero-art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.22))}
-  .hero-art-cap{position:absolute;right:6px;bottom:-6px;font-size:11px;letter-spacing:.08em;color:rgba(246,241,230,.5)}
+  .hero-photo{position:relative;padding:10px;border-radius:26px;background:rgba(246,241,230,.08);border:1px solid rgba(216,183,129,.5);box-shadow:0 26px 54px rgba(0,0,0,.28)}
+  .hero-photo::before{content:"";position:absolute;inset:10px;border-radius:17px;border:1px solid rgba(246,241,230,.2);pointer-events:none;z-index:2}
+  .hero-photo img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:16px}
+  .hero-photo-cap{position:absolute;left:24px;bottom:24px;z-index:3;display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;background:rgba(22,38,31,.84);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(216,183,129,.5);color:#FBF8F1;font-size:13px;font-weight:700;letter-spacing:.02em;line-height:1.3}
+  .hero-photo-cap::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-l);flex:0 0 7px}
   @media (max-width:860px){
     .hero-grid{grid-template-columns:1fr;padding-top:48px;padding-bottom:96px;gap:36px}
-    .hero-art{max-width:440px;margin:0 auto;width:100%}
+    .hero-photo{max-width:440px;margin:0 auto;width:100%}
   }
 
   /* ==== 퀵바 ==== */
@@ -208,7 +212,11 @@
 
   /* ==== 오시는 길 ==== */
   .way{background:var(--cream)}
-  .way-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:36px;align-items:stretch}
+  .way-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:36px;align-items:start}
+  .way-side{display:flex;flex-direction:column;gap:20px;min-width:0}
+  .way-photo{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(28,48,40,.05)}
+  .way-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 52%}
+  .way-photo figcaption{padding:14px 20px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;line-height:1.5}
   .way-info{background:#fff;border:1px solid var(--line);border-radius:22px;padding:38px 36px;display:flex;flex-direction:column;gap:22px;box-shadow:0 10px 30px rgba(28,48,40,.05)}
   .way-info h3{font-size:22px;font-weight:900;color:var(--olive-deep);display:flex;align-items:center;gap:10px}
   .way-row{display:flex;gap:14px}
@@ -228,7 +236,7 @@
   .site-footer{background:var(--olive-ink);color:#CFC9B8;padding:56px 0 32px}
   .foot-top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.12)}
   .foot-brand{display:flex;gap:14px;align-items:flex-start;max-width:460px}
-  .foot-brand .brand-mark{background:rgba(255,255,255,.08)}
+  .foot-brand .brand-mark{background:#F6F1E6;border-color:rgba(216,183,129,.5)}
   .foot-brand strong{display:block;font-family:'Noto Serif KR',serif;font-size:20px;font-weight:900;color:#F6F1E6;letter-spacing:.01em}
   .foot-brand p{font-size:13.5px;color:#A9A392;line-height:1.75;margin-top:6px}
   .foot-links{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;align-items:center}
@@ -261,7 +269,7 @@
   <div class="wrap header-in">
     <a class="brand" href="#top" aria-label="제주성광교회 처음으로">
       <span class="brand-mark" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 3v20M6.5 9.5h13" stroke="#D8B781" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="13" r="11.5" stroke="#FAF7F2" stroke-opacity=".35"/></svg>
+        <img src="assets/church-emblem.png" alt="" width="506" height="748">
       </span>
       <span class="brand-name">
         <strong>제주성광교회</strong>
@@ -301,52 +309,10 @@
         <li>064-784-9085</li>
       </ul>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 520 400" role="img" aria-label="성산 일출봉 위로 해가 떠오르는 일러스트">
-        <defs>
-          <linearGradient id="v1sun" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#F2D7A5"/><stop offset="1" stop-color="#B88B4A"/>
-          </linearGradient>
-          <linearGradient id="v1hill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#3E6554"/><stop offset="1" stop-color="#16261F"/>
-          </linearGradient>
-          <linearGradient id="v1sea" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#2C4A3E" stop-opacity=".7"/><stop offset="1" stop-color="#16261F"/>
-          </linearGradient>
-          <radialGradient id="v1glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0" stop-color="#D8B781" stop-opacity=".55"/><stop offset="1" stop-color="#D8B781" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <!-- 지평선 글로우 -->
-        <circle cx="288" cy="178" r="190" fill="url(#v1glow)"/>
-        <circle cx="288" cy="178" r="84" fill="url(#v1sun)"/>
-        <!-- 광선 -->
-        <g stroke="#D8B781" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round">
-          <path d="M288 58v-24"/><path d="M392 92l16-17"/><path d="M184 92l-16-17"/>
-          <path d="M424 178h24"/><path d="M152 178h-24"/><path d="M392 264l16 17"/><path d="M184 264l-16 17"/>
-        </g>
-        <!-- 산 -->
-        <path d="M22 338 C 92 330 128 286 176 234 C 214 194 244 176 290 176 C 338 176 364 196 400 236 C 438 278 470 320 512 334 Z" fill="url(#v1hill)"/>
-        <path d="M222 198 C 244 183 268 178 290 178 C 318 178 340 187 362 208 C 336 198 316 194 292 194 C 266 194 244 197 222 198 Z" fill="#D8B781" fill-opacity=".45"/>
-        <path d="M290 178 C 296 190 294 200 286 212" stroke="#1C3028" stroke-width="5" stroke-linecap="round" fill="none" stroke-opacity=".55"/>
-        <!-- 십자가 -->
-        <path d="M290 176v-34M278 152h24" stroke="#F6F1E6" stroke-width="3.2" stroke-linecap="round"/>
-        <!-- 바다 -->
-        <rect x="0" y="332" width="520" height="68" rx="0" fill="url(#v1sea)"/>
-        <g stroke="#D8B781" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round" fill="none">
-          <path d="M18 350c14-6 28-6 42 0s28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0"/>
-          <path d="M-6 368c14-6 28-6 42 0s28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0"/>
-          <path d="M20 386c14-6 28-6 42 0s28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0"/>
-        </g>
-        <!-- 새 -->
-        <g stroke="#F6F1E6" stroke-opacity=".7" stroke-width="1.8" fill="none" stroke-linecap="round">
-          <path d="M96 112c6-6 12-6 18 0 6-6 12-6 18 0"/>
-          <path d="M140 84c4-4 9-4 13 0 4-4 9-4 13 0"/>
-          <path d="M66 148c4-4 8-4 12 0 4-4 8-4 12 0"/>
-        </g>
-      </svg>
-      <span class="hero-art-cap">성산 오조리, 새벽의 자리</span>
-    </div>
+    <figure class="hero-photo">
+      <img src="assets/church-building.jpg" alt="제주성광교회 예배당 전경 — 성산 오조리, 회색 석조 건물 위로 붉은 십자가가 세워져 있다" width="1080" height="1080" fetchpriority="high" decoding="async">
+      <figcaption class="hero-photo-cap">성산 오조리 · 제주성광교회</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -563,6 +529,14 @@
         </div>
         <p class="way-meta">예배 시간 안내는 위의 ‘예배 안내’ 섹션을 참고해 주세요.<br>주소 검색 시 ‘제주성광교회’ 또는 ‘성산읍 산성효자로114번길 131-1’로 찾으실 수 있습니다.</p>
       </div>
+      <div class="way-side">
+      <figure class="way-photo">
+        <img src="assets/church-building.jpg" alt="제주성광교회 본당 외관 — 입구와 붉은 십자가가 보이는 전경" width="1080" height="1080" loading="lazy" decoding="async">
+        <figcaption>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.2-1.6h5l1.2 1.6h1.8A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12.4" r="3.1" stroke="currentColor" stroke-width="1.7"/></svg>
+          실제 예배당 전경 — 회색 석조 건물과 붉은 십자가가 오시는 길의 표지입니다.
+        </figcaption>
+      </figure>
       <figure class="way-map">
         <svg viewBox="0 0 560 400" role="img" aria-label="제주성광교회 약도 일러스트">
           <rect width="560" height="400" fill="#EEF1E8"/>
@@ -621,6 +595,7 @@
           위 그림은 위치 이해를 돕기 위한 약도 일러스트입니다. 정확한 경로는 지도 앱에서 확인해 주세요.
         </figcaption>
       </figure>
+      </div>
     </div>
   </div>
 </section>
@@ -632,7 +607,7 @@
     <div class="foot-top">
       <div class="foot-brand">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 26 26" fill="none"><path d="M13 3v20M6.5 9.5h13" stroke="#D8B781" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <img src="assets/church-emblem.png" alt="" width="506" height="748" loading="lazy">
         </span>
         <div>
           <strong>제주성광교회</strong>
