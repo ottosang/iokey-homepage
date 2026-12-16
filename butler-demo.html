@@ -339,8 +339,12 @@
     display:grid; place-items:center; color:#fff; box-shadow:0 10px 24px rgba(0,0,0,.35);
   }
   .cs-btn.decline{background:#c0392b;}
-  .cs-btn.accept{background:#1f9d4f; animation:bob 1.6s ease-in-out infinite;}
-  @keyframes bob{0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)}}
+  .cs-btn.accept{background:#1f9d4f; animation:glow 1.9s ease-out infinite;}
+  @keyframes glow{
+    0%{box-shadow:0 10px 24px rgba(0,0,0,.35), 0 0 0 0 rgba(84,224,141,.55);}
+    70%{box-shadow:0 10px 24px rgba(0,0,0,.35), 0 0 0 14px rgba(84,224,141,0);}
+    100%{box-shadow:0 10px 24px rgba(0,0,0,.35), 0 0 0 0 rgba(84,224,141,0);}
+  }
   .cs-btn-lb{display:block; text-align:center; font-size:10.5px; color:#9ab9a7; margin-top:6px; font-weight:700;}
   .shake{animation:shake .42s ease-in-out infinite;}
   @keyframes shake{0%,100%{transform:translateX(0)} 25%{transform:translateX(-2px)} 75%{transform:translateX(2px)}}
@@ -819,7 +823,7 @@
                   <rect x="14" y="74" width="292" height="26" rx="6" fill="#e9eeea"/>
                   <line x1="24" y1="87" x2="298" y2="87" stroke="#cdd8d0" stroke-width="1.6" stroke-dasharray="7 7"/>
                   <!-- 건물 A~H -->
-                  <g font-family="sans-serif" font-size="7" text-anchor="middle" font-weight="700">
+                  <g font-family="sans-serif" font-size="8.5" text-anchor="middle" font-weight="700">
                     <rect x="22" y="40" width="30" height="26" rx="5" fill="#dfe7e1" stroke="#c9d4cc"/><text x="37" y="57" fill="#6c7a71">A동</text>
                     <rect x="60" y="40" width="30" height="26" rx="5" fill="#16803C"/><text x="75" y="57" fill="#fff">B동</text>
                     <rect x="98" y="40" width="30" height="26" rx="5" fill="#dfe7e1" stroke="#c9d4cc"/><text x="113" y="57" fill="#6c7a71">C동</text>
@@ -833,20 +837,20 @@
                   <g>
                     <circle cx="26" cy="110" r="7" fill="#16803C"/>
                     <path d="M23 110l2.2 2.2 4-4.4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                    <text x="40" y="113" font-family="sans-serif" font-size="8" font-weight="800" fill="#16803C">입구 게이트 (A동 쪽)</text>
-                    <text x="40" y="123" font-family="sans-serif" font-size="7" fill="#8c998f">여기서 중앙 도로를 따라 올라옵니다</text>
+                    <text x="40" y="113" font-family="sans-serif" font-size="9" font-weight="800" fill="#16803C">입구 게이트 (A동 쪽)</text>
+                    <text x="40" y="123" font-family="sans-serif" font-size="8" fill="#8c998f">여기서 중앙 도로를 따라 올라옵니다</text>
                   </g>
                   <!-- B동 위치 핀 -->
                   <g>
                     <path d="M75 30c-4.4 0-8 3.6-8 8 0 5.6 8 12 8 12s8-6.4 8-12c0-4.4-3.6-8-8-8z" fill="#16803C"/>
                     <circle cx="75" cy="38" r="3" fill="#fff"/>
-                    <text x="75" y="20" font-family="sans-serif" font-size="8" font-weight="800" fill="#0f5a2a" text-anchor="middle">2호실</text>
+                    <text x="75" y="20" font-family="sans-serif" font-size="9" font-weight="800" fill="#0f5a2a" text-anchor="middle">2호실</text>
                   </g>
                   <!-- 주차 표시 -->
                   <g>
                     <rect x="206" y="106" width="13" height="13" rx="3" fill="#fff" stroke="#c9d4cc"/>
-                    <text x="212.5" y="115.5" font-family="sans-serif" font-size="8" font-weight="800" fill="#16803C" text-anchor="middle">P</text>
-                    <text x="224" y="116" font-family="sans-serif" font-size="7.5" fill="#6c7a71" font-weight="700">각 객실 앞 자유 주차</text>
+                    <text x="212.5" y="115.5" font-family="sans-serif" font-size="9" font-weight="800" fill="#16803C" text-anchor="middle">P</text>
+                    <text x="224" y="116" font-family="sans-serif" font-size="8.5" fill="#6c7a71" font-weight="700">각 객실 앞 자유 주차</text>
                   </g>
                 </svg>
                 <div class="dirbox">
@@ -1049,7 +1053,7 @@
                 <div class="bm-cell">
                   <div>
                     <b>B동 2호실</b>
-                    <span class="sub">김상훈 · 퇴실 11:02</span>
+                    <span class="sub" id="bmSub">김상훈 · 입실 16:00</span>
                   </div>
                   <span class="pill wait" id="bmPill">청소대기</span>
                 </div>
@@ -1278,7 +1282,9 @@
   function updateMiniBoard(){
     var pill = $('#bmPill');
     var meta = $('#bmMeta');
+    var sub = $('#bmSub');
     if (!pill || !meta) return;
+    if (sub) sub.textContent = state.checkedOut ? '김상훈 · 퇴실 ' + (state.checkoutAt || hhmm()) : '김상훈 · 입실 16:00';
     if (state.cleaned) {
       pill.className = 'pill done'; pill.textContent = '청소완료';
       meta.textContent = 'AI 음성 보고 “B동 2호실 청소 끝” → 청소완료';
@@ -1794,9 +1800,8 @@
 
   /* ── 6단계 · 체크아웃 ── */
   function askCheckout(){
+    $('#s6actions').hidden = true;
     $('#coConfirm').hidden = false;
-    $('#coBtn').disabled = true;
-    $('#coQrBtn').disabled = true;
   }
   $('#coBtn').addEventListener('click', askCheckout);
   $('#coQrBtn').addEventListener('click', function(){
@@ -1805,8 +1810,7 @@
   });
   $('#coCancel').addEventListener('click', function(){
     $('#coConfirm').hidden = true;
-    $('#coBtn').disabled = false;
-    $('#coQrBtn').disabled = false;
+    $('#s6actions').hidden = false;
   });
 
   function doCheckout(){
