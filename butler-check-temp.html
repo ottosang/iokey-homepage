@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>butler-demo check harness (temp)</title>
+<style>
+  html,body{margin:0;padding:0;background:#dfe6e1;}
+  #f{display:block;border:0;background:#fff;margin:0 auto;}
+  #bar{font:12px/1.5 system-ui,sans-serif;color:#455; padding:6px 10px; text-align:center;}
+</style>
+</head>
+<body>
+<div id="bar">butler-demo check harness — ?w=390&h=844</div>
+<iframe id="f"></iframe>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var W = parseInt(q.get('w') || '390', 10);
+  var H = parseInt(q.get('h') || '900', 10);
+  var f = document.getElementById('f');
+  f.style.width = W + 'px';
+  f.style.height = H + 'px';
+  window.__W = W; window.__H = H;
+
+  var HEAD_INJECT = '<scr' + 'ipt>' +
+    'window.__errs=[];' +
+    'window.addEventListener("error",function(e){window.__errs.push("ERR: "+(e.message||"")+" @"+(e.filename||""));},true);' +
+    'window.addEventListener("unhandledrejection",function(e){window.__errs.push("REJ: "+e.reason);});' +
+    'var __ce=console.error;console.error=function(){window.__errs.push("CONSOLE: "+Array.prototype.slice.call(arguments).join(" "));__ce.apply(console,arguments);};' +
+    'try{Object.defineProperty(window,"speechSynthesis",{value:{speak:function(u){setTimeout(function(){if(u.onend)u.onend();},150);},cancel:function(){},getVoices:function(){return[];}},configurable:true});}catch(e){}' +
+    '</scr' + 'ipt>';
+
+  window.__ready = fetch('butler-demo.html', {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('fetch demo ' + r.status); return r.text(); })
+    .then(function(src){
+      var html = src.replace('<head>', '<head>' + HEAD_INJECT);
+      var doc = f.contentDocument;
+      doc.open(); doc.write(html); doc.close();
+      return new Promise(function(res){
+        var n = 0;
+        (function poll(){
+          n++;
+          var d = f.contentDocument;
+          if (d && d.getElementById('msgCard') && d.getElementById('transcript')) return res(true);
+          if (n > 100) return res(false);
+          setTimeout(poll, 100);
+        })();
+      });
+    });
+
+  function overflow(doc){
+    var vw = doc.documentElement.clientWidth;
+    var wide = [];
+    var all = doc.querySelectorAll('body *');
+    for (var i = 0; i < all.length; i++){
+      var el = all[i];
+      var r = el.getBoundingClientRect();
+      if (!r.width && !r.height) continue;
+      if (r.right > vw + 1.5 || r.left < -1.5){
+        var cs = doc.defaultView.getComputedStyle(el);
+        if (el.classList && el.classList.contains('toast')) continue;
+        if (cs.position === 'fixed') continue;
+        wide.push({tag:el.tagName, id:el.id, cls:(el.className||'').toString().slice(0,50), left:Math.round(r.left), right:Math.round(r.right), w:Math.round(r.width)});
+      }
+    }
+    var pages = doc.getElementById('pages');
+    return {
+      viewport: vw,
+      docScroll: doc.documentElement.scrollWidth,
+      docOverflowPx: doc.documentElement.scrollWidth - vw,
+      bodyOverflowPx: doc.body.scrollWidth - vw,
+      pagesOverflowPx: pages ? pages.scrollWidth - pages.clientWidth : null,
+      wideElements: wide.slice(0, 15),
+      wideCount: wide.length
+    };
+  }
+
+  window.runAll = function(){
+    var d = f.contentDocument, w = f.contentWindow;
+    var wait = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
+    var q1 = function(s){ return d.querySelector(s); };
+    var txt = function(s){ var e = q1(s); return e ? e.textContent.trim() : null; };
+    var vis = function(s){ var e = q1(s); return !!(e && e.offsetParent !== null && !e.hidden); };
+    var out = { width: W, steps: [], overflow: [], errors: [] };
+
+    function shot(name){ out.steps.push({ label: name, board: txt('.unit[data-k="B"] .u-status'), pill: txt('#guestPill'), ov: overflow(d).docOverflowPx, wide: overflow(d).wideCount }); }
+
+    return (async function(){
+      out.overflow.push({ at: 'landing', ...overflow(d) });
+      shot('landing');
+
+      // STEP 1
+      q1('#msgCard').click(); await wait(150);
+      q1('#nameInput').value = '김상훈';
+      q1('#s1submit').click(); await wait(250);
+      out.s1 = { done: vis('#s1done'), msg: (txt('#s1done')||'').slice(0,60) };
+      shot('s1-done');
+      q1('#next1').click(); await wait(300);
+
+      // STEP 2
+      q1('#codeToggle').click(); await wait(120);
+      q1('#codeInput').value = '1111'; q1('#codeBtn').click(); await wait(200);
+      out.wrongCode = txt('#codeErr');
+      q1('#codeInput').value = '0812'; q1('#codeBtn').click(); await wait(300);
+      out.s2 = { pass: vis('#s2done'), text: (txt('#s2doneText')||'').slice(0,50) };
+      out.overflow.push({ at: 's2-pass', ...overflow(d) });
+      shot('s2-pass');
+      q1('#next2').click(); await wait(350);
+
+      // STEP 3
+      out.s3 = { room: txt('.uh-v'), pw: txt('.pw-v'), board: txt('.unit[data-k="B"] .u-status'), pill: txt('#guestPill') };
+      out.overflow.push({ at: 's3', ...overflow(d) });
+      shot('s3');
+
+      // STEP 4
+      q1('[data-page="3"] [data-next="4"]').click(); await wait(300);
+      shot('s4-idle');
+      q1('#callNow').click(); await wait(400);
+      out.ringing = vis('#callRing');
+      shot('s4-ringing');
+      q1('#acceptBtn').click(); await wait(1200);
+      shot('s4-live');
+      var waited = 0;
+      while (q1('#consentBtn').disabled && waited < 45000) { await wait(500); waited += 500; }
+      out.consentEnabled = !q1('#consentBtn').disabled;
+      out.rulesOn = d.querySelectorAll('#rulesMini li.on').length;
+      out.lines = d.querySelectorAll('#transcript .line').length;
+      q1('#consentBtn').click(); await wait(1000);
+      out.s4 = { done: vis('#s4done'), board: txt('.unit[data-k="B"] .u-status') };
+      shot('s4-done');
+      q1('#next4').click(); await wait(350);
+
+      // STEP 5
+      q1('.inq[data-inq="msg"]').click(); await wait(150);
+      q1('#inqText').value = '수건 2장 부탁드립니다';
+      q1('#inqSend').click(); await wait(200);
+      out.inq = txt('#inqRes1');
+      out.overflow.push({ at: 's5', ...overflow(d) });
+      shot('s5');
+      q1('#next6').click(); await wait(350);
+
+      // STEP 6
+      out.overflow.push({ at: 's6', ...overflow(d) });
+      shot('s6');
+      q1('#coBtn').click(); await wait(150);
+      out.confirmShown = vis('#coConfirm');
+      q1('#coYes').click(); await wait(700);
+      out.afterCheckout = { board: txt('.unit[data-k="B"] .u-status'), pill: txt('#guestPill') };
+      shot('s6-checked-out');
+      await wait(1500);
+
+      // STEP 7
+      out.s7 = { on: vis('[data-page="7"]'), bmPill: txt('#bmPill'), bmMeta: txt('#bmMeta') };
+      shot('s7');
+      q1('#cleanBtn').click(); await wait(600);
+      out.afterClean = { board: txt('.unit[data-k="B"] .u-status'), bmPill: txt('#bmPill'), done: vis('#s7done') };
+      out.overflow.push({ at: 's7-clean', ...overflow(d) });
+      shot('s7-clean');
+
+      // 점프 테스트
+      q1('[data-go="1"]').click(); await wait(250);
+      out.jump1 = { on: vis('[data-page="1"]'), board: txt('.unit[data-k="B"] .u-status') };
+      q1('[data-go="6"]').click(); await wait(250);
+      out.jump6 = { on: vis('[data-page="6"]'), doneVisible: vis('#s6done') };
+      q1('[data-go="4"]').click(); await wait(250);
+      out.jump4 = { on: vis('[data-page="4"]'), doneVisible: vis('#s4done'), liveVisible: vis('#callLive') };
+      out.overflow.push({ at: 'after-jumps', ...overflow(d) });
+
+      out.errors = (w.__errs || []).slice(0, 20);
+      out.errCount = (w.__errs || []).length;
+      return out;
+    })();
+  };
+})();
+</script>
+</body>
+</html>
