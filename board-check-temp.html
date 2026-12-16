@@ -58,6 +58,11 @@
   const w = iframe.contentWindow;
 
   if (!testMode) {
+    try {
+      var hideSb = d.createElement('style');
+      hideSb.textContent = 'html{scrollbar-width:none;} html::-webkit-scrollbar{width:0;height:0;}';
+      d.head.appendChild(hideSb);
+    } catch (e) {}
     if (tab !== 'today') {
       const tb = d.querySelector('.tab-btn[data-tab="' + tab + '"]');
       if (tb) tb.click();
