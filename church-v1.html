@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>제주성광교회 | 하나님 · 성도 · 세상, 세 가지 관계성</title>
+<meta name="description" content="제주성광교회 홈페이지 리뉴얼 시안 1 — 비전·미디어·새가족 중심형. 제주 서귀포시 성산읍 오조리, 대한예수교장로회 통합측 함해노회.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF7F2; --cream-2:#F2ECE1; --white:#FFFFFF;
+    --olive:#2C4A3E; --olive-2:#3E6554; --olive-deep:#1C3028; --olive-ink:#16261F;
+    --gold:#B88B4A; --gold-l:#D8B781; --gold-soft:#F1E5D1;
+    --ink:#22261F; --muted:#666355; --line:#E5DCCB;
+    --shadow:0 18px 44px rgba(28,48,40,.10);
+    --radius:18px;
+    --wrap:1200px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;background:var(--cream);color:var(--ink);line-height:1.7;word-break:keep-all;overflow-wrap:break-word;
+    font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    -webkit-font-smoothing:antialiased}
+  img,svg{max-width:100%}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,p,ul,ol,figure{margin:0}
+  ul,ol{padding:0;list-style:none}
+  button{font:inherit}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--olive);color:#fff;padding:10px 16px;z-index:100}
+  .skip:focus{left:12px;top:12px}
+  .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+  /* ==== 시안 비교 바 ==== */
+  .compare{background:var(--olive-ink);color:#E8E2D4;font-size:12.5px;letter-spacing:.02em}
+  .compare-in{max-width:var(--wrap);margin:0 auto;padding:9px 28px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .compare-label{font-weight:700;color:var(--gold-l);letter-spacing:.08em}
+  .compare-links{display:flex;gap:6px;flex-wrap:wrap}
+  .compare-links a{padding:4px 12px;border-radius:999px;border:1px solid rgba(232,226,212,.28);color:#DCD5C4;white-space:nowrap;transition:.2s}
+  .compare-links a:hover{border-color:var(--gold-l);color:#fff}
+  .compare-links a.on{background:var(--gold);border-color:var(--gold);color:#1C3028;font-weight:700}
+
+  /* ==== 헤더 ==== */
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+  .brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .brand-mark{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:var(--olive);display:grid;place-items:center}
+  .brand-name{display:flex;flex-direction:column;line-height:1.25}
+  .brand-name strong{font-family:'Noto Serif KR',serif;font-weight:900;font-size:19px;letter-spacing:-.01em;color:var(--olive-deep)}
+  .brand-name span{font-size:11px;color:var(--muted);letter-spacing:.04em}
+  .nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:500}
+  .nav a{position:relative;padding:6px 0;color:#3A3D33}
+  .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .2s}
+  .nav a:hover::after{transform:scaleX(1)}
+  .header-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--olive);color:#fff;font-weight:700;font-size:14px;white-space:nowrap;transition:.2s}
+  .header-cta:hover{background:var(--olive-2)}
+  @media (max-width:920px){
+    .nav{display:none}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 18px}
+    .compare-in{padding:8px 18px}
+    .header-in{min-height:64px}
+    .brand-mark{width:38px;height:38px;flex-basis:38px}
+    .brand-name strong{font-size:16px}
+    .brand-name span{display:none}
+    .header-cta{padding:8px 12px;font-size:13px}
+    .header-cta span{display:none}
+  }
+
+  /* ==== 히어로 ==== */
+  .hero{position:relative;overflow:hidden;background:
+      radial-gradient(900px 480px at 78% 18%, rgba(216,183,129,.28), transparent 62%),
+      linear-gradient(160deg,#264337 0%,#2C4A3E 42%,#1C3028 100%);color:#F6F1E6}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+  .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:28px;padding-top:74px;padding-bottom:120px}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.16em;color:var(--gold-l);font-weight:700;margin-bottom:20px}
+  .kicker::before{content:"";width:26px;height:1px;background:var(--gold-l)}
+  .hero h1{font-size:clamp(2rem,4.4vw,3.55rem);line-height:1.3;font-weight:900;letter-spacing:-.025em;color:#FBF8F1}
+  .hero h1 em{font-family:'Noto Serif KR',serif;font-style:normal;font-weight:700;color:var(--gold-l)}
+  .hero-lead{margin-top:22px;font-size:clamp(15px,1.4vw,17px);color:rgba(246,241,230,.84);max-width:540px;line-height:1.85}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15px;transition:.2s;border:1px solid transparent;line-height:1.2}
+  .btn-gold{background:var(--gold);color:#1C3028}
+  .btn-gold:hover{background:var(--gold-l)}
+  .btn-ghost{border-color:rgba(246,241,230,.4);color:#F6F1E6}
+  .btn-ghost:hover{border-color:var(--gold-l);color:var(--gold-l)}
+  .btn-olive{background:var(--olive);color:#fff}
+  .btn-olive:hover{background:var(--olive-2)}
+  .btn-line{border-color:var(--line);color:var(--olive-deep);background:#fff}
+  .btn-line:hover{border-color:var(--gold);color:var(--gold)}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:13.5px;color:rgba(246,241,230,.72)}
+  .hero-facts li{display:flex;align-items:center;gap:8px}
+  .hero-facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold-l);flex:0 0 5px}
+  .hero-art{position:relative}
+  .hero-art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.22))}
+  .hero-art-cap{position:absolute;right:6px;bottom:-6px;font-size:11px;letter-spacing:.08em;color:rgba(246,241,230,.5)}
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;padding-top:48px;padding-bottom:96px;gap:36px}
+    .hero-art{max-width:440px;margin:0 auto;width:100%}
+  }
+
+  /* ==== 퀵바 ==== */
+  .quickwrap{position:relative;z-index:5;margin-top:-64px}
+  .quickbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+  .quick-item{display:flex;align-items:center;gap:16px;padding:26px 24px;position:relative;transition:background .2s;min-width:0}
+  .quick-item + .quick-item{border-left:1px solid var(--line)}
+  .quick-item:hover{background:#FCFAF6}
+  .quick-ico{width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:var(--gold-soft);display:grid;place-items:center;color:var(--olive)}
+  .quick-text{min-width:0}
+  .quick-item strong{display:block;font-size:17px;font-weight:800;color:var(--olive-deep);line-height:1.35}
+  .quick-text span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.55}
+  .quick-item .arrow{margin-left:auto;color:var(--gold);flex:0 0 auto;transition:transform .2s}
+  .quick-item:hover .arrow{transform:translateX(4px)}
+  @media (max-width:860px){
+    .quickbar{grid-template-columns:1fr}
+    .quick-item + .quick-item{border-left:0;border-top:1px solid var(--line)}
+    .quick-item{padding:20px}
+  }
+
+  /* ==== 섹션 공통 ==== */
+  section{scroll-margin-top:84px}
+  .sec{padding:96px 0}
+  .sec-head{margin-bottom:44px;max-width:680px}
+  .eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.18em;color:var(--gold);margin-bottom:12px}
+  .sec-head h2{font-size:clamp(1.7rem,3vw,2.5rem);font-weight:900;letter-spacing:-.03em;line-height:1.34;color:var(--olive-deep)}
+  .sec-head p{margin-top:14px;color:var(--muted);font-size:16px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  @media (max-width:640px){
+    .sec{padding:66px 0}
+    .sec-head{margin-bottom:30px}
+  }
+
+  /* ==== 말씀 영상 ==== */
+  .media{background:var(--cream)}
+  .media-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+  .media-head .sec-head{margin-bottom:0}
+  .media-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .media-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+  .media-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;display:grid;place-items:center}
+  .thumb svg.bgart{position:absolute;inset:0;width:100%;height:100%}
+  .thumb-a{background:linear-gradient(135deg,#2C4A3E,#4E7A65)}
+  .thumb-b{background:linear-gradient(135deg,#6E5433,#B88B4A)}
+  .thumb-c{background:linear-gradient(135deg,#243B4A,#3E6554)}
+  .play{position:relative;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:2}
+  .play::after{content:"";width:0;height:0;border-left:16px solid var(--olive-deep);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+  .thumb .badge{position:absolute;left:14px;top:14px;z-index:2;background:rgba(28,48,40,.72);color:#F6F1E6;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.04em}
+  .thumb .dur{position:absolute;right:14px;bottom:12px;z-index:2;background:rgba(0,0,0,.5);color:#fff;font-size:11.5px;padding:3px 8px;border-radius:6px}
+  .media-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .media-meta{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--gold);font-weight:700;letter-spacing:.02em}
+  .media-body h3{font-size:18px;font-weight:800;line-height:1.45;color:var(--olive-deep);letter-spacing:-.01em}
+  .media-body p{font-size:14px;color:var(--muted);line-height:1.7}
+  .media-foot{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
+  .media-foot span:last-child{color:var(--olive);font-weight:700}
+  .example-note{font-size:12px;color:var(--muted);margin-top:16px;display:flex;align-items:center;gap:6px}
+  @media (max-width:900px){.media-grid{grid-template-columns:1fr;max-width:520px}}
+  @media (max-width:480px){.media-grid{max-width:none}}
+
+  /* ==== 3대 비전 ==== */
+  .vision{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .vision-list{display:grid;gap:22px}
+  .vision-card{display:grid;grid-template-columns:150px minmax(0,1fr) 260px;gap:30px;align-items:center;padding:36px 38px;border-radius:22px;background:var(--cream);border:1px solid var(--line);position:relative;overflow:hidden}
+  .vision-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--gold),var(--gold-l))}
+  .v-num{display:flex;flex-direction:column;gap:6px}
+  .v-num b{font-family:'Noto Serif KR',serif;font-size:52px;line-height:1;font-weight:900;color:var(--gold);letter-spacing:-.02em}
+  .v-num span{font-size:12.5px;letter-spacing:.14em;color:var(--muted);font-weight:700}
+  .v-main h3{font-size:clamp(1.25rem,2vw,1.6rem);font-weight:900;color:var(--olive-deep);letter-spacing:-.02em;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .verse{display:inline-block;font-family:'Noto Serif KR',serif;font-size:13px;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:999px;padding:3px 12px;letter-spacing:.02em}
+  .v-main p{margin-top:10px;color:#4A4D43;font-size:15.5px;line-height:1.8}
+  .v-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .v-tags li{font-size:12.5px;font-weight:500;color:var(--olive);background:#fff;border:1px solid var(--line);padding:5px 11px;border-radius:999px;line-height:1.3}
+  .v-ico{justify-self:end;width:120px;height:120px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--olive)}
+  .v-ico svg{width:62px;height:62px}
+  @media (max-width:1024px){
+    .vision-card{grid-template-columns:110px minmax(0,1fr);}
+    .v-ico{display:none}
+  }
+  @media (max-width:640px){
+    .vision-card{grid-template-columns:1fr;gap:14px;padding:26px 22px}
+    .v-num{flex-direction:row;align-items:baseline;gap:12px}
+    .v-num b{font-size:38px}
+  }
+
+  /* ==== 예배 안내 ==== */
+  .worship{background:linear-gradient(170deg,#264337,#1C3028);color:#F2EDE1;position:relative;overflow:hidden}
+  .worship::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-180px;top:-200px;background:radial-gradient(circle,rgba(216,183,129,.22),transparent 68%);pointer-events:none}
+  .worship .eyebrow{color:var(--gold-l)}
+  .worship .sec-head h2{color:#FBF8F1}
+  .worship .sec-head p{color:rgba(242,237,225,.74)}
+  .worship-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative;z-index:1}
+  .w-card{background:rgba(255,255,255,.06);border:1px solid rgba(246,241,230,.16);border-radius:18px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:12px;transition:background .2s,border-color .2s}
+  .w-card:hover{background:rgba(255,255,255,.10);border-color:rgba(216,183,129,.5)}
+  .w-card.feature{background:var(--gold);border-color:var(--gold);color:#1C3028}
+  .w-day{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--gold-l)}
+  .w-card.feature .w-day{color:#4A3413}
+  .w-card h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+  .w-time{font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(1.9rem,3vw,2.3rem);line-height:1.1;letter-spacing:-.01em;color:#FBF8F1}
+  .w-card.feature .w-time{color:#1C3028}
+  .w-time small{font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:600;margin-left:6px;letter-spacing:0}
+  .w-desc{font-size:13.5px;color:rgba(242,237,225,.7);line-height:1.65}
+  .w-card.feature .w-desc{color:#3E3218}
+  @media (max-width:900px){.worship-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:560px){.worship-grid{grid-template-columns:1fr}}
+  .worship-note{margin-top:22px;font-size:13px;color:rgba(242,237,225,.62);position:relative;z-index:1}
+
+  /* ==== 오시는 길 ==== */
+  .way{background:var(--cream)}
+  .way-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:36px;align-items:stretch}
+  .way-info{background:#fff;border:1px solid var(--line);border-radius:22px;padding:38px 36px;display:flex;flex-direction:column;gap:22px;box-shadow:0 10px 30px rgba(28,48,40,.05)}
+  .way-info h3{font-size:22px;font-weight:900;color:var(--olive-deep);display:flex;align-items:center;gap:10px}
+  .way-row{display:flex;gap:14px}
+  .way-row .ico{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--gold-soft);color:var(--olive);display:grid;place-items:center}
+  .way-row strong{display:block;font-size:13px;letter-spacing:.08em;color:var(--gold);margin-bottom:2px}
+  .way-row p{font-size:15px;line-height:1.7;color:#3F4239}
+  .way-row a.tel{font-weight:800;font-size:18px;color:var(--olive-deep);letter-spacing:.01em}
+  .way-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+  .way-meta{font-size:13px;color:var(--muted);line-height:1.7;border-top:1px dashed var(--line);padding-top:18px}
+  .way-map{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(28,48,40,.05)}
+  .way-map svg{display:block;width:100%;height:auto;flex:1}
+  .way-map-cap{padding:14px 20px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);display:flex;align-items:center;gap:8px}
+  @media (max-width:920px){.way-grid{grid-template-columns:1fr}}
+  @media (max-width:480px){.way-info{padding:28px 22px}}
+
+  /* ==== 푸터 ==== */
+  .site-footer{background:var(--olive-ink);color:#CFC9B8;padding:56px 0 32px}
+  .foot-top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .foot-brand{display:flex;gap:14px;align-items:flex-start;max-width:460px}
+  .foot-brand .brand-mark{background:rgba(255,255,255,.08)}
+  .foot-brand strong{display:block;font-family:'Noto Serif KR',serif;font-size:20px;font-weight:900;color:#F6F1E6;letter-spacing:.01em}
+  .foot-brand p{font-size:13.5px;color:#A9A392;line-height:1.75;margin-top:6px}
+  .foot-links{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;align-items:center}
+  .foot-links a{color:#DCD5C4}
+  .foot-links a:hover{color:var(--gold-l)}
+  .foot-bot{padding-top:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#8C8675;line-height:1.7}
+  .foot-bot .disc{max-width:720px}
+
+  /* reveal subtle */
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- 시안 비교 바 -->
+<nav class="compare" aria-label="시안 비교">
+  <div class="compare-in">
+    <span class="compare-label">제주성광교회 홈페이지 시안</span>
+    <div class="compare-links">
+      <a href="church-v1.html" class="on" aria-current="page">시안 1 · 비전</a>
+      <a href="church-v2.html">시안 2 · 정통</a>
+      <a href="church-v3.html">시안 3 · 포털</a>
+    </div>
+  </div>
+</nav>
+
+<!-- 헤더 -->
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="제주성광교회 처음으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 3v20M6.5 9.5h13" stroke="#D8B781" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="13" r="11.5" stroke="#FAF7F2" stroke-opacity=".35"/></svg>
+      </span>
+      <span class="brand-name">
+        <strong>제주성광교회</strong>
+        <span>대한예수교장로회 통합측 · 함해노회</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="#media">말씀 영상</a>
+      <a href="#vision">3대 비전</a>
+      <a href="#worship">예배 안내</a>
+      <a href="#way">오시는 길</a>
+    </nav>
+    <a class="header-cta" href="tel:064-784-9085">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>교회 문의</span> 064-784-9085
+    </a>
+  </div>
+</header>
+
+<main id="main">
+<!-- 히어로 -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="kicker">대한예수교장로회 통합측 · 함해노회</span>
+      <h1 id="hero-title">하나님 · 성도 · 세상,<br><em>세 가지 관계성</em>을 품은<br>제주성광교회</h1>
+      <p class="hero-lead">2016년 7월 19일, 성산 오조리에서 세워진 공동체입니다. 하나님과의 깊은 만남, 성도 간의 사랑, 그리고 이웃과 지역을 향한 섬김을 함께 걸어갑니다.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#worship">예배 시간 보기
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#way">오시는 길</a>
+      </div>
+      <ul class="hero-facts">
+        <li>설립 2016. 7. 19</li>
+        <li>서귀포시 성산읍 오조리</li>
+        <li>064-784-9085</li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 400" role="img" aria-label="성산 일출봉 위로 해가 떠오르는 일러스트">
+        <defs>
+          <linearGradient id="v1sun" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F2D7A5"/><stop offset="1" stop-color="#B88B4A"/>
+          </linearGradient>
+          <linearGradient id="v1hill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3E6554"/><stop offset="1" stop-color="#16261F"/>
+          </linearGradient>
+          <linearGradient id="v1sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2C4A3E" stop-opacity=".7"/><stop offset="1" stop-color="#16261F"/>
+          </linearGradient>
+          <radialGradient id="v1glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#D8B781" stop-opacity=".55"/><stop offset="1" stop-color="#D8B781" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- 지평선 글로우 -->
+        <circle cx="288" cy="178" r="190" fill="url(#v1glow)"/>
+        <circle cx="288" cy="178" r="84" fill="url(#v1sun)"/>
+        <!-- 광선 -->
+        <g stroke="#D8B781" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round">
+          <path d="M288 58v-24"/><path d="M392 92l16-17"/><path d="M184 92l-16-17"/>
+          <path d="M424 178h24"/><path d="M152 178h-24"/><path d="M392 264l16 17"/><path d="M184 264l-16 17"/>
+        </g>
+        <!-- 산 -->
+        <path d="M22 338 C 92 330 128 286 176 234 C 214 194 244 176 290 176 C 338 176 364 196 400 236 C 438 278 470 320 512 334 Z" fill="url(#v1hill)"/>
+        <path d="M222 198 C 244 183 268 178 290 178 C 318 178 340 187 362 208 C 336 198 316 194 292 194 C 266 194 244 197 222 198 Z" fill="#D8B781" fill-opacity=".45"/>
+        <path d="M290 178 C 296 190 294 200 286 212" stroke="#1C3028" stroke-width="5" stroke-linecap="round" fill="none" stroke-opacity=".55"/>
+        <!-- 십자가 -->
+        <path d="M290 176v-34M278 152h24" stroke="#F6F1E6" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- 바다 -->
+        <rect x="0" y="332" width="520" height="68" rx="0" fill="url(#v1sea)"/>
+        <g stroke="#D8B781" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round" fill="none">
+          <path d="M18 350c14-6 28-6 42 0s28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0"/>
+          <path d="M-6 368c14-6 28-6 42 0s28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0"/>
+          <path d="M20 386c14-6 28-6 42 0s28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0"/>
+        </g>
+        <!-- 새 -->
+        <g stroke="#F6F1E6" stroke-opacity=".7" stroke-width="1.8" fill="none" stroke-linecap="round">
+          <path d="M96 112c6-6 12-6 18 0 6-6 12-6 18 0"/>
+          <path d="M140 84c4-4 9-4 13 0 4-4 9-4 13 0"/>
+          <path d="M66 148c4-4 8-4 12 0 4-4 8-4 12 0"/>
+        </g>
+      </svg>
+      <span class="hero-art-cap">성산 오조리, 새벽의 자리</span>
+    </div>
+  </div>
+</section>
+
+<!-- 퀵바 -->
+<div class="wrap quickwrap">
+  <div class="quickbar">
+    <a class="quick-item" href="#worship">
+      <span class="quick-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 20c4.4-2.8 8-5.8 8-10.2A4.4 4.4 0 0 0 12 7a4.4 4.4 0 0 0-8 2.8C4 14.2 7.6 17.2 12 20Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+      <span class="quick-text"><strong>새가족을 환영합니다</strong><span>처음 오신 분도 편안히 머무는 자리</span></span>
+      <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="quick-item" href="#worship">
+      <span class="quick-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span class="quick-text"><strong>주일 예배 안내</strong><span>1부 07:00 · 교육부 09:30 · 2부 11:00</span></span>
+      <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="quick-item" href="#way">
+      <span class="quick-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 4v13.5M15 6.5V20" stroke="currentColor" stroke-width="1.8"/></svg></span>
+      <span class="quick-text"><strong>오시는 길</strong><span>성산읍 산성효자로114번길 131-1 C동</span></span>
+      <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </div>
+</div>
+
+<!-- 최근 말씀 영상 -->
+<section class="sec media" id="media" aria-labelledby="media-title">
+  <div class="wrap">
+    <div class="media-head">
+      <div class="sec-head">
+        <span class="eyebrow">MEDIA · 말씀</span>
+        <h2 id="media-title">최근 말씀 영상</h2>
+        <p>예배 가운데 나눈 말씀을 다시 듣고, 집에서도 가정에서도 묵상하세요.</p>
+      </div>
+      <a class="btn btn-line" href="#worship">예배 안내 보기</a>
+    </div>
+    <div class="media-grid">
+      <article class="media-card">
+        <div class="thumb thumb-a" aria-hidden="true">
+          <svg class="bgart" viewBox="0 0 400 225" preserveAspectRatio="none"><path d="M0 225V150c60-30 100 10 150-20s110-10 150-35 80-5 100-20v150Z" fill="#fff" fill-opacity=".07"/><circle cx="320" cy="60" r="38" fill="#D8B781" fill-opacity=".45"/></svg>
+          <span class="badge">예시 콘텐츠</span>
+          <span class="play"></span>
+          <span class="dur">28:14</span>
+        </div>
+        <div class="media-body">
+          <div class="media-meta"><span>주일 2부 설교</span><span>·</span><span>전도서 3:11</span></div>
+          <h3>“때를 따라 아름답게 하시는 하나님”</h3>
+          <p>모든 것을 지으시고 우리에게 영원을 사모하는 마음을 주신 하나님의 섭리.</p>
+          <div class="media-foot"><span>2026. 12. 13</span><span>영상 보기 →</span></div>
+        </div>
+      </article>
+      <article class="media-card">
+        <div class="thumb thumb-b" aria-hidden="true">
+          <svg class="bgart" viewBox="0 0 400 225" preserveAspectRatio="none"><path d="M0 225V160c50-20 90 5 140-15s90-40 140-25 80 25 120 0v105Z" fill="#fff" fill-opacity=".08"/><circle cx="90" cy="70" r="30" fill="#fff" fill-opacity=".14"/></svg>
+          <span class="badge">예시 콘텐츠</span>
+          <span class="play"></span>
+          <span class="dur">24:52</span>
+        </div>
+        <div class="media-body">
+          <div class="media-meta"><span>주일 1부 설교</span><span>·</span><span>요한복음 3:16</span></div>
+          <h3>“세상을 이처럼 사랑하사”</h3>
+          <p>사랑의 시작이 하나님께 있음을 기억하며, 이웃을 향한 마음을 회복합니다.</p>
+          <div class="media-foot"><span>2026. 12. 13</span><span>영상 보기 →</span></div>
+        </div>
+      </article>
+      <article class="media-card">
+        <div class="thumb thumb-c" aria-hidden="true">
+          <svg class="bgart" viewBox="0 0 400 225" preserveAspectRatio="none"><path d="M0 225V170c70-25 110 15 170-10s100-30 150-15 60 20 80 10v70Z" fill="#fff" fill-opacity=".07"/><path d="M60 40l30 30M90 40L60 70" stroke="#D8B781" stroke-width="4" stroke-linecap="round" stroke-opacity=".55"/></svg>
+          <span class="badge">예시 콘텐츠</span>
+          <span class="play"></span>
+          <span class="dur">19:08</span>
+        </div>
+        <div class="media-body">
+          <div class="media-meta"><span>수요예배</span><span>·</span><span>요한복음 20:21</span></div>
+          <h3>“평강이 있을지어다, 너희를 보내노라”</h3>
+          <p>부활의 평강을 받은 성도가 세상으로 보내져 자원하는 마음으로 섬깁니다.</p>
+          <div class="media-foot"><span>2026. 12. 9</span><span>영상 보기 →</span></div>
+        </div>
+      </article>
+    </div>
+    <p class="example-note">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 8v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      위 말씀 카드는 디자인 시안용 예시이며, 실제 설교 영상은 교회에서 등록되어 표시됩니다.
+    </p>
+  </div>
+</section>
+
+<!-- 3대 비전 -->
+<section class="sec vision" id="vision" aria-labelledby="vision-title">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">VISION · 세 가지 관계성</span>
+      <h2 id="vision-title">세 가지 관계를 품은 공동체</h2>
+      <p>하나님과의 관계, 성도와의 관계, 세상과의 관계 — 이 세 관계가 함께 자랄 때 교회는 건강하게 세워집니다.</p>
+    </div>
+    <ol class="vision-list">
+      <li class="vision-card">
+        <div class="v-num"><b>01</b><span>GOD</span></div>
+        <div class="v-main">
+          <h3>하나님과의 관계 <span class="verse">전도서 3:11</span></h3>
+          <p>주일예배·수요예배·새벽기도회·개인 경건·영성교육을 통해 하나님과의 깊은 인격적 만남을 이어가는 공동체입니다.</p>
+          <ul class="v-tags"><li>주일예배</li><li>수요예배</li><li>새벽기도회</li><li>개인 경건</li><li>영성교육</li></ul>
+        </div>
+        <div class="v-ico" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M32 8v48M18 24h28" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="32" cy="32" r="26" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 5"/></svg>
+        </div>
+      </li>
+      <li class="vision-card">
+        <div class="v-num"><b>02</b><span>SAINTS</span></div>
+        <div class="v-main">
+          <h3>성도와의 관계</h3>
+          <p>1인 1봉사, 소그룹(구역) 모임, 교회와 성도를 위한 중보기도로 서로 존중하고 섬기는 공동체입니다.</p>
+          <ul class="v-tags"><li>1인 1봉사</li><li>소그룹(구역) 모임</li><li>중보기도</li></ul>
+        </div>
+        <div class="v-ico" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none"><circle cx="23" cy="24" r="7" stroke="currentColor" stroke-width="2.6"/><circle cx="43" cy="24" r="7" stroke="currentColor" stroke-width="2.6"/><path d="M10 48c1-9 6-14 13-14s12 5 13 14M28 44c1-6 5-10 11-10s11 4 12 11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </div>
+      </li>
+      <li class="vision-card">
+        <div class="v-num"><b>03</b><span>WORLD</span></div>
+        <div class="v-main">
+          <h3>세상과의 관계 <span class="verse">요한복음 3:16 · 20:21</span></h3>
+          <p>예수님의 복음을 이웃에게 전하고 지역사회의 필요를 살피며, 자원하는 마음으로 섬기는 공동체입니다.</p>
+          <ul class="v-tags"><li>복음 전하기</li><li>지역사회 섬김</li><li>자원하는 봉사</li></ul>
+        </div>
+        <div class="v-ico" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="21" stroke="currentColor" stroke-width="2.6"/><path d="M11 32h42M32 11c7 7 7 35 0 42M32 11c-7 7-7 35 0 42" stroke="currentColor" stroke-width="2.2"/><path d="M46 46l8 8M48 40l8 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 예배 안내 -->
+<section class="sec worship" id="worship" aria-labelledby="worship-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">WORSHIP · 예배 시간</span>
+      <h2 id="worship-title">함께 드리는 예배</h2>
+      <p>매주 주일과 수요일, 그리고 매일 새벽, 하나님께 나아가는 자리를 엽니다.</p>
+    </div>
+    <div class="worship-grid">
+      <article class="w-card feature">
+        <span class="w-day">주일 · SUNDAY</span>
+        <h3>주일 1부 예배</h3>
+        <div class="w-time">오전 7:00</div>
+        <p class="w-desc">새벽 일출의 시간, 하루의 첫 자리를 하나님께 올려드립니다.</p>
+      </article>
+      <article class="w-card">
+        <span class="w-day">주일 · SUNDAY</span>
+        <h3>교육부 예배</h3>
+        <div class="w-time">오전 9:30</div>
+        <p class="w-desc">다음 세대와 가족이 함께 말씀 안에서 자라는 예배입니다.</p>
+      </article>
+      <article class="w-card">
+        <span class="w-day">주일 · SUNDAY</span>
+        <h3>주일 2부 예배</h3>
+        <div class="w-time">오전 11:00</div>
+        <p class="w-desc">온 성도가 함께 모여 말씀을 듣고 찬양하는 주일 대예배입니다.</p>
+      </article>
+      <article class="w-card">
+        <span class="w-day">주일 · SUNDAY</span>
+        <h3>주일 오후찬양예배</h3>
+        <div class="w-time">오후 1:30</div>
+        <p class="w-desc">찬양과 기도로 주일의 은혜를 이어가는 오후 예배입니다.</p>
+      </article>
+      <article class="w-card">
+        <span class="w-day">수요일 · WEDNESDAY</span>
+        <h3>수요예배</h3>
+        <div class="w-time">오후 7:00</div>
+        <p class="w-desc">한 주의 한가운데, 말씀과 기도로 영혼을 새롭게 합니다.</p>
+      </article>
+      <article class="w-card">
+        <span class="w-day">매일 · DAILY</span>
+        <h3>새벽기도회</h3>
+        <div class="w-time">오전 5:30</div>
+        <p class="w-desc">하루를 하나님 앞에서 여는 새벽의 기도 자리입니다.</p>
+      </article>
+    </div>
+    <p class="worship-note">※ 예배 시간은 교회 사정에 따라 변경될 수 있습니다. 방문 전 교회(064-784-9085)로 확인해 주세요.</p>
+  </div>
+</section>
+
+<!-- 오시는 길 -->
+<section class="sec way" id="way" aria-labelledby="way-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">LOCATION · 오시는 길</span>
+      <h2 id="way-title">성산 오조리, 제주성광교회로 오시는 길</h2>
+      <p>성산일출도서관과 성산포성당 인근에 자리하고 있습니다. 주일에는 편안한 마음으로 오세요.</p>
+    </div>
+    <div class="way-grid">
+      <div class="way-info">
+        <h3>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="#B88B4A" stroke-width="1.9"/><circle cx="12" cy="10" r="2.4" stroke="#B88B4A" stroke-width="1.9"/></svg>
+          교회 주소
+        </h3>
+        <div class="way-row">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <div><strong>ADDRESS</strong><p>제주특별자치도 서귀포시 성산읍 산성효자로114번길 131-1 C동 (오조리)<br>성산일출도서관 · 성산포성당 인근</p></div>
+        </div>
+        <div class="way-row">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><strong>PHONE</strong><p><a class="tel" href="tel:064-784-9085">064-784-9085</a></p></div>
+        </div>
+        <div class="way-row">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M4.5 8.5h15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <div><strong>DENOMINATION</strong><p>대한예수교장로회 통합측 · 함해노회<br>설립일 2016년 7월 19일</p></div>
+        </div>
+        <div class="way-actions">
+          <a class="btn btn-olive" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C%20%EC%84%B1%EC%82%B0%EC%9D%8D%20%EC%82%B0%EC%84%B1%ED%9A%A8%EC%9E%90%EB%A1%9C114%EB%B2%88%EA%B8%B8%20131-1" target="_blank" rel="noopener noreferrer">네이버 지도로 길찾기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-line" href="tel:064-784-9085">전화 걸기</a>
+        </div>
+        <p class="way-meta">예배 시간 안내는 위의 ‘예배 안내’ 섹션을 참고해 주세요.<br>주소 검색 시 ‘제주성광교회’ 또는 ‘성산읍 산성효자로114번길 131-1’로 찾으실 수 있습니다.</p>
+      </div>
+      <figure class="way-map">
+        <svg viewBox="0 0 560 400" role="img" aria-label="제주성광교회 약도 일러스트">
+          <rect width="560" height="400" fill="#EEF1E8"/>
+          <!-- 블록 -->
+          <g fill="#E3E8DA">
+            <rect x="40" y="44" width="140" height="92" rx="10"/>
+            <rect x="318" y="36" width="196" height="84" rx="10"/>
+            <rect x="40" y="264" width="150" height="92" rx="10"/>
+            <rect x="352" y="272" width="164" height="88" rx="10"/>
+            <rect x="238" y="44" width="52" height="60" rx="8"/>
+          </g>
+          <!-- 도로 -->
+          <g stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" fill="none">
+            <path d="M-20 206 C 120 196 220 214 580 190"/>
+            <path d="M214 -20 C 226 110 196 240 232 430"/>
+            <path d="M420 -10 C 404 120 450 220 436 420"/>
+          </g>
+          <g stroke="#D9D2C2" stroke-width="2" stroke-dasharray="10 10" fill="none">
+            <path d="M-20 206 C 120 196 220 214 580 190"/>
+            <path d="M214 -20 C 226 110 196 240 232 430"/>
+          </g>
+          <!-- 강조 도로명 -->
+          <g font-family="'Noto Sans KR',sans-serif" font-size="12" fill="#8A8776">
+            <text x="60" y="192">산성효자로114번길</text>
+            <text x="370" y="236" transform="rotate(-8 370 236)">산성효자로</text>
+          </g>
+          <!-- 성산포성당 -->
+          <g>
+            <circle cx="392" cy="128" r="9" fill="#B88B4A"/>
+            <circle cx="392" cy="128" r="15" fill="none" stroke="#B88B4A" stroke-opacity=".35" stroke-width="2"/>
+            <text x="392" y="158" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="12.5" font-weight="700" fill="#4A4D43">성산포성당</text>
+          </g>
+          <!-- 성산일출도서관 -->
+          <g>
+            <circle cx="112" cy="300" r="9" fill="#B88B4A"/>
+            <circle cx="112" cy="300" r="15" fill="none" stroke="#B88B4A" stroke-opacity=".35" stroke-width="2"/>
+            <text x="112" y="332" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="12.5" font-weight="700" fill="#4A4D43">성산일출도서관</text>
+          </g>
+          <!-- 교회 핀 -->
+          <g>
+            <ellipse cx="218" cy="200" rx="30" ry="10" fill="#2C4A3E" fill-opacity=".18"/>
+            <path d="M218 118c-24 0-43 19-43 42 0 30 43 62 43 62s43-32 43-62c0-23-19-42-43-42Z" fill="#2C4A3E"/>
+            <circle cx="218" cy="160" r="23" fill="#FAF7F2"/>
+            <path d="M218 147v26M207 156h22" stroke="#2C4A3E" stroke-width="3.4" stroke-linecap="round"/>
+            <rect x="150" y="232" width="136" height="30" rx="15" fill="#2C4A3E"/>
+            <text x="218" y="252" text-anchor="middle" font-family="'Noto Sans KR',sans-serif" font-size="13" font-weight="800" fill="#FBF8F1">제주성광교회</text>
+          </g>
+          <!-- 오조리 라벨 -->
+          <g font-family="'Noto Sans KR',sans-serif">
+            <text x="500" y="346" text-anchor="middle" font-size="13" font-weight="800" fill="#9AA391">오조리</text>
+            <text x="50" y="380" font-size="11.5" fill="#9AA391">약도 일러스트 · 실제 지도와 다를 수 있습니다</text>
+          </g>
+        </svg>
+        <figcaption class="way-map-cap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 8v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          위 그림은 위치 이해를 돕기 위한 약도 일러스트입니다. 정확한 경로는 지도 앱에서 확인해 주세요.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 푸터 -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 26 26" fill="none"><path d="M13 3v20M6.5 9.5h13" stroke="#D8B781" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </span>
+        <div>
+          <strong>제주성광교회</strong>
+          <p>대한예수교장로회 통합측 · 함해노회<br>제주특별자치도 서귀포시 성산읍 산성효자로114번길 131-1 C동 (오조리)<br>TEL 064-784-9085 · 설립 2016년 7월 19일</p>
+        </div>
+      </div>
+      <nav class="foot-links" aria-label="푸터 메뉴">
+        <a href="#media">말씀 영상</a>
+        <a href="#vision">3대 비전</a>
+        <a href="#worship">예배 안내</a>
+        <a href="#way">오시는 길</a>
+        <a href="#top">맨 위로</a>
+      </nav>
+    </div>
+    <div class="foot-bot">
+      <span>© 제주성광교회. All rights reserved.</span>
+      <span class="disc">본 페이지는 교회 홈페이지 리뉴얼 디자인 시안(시안 1 · 온누리교회 스타일)이며, 말씀 카드 등 일부 항목은 예시 콘텐츠입니다. · <a href="church-v2.html" style="color:#D8B781">시안 2</a> · <a href="church-v3.html" style="color:#D8B781">시안 3</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
