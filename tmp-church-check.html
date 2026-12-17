@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>church-v3 check</title>
+<style>
+  body{margin:0;font:13px/1.5 monospace;background:#222;color:#eee}
+  .row{display:flex;gap:12px;padding:12px;align-items:flex-start}
+  .frame-box{background:#fff;flex:0 0 auto;overflow:hidden}
+  .lbl{color:#9cf;font:12px monospace;padding:2px 4px;background:#111}
+  iframe{border:0;display:block}
+  pre{white-space:pre-wrap;padding:12px;background:#000;color:#0f0;margin:0}
+</style>
+</head>
+<body>
+<div class="row">
+  <div>
+    <div class="lbl">desktop 1440x900</div>
+    <div class="frame-box"><iframe id="f1440" src="https://ottosang.github.io/iokey-homepage/church-v3.html" width="1440" height="900" scrolling="no"></iframe></div>
+  </div>
+  <div>
+    <div class="lbl">mobile 390x844</div>
+    <div class="frame-box"><iframe id="f390" src="https://ottosang.github.io/iokey-homepage/church-v3.html" width="390" height="844"></iframe></div>
+  </div>
+</div>
+<pre id="out">measuring…</pre>
+<script>
+function measure(id){
+  const f = document.getElementById(id);
+  const d = f.contentDocument, w = f.contentWindow;
+  if(!d) return {error:'no contentDocument'};
+  const imgs = [...d.images];
+  const broken = imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => i.currentSrc || i.src);
+  const res = (w.performance.getEntriesByType('resource')||[]).map(e => ({n:(e.name||'').split('/').pop(), st:e.responseStatus||0, t:e.initiatorType}));
+  const failed = res.filter(r => r.st !== 0 && r.st >= 400);
+  let cause = null;
+  if (d.documentElement.scrollWidth > w.innerWidth) {
+    cause = [...d.querySelectorAll('body *')].filter(el => {
+      const r = el.getBoundingClientRect();
+      return r.right > w.innerWidth + 1 && r.width > 0;
+    }).slice(0,6).map(el => el.tagName + '.' + (el.className||'').toString().split(' ')[0] + ' right=' + Math.round(el.getBoundingClientRect().right));
+  }
+  return {
+    title: d.title,
+    innerWidth: w.innerWidth,
+    clientWidth: d.documentElement.clientWidth,
+    scrollWidth: d.documentElement.scrollWidth,
+    overflow: d.documentElement.scrollWidth - w.innerWidth,
+    overflowCause: cause,
+    images: imgs.length,
+    brokenImages: broken,
+    fontStatus: d.fonts.status,
+    notoSansLoaded: d.fonts.check('700 16px "Noto Sans KR"'),
+    failedResources: failed,
+    resources: res.length,
+    h1: (d.querySelector('h1')||{}).textContent,
+    sections: [...d.querySelectorAll('section')].map(s => s.id),
+    viewportMeta: (d.querySelector('meta[name=viewport]')||{}).content,
+    robots: (d.querySelector('meta[name=robots]')||{}).content
+  };
+}
+function run(){
+  const out = {f1440: measure('f1440'), f390: measure('f390'), ok: true};
+  document.getElementById('out').textContent = JSON.stringify(out, null, 1);
+  window.__RESULT__ = out;
+}
+let n = 0;
+['f1440','f390'].forEach(id => {
+  const f = document.getElementById(id);
+  f.addEventListener('load', () => { n++; if (n >= 2) setTimeout(run, 2500); });
+});
+setTimeout(run, 9000);
+</script>
+</body>
+</html>
