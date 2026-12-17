@@ -17,61 +17,76 @@
 <body>
 <div class="row">
   <div>
-    <div class="lbl">desktop 1440x900</div>
+    <div class="lbl" id="l1440">desktop 1440x900</div>
     <div class="frame-box"><iframe id="f1440" src="https://ottosang.github.io/iokey-homepage/church-v3.html" width="1440" height="900" scrolling="no"></iframe></div>
   </div>
   <div>
-    <div class="lbl">mobile 390x844</div>
+    <div class="lbl" id="l390">mobile 390x844</div>
     <div class="frame-box"><iframe id="f390" src="https://ottosang.github.io/iokey-homepage/church-v3.html" width="390" height="844"></iframe></div>
   </div>
 </div>
 <pre id="out">measuring…</pre>
 <script>
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function forceLoad(d){
+  // lazy images below the fold never load until scrolled/forced; force them for the check
+  [...d.images].forEach(i => { if (!i.complete || i.naturalWidth === 0) { i.loading = 'eager'; const s = i.src; i.src = s; } });
+  const t0 = Date.now();
+  while (Date.now() - t0 < 12000) {
+    const pending = [...d.images].filter(i => !i.complete || i.naturalWidth === 0);
+    if (pending.length === 0) break;
+    await sleep(300);
+  }
+}
+
 function measure(id){
   const f = document.getElementById(id);
   const d = f.contentDocument, w = f.contentWindow;
   if(!d) return {error:'no contentDocument'};
   const imgs = [...d.images];
-  const broken = imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => i.currentSrc || i.src);
+  const broken = imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => (i.currentSrc || i.src).split('/').pop());
   const res = (w.performance.getEntriesByType('resource')||[]).map(e => ({n:(e.name||'').split('/').pop(), st:e.responseStatus||0, t:e.initiatorType}));
   const failed = res.filter(r => r.st !== 0 && r.st >= 400);
+  const basis = d.documentElement.clientWidth; // excludes classic scrollbar
   let cause = null;
-  if (d.documentElement.scrollWidth > w.innerWidth) {
+  if (d.documentElement.scrollWidth > basis) {
     cause = [...d.querySelectorAll('body *')].filter(el => {
       const r = el.getBoundingClientRect();
-      return r.right > w.innerWidth + 1 && r.width > 0;
+      return r.right > basis + 1 && r.width > 0;
     }).slice(0,6).map(el => el.tagName + '.' + (el.className||'').toString().split(' ')[0] + ' right=' + Math.round(el.getBoundingClientRect().right));
   }
   return {
-    title: d.title,
     innerWidth: w.innerWidth,
-    clientWidth: d.documentElement.clientWidth,
+    layoutWidth: basis,
     scrollWidth: d.documentElement.scrollWidth,
-    overflow: d.documentElement.scrollWidth - w.innerWidth,
+    overflowPx: d.documentElement.scrollWidth - basis,
     overflowCause: cause,
     images: imgs.length,
+    imagesLoaded: imgs.filter(i => i.complete && i.naturalWidth > 0).length,
     brokenImages: broken,
+    imgSizes: imgs.map(i => (i.currentSrc||i.src).split('/').pop() + ' ' + i.naturalWidth + 'x' + i.naturalHeight),
     fontStatus: d.fonts.status,
     notoSansLoaded: d.fonts.check('700 16px "Noto Sans KR"'),
-    failedResources: failed,
     resources: res.length,
+    failedResources: failed,
     h1: (d.querySelector('h1')||{}).textContent,
-    sections: [...d.querySelectorAll('section')].map(s => s.id),
-    viewportMeta: (d.querySelector('meta[name=viewport]')||{}).content,
     robots: (d.querySelector('meta[name=robots]')||{}).content
   };
 }
-function run(){
-  const out = {f1440: measure('f1440'), f390: measure('f390'), ok: true};
+
+(async function(){
+  const out = {};
+  for (const [id,key] of [['f1440','desktop1440'],['f390','mobile390']]) {
+    const f = document.getElementById(id);
+    if (!f.contentDocument || !f.contentDocument.images.length) await new Promise(r => f.addEventListener('load', r, {once:true}));
+    await forceLoad(f.contentDocument);
+    out[key] = measure(id);
+  }
+  out.checkedAt = new Date().toISOString();
   document.getElementById('out').textContent = JSON.stringify(out, null, 1);
   window.__RESULT__ = out;
-}
-let n = 0;
-['f1440','f390'].forEach(id => {
-  const f = document.getElementById(id);
-  f.addEventListener('load', () => { n++; if (n >= 2) setTimeout(run, 2500); });
-});
-setTimeout(run, 9000);
+})();
 </script>
 </body>
 </html>
