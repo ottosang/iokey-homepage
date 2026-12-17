@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>제자삼는교회 | 비자림 숲길 곁, 용서와 사랑을 배우는 공동체</title>
+<meta name="description" content="대한예수교장로회 제자삼는교회 홈페이지 리뉴얼 시안 1 — 따뜻한 선교·예배 중심형. 제주특별자치도 제주시 구좌읍 비자림로 2239, 주일예배 매주 주일 오전 11:00.">
+<link rel="icon" type="image/png" href="assets/disciples-emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF4E8; --cream-2:#F1E7D5; --white:#FFFFFF;
+    --pine:#1F4A3A; --pine-2:#2F6B54; --pine-deep:#133026; --pine-ink:#0F251E;
+    --amber:#DD7527; --amber-l:#F1B06C; --amber-soft:#FBE9D5;
+    --red:#D43E4B;
+    --ink:#1F251F; --muted:#66665A; --line:#E6DAC5;
+    --shadow:0 18px 44px rgba(19,48,38,.11);
+    --radius:18px;
+    --wrap:1200px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+  body{margin:0;background:var(--cream);color:var(--ink);line-height:1.7;word-break:keep-all;overflow-wrap:break-word;
+    font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    -webkit-font-smoothing:antialiased}
+  img,svg{max-width:100%}
+  img{display:block;height:auto}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,p,ul,ol,figure,blockquote{margin:0}
+  ul,ol{padding:0;list-style:none}
+  button{font:inherit}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--pine);color:#fff;padding:10px 16px;z-index:100}
+  .skip:focus{left:12px;top:12px}
+  .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+  /* ==== 시안 비교 바 ==== */
+  .compare{background:var(--pine-ink);color:#EDE6D6;font-size:12.5px;letter-spacing:.02em}
+  .compare-in{max-width:var(--wrap);margin:0 auto;padding:9px 28px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .compare-label{font-weight:700;color:var(--amber-l);letter-spacing:.08em}
+  .compare-links{display:flex;gap:6px;flex-wrap:wrap}
+  .compare-links a{padding:4px 12px;border-radius:999px;border:1px solid rgba(237,230,214,.28);color:#DCD4C1;white-space:nowrap;transition:.2s}
+  .compare-links a:hover{border-color:var(--amber-l);color:#fff}
+  .compare-links a.on{background:var(--amber);border-color:var(--amber);color:#1C1A12;font-weight:700}
+
+  /* ==== 헤더 ==== */
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(250,244,232,.93);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+  .brand{display:flex;align-items:center;gap:12px;flex:0 0 auto;min-width:0}
+  .brand-mark{width:44px;height:48px;flex:0 0 44px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;padding:4px}
+  .brand-mark img{display:block;height:36px;width:auto;max-width:100%;object-fit:contain}
+  .brand-name{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .brand-name strong{font-family:'Noto Serif KR',serif;font-weight:900;font-size:19px;letter-spacing:-.01em;color:var(--pine-deep);white-space:nowrap}
+  .brand-name span{font-size:11px;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
+  .nav{display:flex;align-items:center;gap:24px;font-size:15px;font-weight:500}
+  .nav a{position:relative;padding:6px 0;color:#383D35;white-space:nowrap}
+  .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--amber);transform:scaleX(0);transition:transform .2s}
+  .nav a:hover::after{transform:scaleX(1)}
+  .header-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--pine);color:#fff;font-weight:700;font-size:14px;white-space:nowrap;transition:.2s;flex:0 0 auto}
+  .header-cta:hover{background:var(--pine-2)}
+  @media (max-width:1000px){.nav{display:none}}
+  @media (max-width:520px){
+    .wrap{padding:0 18px}
+    .compare-in{padding:8px 18px}
+    .header-in{min-height:64px}
+    .brand-mark{width:38px;height:42px;flex-basis:38px;padding:3px}
+    .brand-mark img{height:30px}
+    .brand-name strong{font-size:16px}
+    .brand-name span{display:none}
+    .header-cta{padding:8px 12px;font-size:13px}
+  }
+
+  /* ==== 히어로 ==== */
+  .hero{position:relative;overflow:hidden;color:#F8F3E6;background:
+      radial-gradient(900px 480px at 80% 14%, rgba(241,176,108,.25), transparent 62%),
+      radial-gradient(700px 420px at 6% 96%, rgba(47,107,84,.55), transparent 70%),
+      linear-gradient(158deg,#1C4135 0%,#1F4A3A 45%,#133026 100%)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+  .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);align-items:center;gap:34px;padding-top:66px;padding-bottom:118px}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.14em;color:var(--amber-l);font-weight:700;margin-bottom:20px}
+  .kicker::before{content:"";width:26px;height:1px;background:var(--amber-l);flex:0 0 26px}
+  .hero h1{font-size:clamp(2rem,4.1vw,3.35rem);line-height:1.3;font-weight:900;letter-spacing:-.025em;color:#FCF8EE}
+  .hero h1 em{font-family:'Noto Serif KR',serif;font-style:normal;font-weight:700;color:var(--amber-l)}
+  .hero-lead{margin-top:22px;font-size:clamp(15px,1.35vw,17px);color:rgba(248,243,230,.84);max-width:540px;line-height:1.85}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15px;transition:.2s;border:1px solid transparent;line-height:1.2}
+  .btn-amber{background:var(--amber);color:#21180C}
+  .btn-amber:hover{background:var(--amber-l)}
+  .btn-ghost{border-color:rgba(248,243,230,.42);color:#F8F3E6}
+  .btn-ghost:hover{border-color:var(--amber-l);color:var(--amber-l)}
+  .btn-pine{background:var(--pine);color:#fff}
+  .btn-pine:hover{background:var(--pine-2)}
+  .btn-line{border-color:var(--line);color:var(--pine-deep);background:#fff}
+  .btn-line:hover{border-color:var(--amber);color:var(--amber)}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:13.5px;color:rgba(248,243,230,.74)}
+  .hero-facts li{display:flex;align-items:center;gap:8px}
+  .hero-facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber-l);flex:0 0 5px}
+  .hero-photo{position:relative;padding:10px;border-radius:26px;background:rgba(248,243,230,.08);border:1px solid rgba(241,176,108,.5);box-shadow:0 26px 54px rgba(0,0,0,.3);min-width:0}
+  .hero-photo::before{content:"";position:absolute;inset:10px;border-radius:17px;border:1px solid rgba(248,243,230,.18);pointer-events:none;z-index:2}
+  .hero-photo img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:17px}
+  .hero-photo-tag{position:absolute;top:22px;right:22px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(15,37,30,.82);border:1px solid rgba(241,176,108,.45);color:#F7EFDF;font-size:11.5px;font-weight:600;letter-spacing:.01em;line-height:1.3;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .hero-photo-cap{position:absolute;left:24px;bottom:24px;z-index:3;display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;background:rgba(15,37,30,.84);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(241,176,108,.5);color:#FCF8EE;font-size:13px;font-weight:700;letter-spacing:.01em;line-height:1.3}
+  .hero-photo-cap::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber-l);flex:0 0 7px}
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;padding-top:44px;padding-bottom:96px;gap:34px}
+    .hero-photo{max-width:540px;margin:0 auto;width:100%}
+  }
+  @media (max-width:520px){
+    .hero-photo-tag{top:18px;right:18px;font-size:10.5px;padding:5px 10px}
+    .hero-photo-cap{left:18px;bottom:18px;font-size:12px;padding:7px 12px}
+  }
+
+  /* ==== 퀵바 ==== */
+  .quickwrap{position:relative;z-index:5;margin-top:-62px}
+  .quickbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+  .quick-item{display:flex;align-items:center;gap:13px;padding:22px 20px;position:relative;transition:background .2s;min-width:0}
+  .quick-item + .quick-item{border-left:1px solid var(--line)}
+  .quick-item:hover{background:#FDFAF3}
+  .quick-ico{width:46px;height:46px;flex:0 0 46px;border-radius:13px;background:var(--amber-soft);display:grid;place-items:center;color:var(--pine)}
+  .quick-text{min-width:0}
+  .quick-item strong{display:block;font-size:15.5px;font-weight:800;color:var(--pine-deep);line-height:1.35}
+  .quick-text span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+  .quick-item .arrow{margin-left:auto;color:var(--amber);flex:0 0 auto;transition:transform .2s}
+  .quick-item:hover .arrow{transform:translateX(4px)}
+  @media (max-width:1040px){
+    .quickbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .quick-item:nth-child(3){border-left:0}
+    .quick-item:nth-child(n+3){border-top:1px solid var(--line)}
+  }
+  @media (max-width:600px){
+    .quickbar{grid-template-columns:1fr}
+    .quick-item{border-left:0 !important}
+    .quick-item + .quick-item{border-top:1px solid var(--line)}
+    .quick-item{padding:18px}
+  }
+
+  /* ==== 섹션 공통 ==== */
+  section{scroll-margin-top:88px}
+  .sec{padding:94px 0}
+  .sec-head{margin-bottom:42px;max-width:700px}
+  .eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.18em;color:var(--amber);margin-bottom:12px}
+  .sec-head h2{font-size:clamp(1.7rem,3vw,2.45rem);font-weight:900;letter-spacing:-.03em;line-height:1.34;color:var(--pine-deep)}
+  .sec-head p{margin-top:14px;color:var(--muted);font-size:16px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  @media (max-width:640px){
+    .sec{padding:64px 0}
+    .sec-head{margin-bottom:28px}
+  }
+
+  /* ==== 교회 소개 · 표어 ==== */
+  .about{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:52px;align-items:center}
+  .motto-quote{margin:26px 0 0;padding:26px 28px;border-radius:18px;background:var(--cream);border:1px solid var(--line);border-left:5px solid var(--amber)}
+  .motto-quote p{font-family:'Noto Serif KR',serif;font-weight:700;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.65;color:var(--pine-deep);letter-spacing:-.01em}
+  .motto-quote cite{display:block;margin-top:10px;font-style:normal;font-size:13px;font-weight:700;color:var(--amber);letter-spacing:.04em}
+  .about-copy p{margin-top:18px;font-size:15.5px;line-height:1.85;color:#464A41}
+  .about-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+  .about-stats li{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center;min-width:0}
+  .about-stats strong{display:block;font-size:15px;font-weight:900;color:var(--pine-deep);line-height:1.3}
+  .about-stats span{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;letter-spacing:.02em}
+  .about-photo{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 40px rgba(19,48,38,.08);background:#fff}
+  .about-photo img{width:100%;aspect-ratio:16/11;object-fit:cover}
+  .about-photo .ph-tag{position:absolute;top:16px;left:16px;padding:6px 12px;border-radius:999px;background:rgba(15,37,30,.8);color:#FCF8EE;font-size:11.5px;font-weight:600;letter-spacing:.01em;backdrop-filter:blur(4px)}
+  .about-photo figcaption{padding:14px 20px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;line-height:1.55}
+  @media (max-width:940px){
+    .about-grid{grid-template-columns:1fr;gap:34px}
+    .about-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+
+  /* ==== 말씀 영상 ==== */
+  .media{background:var(--cream)}
+  .media-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+  .media-head .sec-head{margin-bottom:0}
+  .feature-media{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+  .feature-thumb{position:relative;display:block;min-width:0;background:#0F251E;overflow:hidden}
+  .feature-thumb img{width:100%;height:100%;min-height:260px;aspect-ratio:16/9;object-fit:cover;transition:transform .4s}
+  .feature-thumb:hover img{transform:scale(1.03)}
+  .play-btn{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+  .play-btn::after{content:"";width:0;height:0;border-left:18px solid var(--pine-deep);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+  .yt-badge{position:absolute;left:16px;top:16px;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(15,37,30,.82);color:#FCF8EE;font-size:11.5px;font-weight:700;letter-spacing:.02em}
+  .yt-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+  .feature-body{padding:32px 34px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+  .pill{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--amber-soft);color:#9C4E12;font-size:12px;font-weight:800;letter-spacing:.02em}
+  .feature-body h3{font-family:'Noto Serif KR',serif;font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:900;line-height:1.35;color:var(--pine-deep);letter-spacing:-.02em}
+  .verse-line{font-size:14px;font-weight:700;color:var(--amber)}
+  .feature-body .desc{font-size:14.5px;color:var(--muted);line-height:1.78}
+  .feature-meta{font-size:12.5px;color:#7B7A6C;border-top:1px dashed var(--line);padding-top:12px;width:100%;margin-top:4px}
+  .feature-body .btn{margin-top:8px}
+  .past-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:34px 0 16px;flex-wrap:wrap}
+  .past-head h3{font-size:18px;font-weight:800;color:var(--pine-deep)}
+  .past-head a{font-size:13.5px;font-weight:700;color:var(--pine)}
+  .past-head a:hover{color:var(--amber)}
+  .past-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .past-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;min-width:0}
+  .past-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .past-thumb{position:relative;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px;color:#F8F3E6;overflow:hidden}
+  .past-thumb::after{content:"";position:absolute;right:-30px;bottom:-46px;width:170px;height:170px;border-radius:50%;border:1px solid rgba(255,255,255,.25);pointer-events:none}
+  .past-thumb.t-a{background:linear-gradient(135deg,#1F4A3A 0%,#3E7B61 100%)}
+  .past-thumb.t-b{background:linear-gradient(135deg,#7A4A20 0%,#DD7527 100%)}
+  .past-thumb.t-c{background:linear-gradient(135deg,#203E4B 0%,#2F6B54 100%)}
+  .past-thumb .d{font-family:'Noto Serif KR',serif;font-size:34px;font-weight:900;line-height:1;letter-spacing:-.02em}
+  .past-thumb .k{font-size:12px;font-weight:700;letter-spacing:.06em;color:rgba(248,243,230,.82)}
+  .past-thumb .mini-play{position:absolute;right:18px;top:18px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+  .past-thumb .mini-play::after{content:"";width:0;height:0;border-left:11px solid var(--pine-deep);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+  .past-body{padding:16px 20px 18px;display:flex;flex-direction:column;gap:4px}
+  .past-body strong{font-size:15.5px;font-weight:800;color:var(--pine-deep);line-height:1.4}
+  .past-body span{font-size:12.5px;color:var(--muted)}
+  .example-note{font-size:12.5px;color:var(--muted);margin-top:20px;display:flex;align-items:flex-start;gap:6px;line-height:1.65}
+  .example-note svg{flex:0 0 14px;margin-top:3px}
+  @media (max-width:920px){
+    .feature-media{grid-template-columns:1fr}
+    .feature-thumb img{min-height:0}
+    .past-grid{grid-template-columns:1fr;max-width:520px}
+  }
+  @media (max-width:520px){
+    .feature-body{padding:24px 22px}
+    .past-grid{max-width:none}
+  }
+
+  /* ==== 예배 안내 ==== */
+  .worship{background:linear-gradient(168deg,#1C4034 0%,#133026 100%);color:#F5F0E2;position:relative;overflow:hidden}
+  .worship::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-180px;top:-200px;background:radial-gradient(circle,rgba(241,176,108,.2),transparent 68%);pointer-events:none}
+  .worship .eyebrow{color:var(--amber-l)}
+  .worship .sec-head h2{color:#FCF8EE}
+  .worship .sec-head p{color:rgba(245,240,226,.74)}
+  .worship-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:22px;position:relative;z-index:1;align-items:start}
+  .w-left{display:grid;gap:18px;min-width:0}
+  .w-card{background:rgba(255,255,255,.06);border:1px solid rgba(245,240,226,.16);border-radius:18px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:12px;transition:background .2s,border-color .2s;min-width:0}
+  .w-card:hover{background:rgba(255,255,255,.1);border-color:rgba(241,176,108,.5)}
+  .w-card.feature{background:linear-gradient(150deg,#F3B26F,#DD7527);border-color:transparent;color:#23180B}
+  .w-day{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--amber-l)}
+  .w-card.feature .w-day{color:#5A3411}
+  .w-card h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+  .w-time{font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(1.9rem,3vw,2.35rem);line-height:1.1;letter-spacing:-.01em;color:#FCF8EE}
+  .w-card.feature .w-time{color:#23180B}
+  .w-desc{font-size:13.5px;color:rgba(245,240,226,.74);line-height:1.7}
+  .w-card.feature .w-desc{color:#402B12}
+  .w-link{font-size:13.5px;font-weight:700;color:var(--amber-l);overflow-wrap:anywhere}
+  .w-link:hover{color:#fff}
+  .bulletin{background:#FBF5E9;color:var(--ink);border-radius:20px;padding:28px 30px 24px;box-shadow:0 20px 44px rgba(0,0,0,.24);min-width:0}
+  .bulletin-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:2px solid var(--pine-deep)}
+  .bulletin-head span{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--amber)}
+  .bulletin-head strong{font-size:13px;font-weight:700;color:var(--pine-deep)}
+  .bulletin-season{margin-top:14px;font-size:13px;font-weight:700;color:var(--pine);letter-spacing:.02em}
+  .bulletin h3{font-family:'Noto Serif KR',serif;font-size:clamp(1.3rem,2.1vw,1.7rem);font-weight:900;color:var(--pine-deep);letter-spacing:-.02em;line-height:1.4;margin-top:2px}
+  .bulletin-verse{font-size:13px;color:var(--muted);margin-top:4px}
+  .order-list{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;border-top:1px solid var(--line)}
+  .order-list li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px dotted #D9CDB6;font-size:13px;min-width:0}
+  .order-list li span{color:#3D4138;min-width:0}
+  .order-list li em{font-style:normal;color:var(--amber);font-weight:700;white-space:nowrap;font-size:12px}
+  .bulletin-note{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.65}
+  .worship-note{margin-top:22px;font-size:12.5px;color:rgba(245,240,226,.62);position:relative;z-index:1}
+  @media (max-width:940px){
+    .worship-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    .order-list{grid-template-columns:1fr}
+    .bulletin{padding:24px 20px 20px}
+  }
+
+  /* ==== 선교 후원 ==== */
+  .mission{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .mission-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .mission-card{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--cream);padding:24px 24px 22px;display:flex;flex-direction:column;gap:6px;overflow:hidden;min-width:0;transition:transform .22s,box-shadow .22s}
+  .mission-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .mission-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--amber),var(--amber-l))}
+  .m-region{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--amber)}
+  .m-region svg{flex:0 0 15px;color:var(--pine)}
+  .mission-card strong{font-family:'Noto Serif KR',serif;font-size:21px;font-weight:900;color:var(--pine-deep);letter-spacing:-.01em;line-height:1.35}
+  .mission-card span.m-role{font-size:13px;color:var(--muted)}
+  .mission-note{font-size:12.5px;color:var(--muted);margin-top:18px}
+  @media (max-width:860px){.mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:520px){.mission-grid{grid-template-columns:1fr}}
+
+  /* ==== 오시는 길 ==== */
+  .way{background:var(--cream)}
+  .way-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:30px;align-items:start}
+  .way-info{background:#fff;border:1px solid var(--line);border-radius:22px;padding:36px 34px;display:flex;flex-direction:column;gap:20px;box-shadow:0 10px 30px rgba(19,48,38,.05);min-width:0}
+  .way-info h3{font-size:21px;font-weight:900;color:var(--pine-deep);display:flex;align-items:center;gap:10px}
+  .way-row{display:flex;gap:14px;min-width:0}
+  .way-row .ico{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--amber-soft);color:var(--pine);display:grid;place-items:center}
+  .way-row strong{display:block;font-size:12.5px;letter-spacing:.1em;color:var(--amber);margin-bottom:2px}
+  .way-row p{font-size:15px;line-height:1.7;color:#3F4239;overflow-wrap:anywhere}
+  .way-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}
+  .way-meta{font-size:12.5px;color:var(--muted);line-height:1.7;border-top:1px dashed var(--line);padding-top:16px}
+  .way-map{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(19,48,38,.05);min-width:0}
+  .way-map img{display:block;width:100%;height:auto}
+  .way-map-cap{padding:13px 20px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;line-height:1.55}
+  .way-map-cap svg{flex:0 0 15px}
+  @media (max-width:920px){.way-grid{grid-template-columns:1fr}}
+  @media (max-width:480px){.way-info{padding:26px 20px}}
+
+  /* ==== 푸터 ==== */
+  .site-footer{background:var(--pine-ink);color:#CFC9B8;padding:54px 0 30px}
+  .foot-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .foot-brand{display:flex;gap:14px;align-items:flex-start;max-width:480px}
+  .foot-brand .brand-mark{background:#FBF5E9;border-color:rgba(241,176,108,.5)}
+  .foot-brand strong{display:block;font-family:'Noto Serif KR',serif;font-size:20px;font-weight:900;color:#FBF5E9;letter-spacing:.01em}
+  .foot-brand p{font-size:13px;color:#A9A392;line-height:1.75;margin-top:6px;overflow-wrap:anywhere}
+  .foot-links{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;align-items:center;align-content:flex-start}
+  .foot-links a{color:#DCD5C4}
+  .foot-links a:hover{color:var(--amber-l)}
+  .foot-bot{padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#8C8675;line-height:1.7}
+  .foot-bot .disc{max-width:760px}
+  .foot-bot a{color:var(--amber-l)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- 시안 비교 바 -->
+<nav class="compare" aria-label="시안 비교">
+  <div class="compare-in">
+    <span class="compare-label">제자삼는교회 홈페이지 시안</span>
+    <div class="compare-links">
+      <a href="disciples-v1.html" class="on" aria-current="page">시안 1 · 선교·예배</a>
+      <a href="disciples-v2.html">시안 2 · 말씀·아카이브</a>
+      <a href="disciples-v3.html">시안 3 · 비자림·공동체</a>
+    </div>
+  </div>
+</nav>
+
+<!-- 헤더 -->
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="제자삼는교회 처음으로">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="assets/disciples-emblem.png" alt="" width="310" height="471">
+      </span>
+      <span class="brand-name">
+        <strong>제자삼는교회</strong>
+        <span>대한예수교장로회 · 제주 비자림</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="#about">교회 소개</a>
+      <a href="#media">말씀 영상</a>
+      <a href="#worship">예배 안내</a>
+      <a href="#mission">선교 후원</a>
+      <a href="#way">오시는 길</a>
+    </nav>
+    <a class="header-cta" href="https://www.youtube.com/@%EC%A0%9C%EC%9E%90%EC%82%BC%EB%8A%94%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener noreferrer">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" stroke="currentColor" stroke-width="1.9"/><path d="M10 9.2v5.6l4.8-2.8L10 9.2Z" fill="currentColor"/></svg>
+      유튜브 채널
+    </a>
+  </div>
+</header>
+
+<main id="main">
+<!-- 히어로 -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="kicker">대한예수교장로회 · 제주 구좌읍 비자림</span>
+      <h1 id="hero-title">비자림 숲길 곁,<br><em>용서와 사랑</em>을<br>배우는 공동체</h1>
+      <p class="hero-lead">2021년 11월 21일, 제주 구좌읍 비자림로에 세워진 제자삼는교회입니다. 매주 주일 오전 11시, 말씀과 기도로 하나님을 만나고 서로를 용서하며 이웃을 섬깁니다.</p>
+      <div class="hero-actions">
+        <a class="btn btn-amber" href="#worship">주일예배 안내
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#media">최신 말씀 보기</a>
+      </div>
+      <ul class="hero-facts">
+        <li>창립 2021. 11. 21</li>
+        <li>주일예배 오전 11:00</li>
+        <li>담임 최해룡 목사</li>
+      </ul>
+    </div>
+    <figure class="hero-photo">
+      <img src="assets/disciples-church-placeholder.jpg" alt="제자삼는교회 예배당 이미지 자리 — 숲속의 작은 교회를 표현한 대표 이미지 (실제 교회 사진으로 교체 예정)" width="1344" height="756" fetchpriority="high" decoding="async">
+      <span class="hero-photo-tag">이미지 시안 · 실제 교회 사진으로 교체 예정</span>
+      <figcaption class="hero-photo-cap">제주 구좌읍 · 비자림로 2239</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 퀵바 -->
+<div class="wrap quickwrap">
+  <div class="quickbar">
+    <a class="quick-item" href="#worship">
+      <span class="quick-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span class="quick-text"><strong>주일예배</strong><span>매주 주일 오전 11:00</span></span>
+      <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="quick-item" href="#media">
+      <span class="quick-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="18" height="13" rx="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.3v5.4l4.6-2.7L10 9.3Z" fill="currentColor"/></svg></span>
+      <span class="quick-text"><strong>최신 말씀</strong><span>“너희는 돌아보라” · 히 12:14-17</span></span>
+      <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="quick-item" href="#mission">
+      <span class="quick-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3.2 3.4 3.2 14.6 0 18M12 3c-3.2 3.4-3.2 14.6 0 18" stroke="currentColor" stroke-width="1.6"/></svg></span>
+      <span class="quick-text"><strong>선교 후원</strong><span>필리핀 · 남아공 · 네팔 등 6곳</span></span>
+      <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="quick-item" href="#way">
+      <span class="quick-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg></span>
+      <span class="quick-text"><strong>오시는 길</strong><span>구좌읍 비자림로 2239</span></span>
+      <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </div>
+</div>
+
+<!-- 교회 소개 · 표어 -->
+<section class="sec about" id="about" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <div class="sec-head" style="margin-bottom:0">
+        <span class="eyebrow">WELCOME · 교회 소개</span>
+        <h2 id="about-title">용서, 사랑의 시작입니다</h2>
+      </div>
+      <blockquote class="motto-quote">
+        <p>“서로 친절하게 하며 불쌍히 여기며 서로 용서하기를 하나님이 그리스도 안에서 너희를 용서하심과 같이 하라”</p>
+        <cite>— 에베소서 4:32 · 제자삼는교회 표어</cite>
+      </blockquote>
+      <p>제자삼는교회는 2021년 11월 21일, 제주 구좌읍 비자림로에 세워진 대한예수교장로회 공동체입니다. 비자림 숲길이 이어지는 조용한 길 곁에서, 말씀을 듣고 함께 기도하며 서로를 용서하는 법을 배워 갑니다.</p>
+      <p>처음 오신 분도 편안히 머무실 수 있도록 자리를 준비했습니다. 주일 오전 11시, 문을 열고 기다리겠습니다.</p>
+      <ul class="about-stats" aria-label="교회 한눈에">
+        <li><strong>2021. 11. 21</strong><span>창립일</span></li>
+        <li><strong>최해룡 목사</strong><span>담임목사</span></li>
+        <li><strong>주일 오전 11:00</strong><span>주일예배</span></li>
+        <li><strong>6곳</strong><span>선교 후원</span></li>
+      </ul>
+    </div>
+    <figure class="about-photo">
+      <img src="assets/disciples-sanctuary-placeholder.jpg" alt="작은 예배당 안의 모습을 표현한 대표 이미지 (실제 예배당 사진으로 교체 예정)" width="1344" height="756" loading="lazy" decoding="async">
+      <span class="ph-tag">대표 이미지 · 실제 사진으로 교체 예정</span>
+      <figcaption>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 8v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        예배당 안의 분위기를 전하기 위한 대표 이미지입니다. 실제 예배당 사진이 준비되면 이 자리에 교체됩니다.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 말씀 영상 -->
+<section class="sec media" id="media" aria-labelledby="media-title">
+  <div class="wrap">
+    <div class="media-head">
+      <div class="sec-head">
+        <span class="eyebrow">MEDIA · 말씀 영상</span>
+        <h2 id="media-title">최근 말씀 영상</h2>
+        <p>제자삼는교회 공식 유튜브 채널에 주일예배 영상이 올라옵니다. 지난 주일의 말씀을 다시 듣고 함께 묵상해 보세요.</p>
+      </div>
+      <a class="btn btn-line" href="https://www.youtube.com/@%EC%A0%9C%EC%9E%90%EC%82%BC%EB%8A%94%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener noreferrer">유튜브 채널 전체 보기 ↗</a>
+    </div>
+
+    <article class="feature-media">
+      <a class="feature-thumb" href="https://www.youtube.com/watch?v=LBnw2SarmuA" target="_blank" rel="noopener noreferrer" aria-label="2026년 12월 13일 주일예배 영상 보기 (유튜브)">
+        <img src="assets/disciples-sermon-2026-12-13.jpg" alt="제자삼는교회 2026.12.13. 주일예배 유튜브 영상 썸네일 — 제자 삼는 교회 주일 예배, 주일 오전 11:00" width="1280" height="720" loading="lazy" decoding="async">
+        <span class="yt-badge">YouTube · 공식 채널</span>
+        <span class="play-btn" aria-hidden="true"></span>
+      </a>
+      <div class="feature-body">
+        <span class="pill">최신 주일예배 · 2026. 12. 13</span>
+        <h3>“너희는 돌아보라”</h3>
+        <p class="verse-line">히브리서 12:14-17 · 최해룡 목사</p>
+        <p class="desc">대림절 세 번째 주일, 함께 나눈 말씀입니다. 유튜브에는 ‘2026.12.13. 주일예배’라는 제목으로 올라와 있습니다.</p>
+        <p class="feature-meta">이날의 찬송 — 112 · 331 · 320 · 봉헌 575 · 파송 383장</p>
+        <a class="btn btn-pine" href="https://www.youtube.com/watch?v=LBnw2SarmuA" target="_blank" rel="noopener noreferrer">주일예배 영상 보기 ↗</a>
+      </div>
+    </article>
+
+    <div class="past-head">
+      <h3>지난 주일예배 다시 보기</h3>
+      <a href="https://www.youtube.com/@%EC%A0%9C%EC%9E%90%EC%82%BC%EB%8A%94%EA%B5%90%ED%9A%8C/videos" target="_blank" rel="noopener noreferrer">더 많은 영상 보기 ↗</a>
+    </div>
+    <div class="past-grid">
+      <a class="past-card" href="https://www.youtube.com/watch?v=0FS3CMFKZEQ" target="_blank" rel="noopener noreferrer">
+        <div class="past-thumb t-a" aria-hidden="true">
+          <span class="k">주일예배</span>
+          <span class="d">12.06</span>
+          <span class="mini-play"></span>
+        </div>
+        <div class="past-body">
+          <strong>2026. 12. 06. 주일예배</strong>
+          <span>유튜브에서 영상 보기 ↗</span>
+        </div>
+      </a>
+      <a class="past-card" href="https://www.youtube.com/watch?v=qsgakf9lkQo" target="_blank" rel="noopener noreferrer">
+        <div class="past-thumb t-b" aria-hidden="true">
+          <span class="k">주일예배</span>
+          <span class="d">11.29</span>
+          <span class="mini-play"></span>
+        </div>
+        <div class="past-body">
+          <strong>2026. 11. 29. 주일예배</strong>
+          <span>유튜브에서 영상 보기 ↗</span>
+        </div>
+      </a>
+      <a class="past-card" href="https://www.youtube.com/watch?v=eYSa2IqmsAg" target="_blank" rel="noopener noreferrer">
+        <div class="past-thumb t-c" aria-hidden="true">
+          <span class="k">주일예배</span>
+          <span class="d">11.22</span>
+          <span class="mini-play"></span>
+        </div>
+        <div class="past-body">
+          <strong>2026. 11. 22. 주일예배</strong>
+          <span>유튜브에서 영상 보기 ↗</span>
+        </div>
+      </a>
+    </div>
+    <p class="example-note">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 8v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      설교 제목과 성경 본문은 2026.12.13 주보(제6권 50호) 기준이며, 영상 제목·링크는 제자삼는교회 공식 유튜브 채널에서 확인한 내용입니다.
+    </p>
+  </div>
+</section>
+
+<!-- 예배 안내 -->
+<section class="sec worship" id="worship" aria-labelledby="worship-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">WORSHIP · 예배 안내</span>
+      <h2 id="worship-title">함께 드리는 주일예배</h2>
+      <p>매주 주일 오전 11시, 제자삼는교회에서 함께 예배합니다. 처음 오시는 분도 편안히 앉아 계실 수 있습니다.</p>
+    </div>
+    <div class="worship-grid">
+      <div class="w-left">
+        <article class="w-card feature">
+          <span class="w-day">주일 · SUNDAY</span>
+          <h3>주일예배</h3>
+          <div class="w-time">오전 11:00</div>
+          <p class="w-desc">말씀과 찬송으로 함께 드리는 예배입니다. 인도는 최해룡 목사가 합니다.</p>
+        </article>
+        <article class="w-card">
+          <span class="w-day">온라인 · YOUTUBE</span>
+          <h3>주일예배 다시 보기</h3>
+          <p class="w-desc">예배가 어려우신 분은 공식 유튜브 채널에 올라오는 주일예배 영상으로 함께하실 수 있습니다.</p>
+          <a class="w-link" href="https://www.youtube.com/@%EC%A0%9C%EC%9E%90%EC%82%BC%EB%8A%94%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener noreferrer">비자림 제자삼는교회 유튜브 채널 ↗</a>
+        </article>
+      </div>
+      <article class="bulletin" aria-labelledby="bulletin-title">
+        <header class="bulletin-head">
+          <span>이번 주 주보</span>
+          <strong>2026. 12. 13. · 제6권 50호</strong>
+        </header>
+        <p class="bulletin-season">대림절 세 번째 주일</p>
+        <h3 id="bulletin-title">설교 · “너희는 돌아보라”</h3>
+        <p class="bulletin-verse">히브리서 12:14-17 (신. 368쪽) · 최해룡 목사</p>
+        <ol class="order-list">
+          <li><span>예배로 부름 · 송영</span><em>인도자 · 반주자</em></li>
+          <li><span>찬송 112장</span><em>다 같이</em></li>
+          <li><span>교독문 117번 (구주강림 3)</span><em>다 같이</em></li>
+          <li><span>찬송 331장</span><em>다 같이</em></li>
+          <li><span>기도</span><em>양기진 장로</em></li>
+          <li><span>성경봉독 · 히브리서 12:14-17</span><em>인도자</em></li>
+          <li><span>설교 · 너희는 돌아보라</span><em>최해룡 목사</em></li>
+          <li><span>찬송 320장 · 봉헌 575장</span><em>다 같이</em></li>
+          <li><span>교회소식 · 파송찬송 383장</span><em>다 같이</em></li>
+          <li><span>축도</span><em>최해룡 목사</em></li>
+        </ol>
+        <p class="bulletin-note">※ 표가 있는 순서는 자리에서 일어나 주시기 바랍니다. 어르신과 몸이 불편하신 분들은 앉으셔서 예배드려도 됩니다.</p>
+      </article>
+    </div>
+    <p class="worship-note">※ 예배 시간은 교회 사정에 따라 변경될 수 있습니다. 주소: 제주특별자치도 제주시 구좌읍 비자림로 2239</p>
+  </div>
+</section>
+
+<!-- 선교 후원 -->
+<section class="sec mission" id="mission" aria-labelledby="mission-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">MISSION · 선교 후원</span>
+      <h2 id="mission-title">땅 끝까지 이어지는 사랑</h2>
+      <p>제자삼는교회는 여섯 곳의 선교사와 교회를 함께 후원하며 기도하고 있습니다.</p>
+    </div>
+    <ul class="mission-grid">
+      <li class="mission-card">
+        <span class="m-region"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3.2 3.4 3.2 14.6 0 18M12 3c-3.2 3.4-3.2 14.6 0 18" stroke="currentColor" stroke-width="1.5"/></svg>필리핀</span>
+        <strong>설용호</strong>
+        <span class="m-role">선교사</span>
+      </li>
+      <li class="mission-card">
+        <span class="m-region"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3.2 3.4 3.2 14.6 0 18M12 3c-3.2 3.4-3.2 14.6 0 18" stroke="currentColor" stroke-width="1.5"/></svg>남아공</span>
+        <strong>김주림</strong>
+        <span class="m-role">선교사</span>
+      </li>
+      <li class="mission-card">
+        <span class="m-region"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3.2 3.4 3.2 14.6 0 18M12 3c-3.2 3.4-3.2 14.6 0 18" stroke="currentColor" stroke-width="1.5"/></svg>네팔</span>
+        <strong>임인욱</strong>
+        <span class="m-role">선교사</span>
+      </li>
+      <li class="mission-card">
+        <span class="m-region"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3.2 3.4 3.2 14.6 0 18M12 3c-3.2 3.4-3.2 14.6 0 18" stroke="currentColor" stroke-width="1.5"/></svg>동북아</span>
+        <strong>신야성</strong>
+        <span class="m-role">선교사</span>
+      </li>
+      <li class="mission-card">
+        <span class="m-region"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3.2 3.4 3.2 14.6 0 18M12 3c-3.2 3.4-3.2 14.6 0 18" stroke="currentColor" stroke-width="1.5"/></svg>러시아</span>
+        <strong>김경일</strong>
+        <span class="m-role">선교사</span>
+      </li>
+      <li class="mission-card">
+        <span class="m-region"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3.2 3.4 3.2 14.6 0 18M12 3c-3.2 3.4-3.2 14.6 0 18" stroke="currentColor" stroke-width="1.5"/></svg>덕가교회</span>
+        <strong>전금표</strong>
+        <span class="m-role">선교사</span>
+      </li>
+    </ul>
+    <p class="mission-note">※ 선교사 후원 명단은 2026.12.13 주보 기준입니다.</p>
+  </div>
+</section>
+
+<!-- 오시는 길 -->
+<section class="sec way" id="way" aria-labelledby="way-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">LOCATION · 오시는 길</span>
+      <h2 id="way-title">제주 구좌읍, 비자림로 2239</h2>
+      <p>비자림 숲길이 이어지는 도로변에 자리하고 있습니다. 주일에는 편안한 마음으로 오세요.</p>
+    </div>
+    <div class="way-grid">
+      <div class="way-info">
+        <h3>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="#DD7527" stroke-width="1.9"/><circle cx="12" cy="10" r="2.4" stroke="#DD7527" stroke-width="1.9"/></svg>
+          교회 주소
+        </h3>
+        <div class="way-row">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <div><strong>ADDRESS</strong><p>제주특별자치도 제주시 구좌읍 비자림로 2239<br>대한예수교장로회 제자삼는교회</p></div>
+        </div>
+        <div class="way-row">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <div><strong>WORSHIP</strong><p>주일예배 매주 주일 오전 11:00<br>담임목사 최해룡</p></div>
+        </div>
+        <div class="way-row">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M4.5 8.5h15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <div><strong>CHURCH</strong><p>대한예수교장로회 제자삼는교회<br>창립 2021년 11월 21일 · 표어 “용서, 사랑의 시작입니다”</p></div>
+        </div>
+        <div class="way-actions">
+          <a class="btn btn-pine" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EA%B5%AC%EC%A2%8C%EC%9D%8D%20%EB%B9%84%EC%9E%90%EB%A6%BC%EB%A1%9C%202239" target="_blank" rel="noopener noreferrer">네이버 지도로 길찾기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-line" href="https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%20%EA%B5%AC%EC%A2%8C%EC%9D%8D%20%EB%B9%84%EC%9E%90%EB%A6%BC%EB%A1%9C%202239" target="_blank" rel="noopener noreferrer">카카오맵으로 보기</a>
+        </div>
+        <p class="way-meta">좌표 33.49519, 126.80827 · 주소 검색 시 ‘제자삼는교회’ 또는 ‘구좌읍 비자림로 2239’로 찾으실 수 있습니다.<br>지도 앱에서 출발지에 따라 가장 정확한 경로를 안내받으실 수 있습니다.</p>
+      </div>
+      <figure class="way-map">
+        <img src="assets/disciples-map.jpg" alt="제자삼는교회 위치 약도 — 제주시 구좌읍 비자림로 2239, 비자림로 도로변" width="900" height="560" loading="lazy" decoding="async">
+        <figcaption class="way-map-cap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 8v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          지도 데이터 © OpenStreetMap contributors · 위치 이해를 돕기 위한 약도이며, 정확한 경로는 지도 앱에서 확인해 주세요.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 푸터 -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/disciples-emblem.png" alt="" width="310" height="471" loading="lazy">
+        </span>
+        <div>
+          <strong>제자삼는교회</strong>
+          <p>대한예수교장로회 제자삼는교회 · Disciples Making Church<br>제주특별자치도 제주시 구좌읍 비자림로 2239<br>담임목사 최해룡 · 창립 2021년 11월 21일 · 주일예배 매주 주일 오전 11:00</p>
+        </div>
+      </div>
+      <nav class="foot-links" aria-label="푸터 메뉴">
+        <a href="#about">교회 소개</a>
+        <a href="#media">말씀 영상</a>
+        <a href="#worship">예배 안내</a>
+        <a href="#mission">선교 후원</a>
+        <a href="#way">오시는 길</a>
+        <a href="https://www.youtube.com/@%EC%A0%9C%EC%9E%90%EC%82%BC%EB%8A%94%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener noreferrer">유튜브 채널 ↗</a>
+        <a href="#top">맨 위로</a>
+      </nav>
+    </div>
+    <div class="foot-bot">
+      <span>© 제자삼는교회. All rights reserved.</span>
+      <span class="disc">본 페이지는 교회 홈페이지 리뉴얼 디자인 시안(시안 1 · 따뜻한 선교·예배 중심형)입니다. 사진은 향후 실제 교회 사진으로 교체될 대표 이미지이며, 주보·설교는 2026.12.13 주보와 공식 유튜브 채널을 기준으로 했습니다. · <a href="disciples-v2.html">시안 2</a> · <a href="disciples-v3.html">시안 3</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
