@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>제자삼는교회 | 용서, 사랑의 시작입니다 — 말씀과 주보의 기록</title>
-<meta name="description" content="대한예수교장로회 제자삼는교회 홈페이지 리뉴얼 시안 2 — 단정·경건한 말씀·아카이브 중심형. 제주시 구좌읍 비자림로 2239, 주일예배 매주 주일 오전 11:00.">
+<meta name="description" content="대한예수교장로회(통합) 제자삼는교회 홈페이지 리뉴얼 시안 2 — 단정·경건한 말씀·아카이브 중심형. 제주시 구좌읍 비자림로 2239, 주일예배 매주 주일 오전 11:00.">
 <link rel="icon" type="image/png" href="assets/disciples-emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -246,6 +246,67 @@
   .foot-bot{padding-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:#7C8893;line-height:1.7}
   .foot-bot .disc{max-width:760px}
   .foot-bot a{color:var(--gold-l)}
+
+  /* ==== 교단 소속 표기 · PCK ==== */
+  .util-in .denom{display:inline-flex;align-items:center;gap:5px}
+  .util-in .denom img{height:14px;width:auto;flex:0 0 auto}
+  .util-in .denom a{color:var(--gold-l);font-weight:700}
+  .util-in .denom a:hover{color:#fff}
+  .about-dl dd a{color:var(--gold);font-weight:700}
+  .about-dl dd a:hover{color:var(--navy)}
+  .way-link{color:var(--gold);font-weight:700}
+  .way-link:hover{color:var(--navy)}
+  .foot-brand .foot-denom{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12px;line-height:1.6;color:#95A0AA}
+  .foot-brand .foot-denom img{height:20px;width:auto;background:var(--ivory);border-radius:3px;padding:2px 3px;flex:0 0 auto}
+  .foot-brand .foot-denom a{color:var(--gold-l);font-weight:700}
+  .foot-brand .foot-denom a:hover{color:#fff}
+
+  /* ==== 소속 교단 (PCK) ==== */
+  .pck-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:44px;align-items:center}
+  .pck-plate{margin:0;border:1px solid var(--line);background:var(--ivory);padding:30px 24px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;min-width:0}
+  .pck-plate .pck-symbol{height:160px;width:auto;max-width:100%;object-fit:contain}
+  .pck-plate .pck-lockup{width:min(100%,250px);height:auto}
+  .pck-plate figcaption{font-size:11.5px;color:var(--muted);line-height:1.65}
+  .pck-copy h2{margin-top:10px;font-family:'Noto Serif KR',serif;font-size:clamp(1.55rem,2.8vw,2.2rem);font-weight:900;letter-spacing:-.02em;line-height:1.36;color:var(--navy)}
+  .pck-lead{margin-top:14px;font-size:15px;line-height:1.85;color:#414A50}
+  .pck-mean{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:18px;background:var(--line);border:1px solid var(--line)}
+  .pck-mean li{background:var(--ivory);padding:12px 16px;font-size:13px;line-height:1.65;color:#414A50;min-width:0}
+  .pck-mean strong{display:block;color:var(--navy);font-weight:700;font-family:'Noto Serif KR',serif;font-size:14.5px}
+  .pck-colors{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:11.5px;line-height:1.5;color:var(--muted)}
+  .pck-colors li{display:flex;align-items:center;gap:6px;min-width:0}
+  .pck-colors i{width:16px;height:16px;border:1px solid rgba(0,0,0,.12);flex:0 0 16px}
+  .pck-colors strong{color:var(--ink);font-weight:700}
+  .pck-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .pck-note{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.65}
+  @media (max-width:900px){
+    .pck-grid{grid-template-columns:1fr;gap:26px}
+    .pck-plate{flex-direction:row;flex-wrap:wrap;justify-content:center;padding:22px 16px}
+    .pck-plate .pck-symbol{height:110px}
+    .pck-plate .pck-lockup{width:200px}
+    .pck-plate figcaption{flex-basis:100%}
+  }
+  @media (max-width:520px){.pck-mean{grid-template-columns:1fr}}
+
+  /* ==== 여행 중 주일예배 안내 ==== */
+  .travel-card{border:1px solid var(--line);background:linear-gradient(160deg,#FBF6E8 0%,#F4ECDA 100%);padding:38px 40px;position:relative}
+  .travel-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
+  .travel-kicker{font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:700}
+  .travel-card h2{margin-top:10px;font-family:'Noto Serif KR',serif;font-size:clamp(1.55rem,2.8vw,2.2rem);font-weight:900;letter-spacing:-.02em;line-height:1.36;color:var(--navy)}
+  .travel-lead{margin-top:12px;font-size:15px;line-height:1.85;color:#414A50;max-width:780px}
+  .travel-facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:13px;font-weight:700;color:var(--navy)}
+  .travel-facts li{display:flex;align-items:center;gap:8px}
+  .travel-facts li::before{content:"";width:5px;height:5px;background:var(--gold);border-radius:50%;flex:0 0 5px}
+  .travel-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+  .travel-route{background:var(--ivory);border:1px solid var(--line);padding:22px 24px;min-width:0}
+  .travel-route .rt-no{font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--gold)}
+  .travel-route h3{margin-top:6px;font-family:'Noto Serif KR',serif;font-size:18px;font-weight:700;color:var(--navy);line-height:1.4}
+  .travel-route ol{margin-top:12px;display:grid;gap:8px}
+  .travel-route ol li{display:flex;gap:10px;font-size:13.5px;line-height:1.65;color:#414A50}
+  .travel-route ol li b{background:var(--gold-soft);color:var(--gold);font-weight:700;padding:1px 7px;height:max-content;white-space:nowrap;font-size:11.5px}
+  .travel-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .travel-note{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.7}
+  @media (max-width:760px){.travel-card{padding:26px 20px}.travel-routes{grid-template-columns:1fr}}
+
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -267,7 +328,7 @@
 <!-- 상단 유틸리티 바 -->
 <div class="utilbar">
   <div class="wrap util-in">
-    <span>대한예수교장로회 · 제주 비자림</span>
+    <span class="denom"><img src="assets/disciples-pck-symbol.png" alt="" width="520" height="799"><a href="https://new.pck.or.kr/" target="_blank" rel="noopener noreferrer">대한예수교장로회(통합)</a> · 제주 비자림</span>
     <span>주일예배 매주 주일 오전 11:00</span>
     <span>창립 2021. 11. 21</span>
   </div>
@@ -277,13 +338,15 @@
 <header class="masthead">
   <div class="wrap mast-center">
     <a class="mast-logo" href="#top" aria-label="제자삼는교회 처음으로">
-      <img src="assets/disciples-logo-full.png" alt="대한예수교장로회 제자삼는교회 제주 비자림 공식 로고" width="1096" height="878">
+      <img src="assets/disciples-logo-full.png" alt="대한예수교장로회(통합) 제자삼는교회 제주 비자림 공식 로고" width="1096" height="878">
     </a>
     <p class="mast-sub">DISCIPLES MAKING CHURCH <span>·</span> 용서, 사랑의 시작입니다 <span>·</span> 에베소서 4:32</p>
   </div>
   <nav class="mainnav" aria-label="주 메뉴">
     <div class="wrap mainnav-in">
       <a href="#about">교회 소개</a>
+      <a href="#travel">여행 중 예배</a>
+      <a href="#denomination">소속 교단</a>
       <a href="#bulletin">이번 주 주보</a>
       <a href="#archive">말씀 아카이브</a>
       <a href="#mission">선교 후원</a>
@@ -302,7 +365,7 @@
     <h1 id="banner-title">용서, <span>사랑의 시작</span>입니다</h1>
     <p class="b-verse">“서로 친절하게 하며 불쌍히 여기며 서로 용서하기를 하나님이 그리스도 안에서 너희를 용서하심과 같이 하라” — 에베소서 4:32</p>
     <ul class="b-facts">
-      <li>대한예수교장로회 제자삼는교회</li>
+      <li>대한예수교장로회(통합) 제자삼는교회</li>
       <li>제주시 구좌읍 비자림로 2239</li>
       <li>담임목사 최해룡</li>
     </ul>
@@ -421,25 +484,102 @@
 <section class="sec" id="about" aria-labelledby="about-title">
   <div class="wrap about-grid">
     <figure class="about-photo">
-      <img src="assets/disciples-church-placeholder.jpg" alt="제자삼는교회 예배당 이미지 자리 — 숲속의 작은 교회를 표현한 대표 이미지 (실제 교회 사진으로 교체 예정)" width="1344" height="756" loading="lazy" decoding="async">
-      <span class="ph-tag">대표 이미지 · 실제 교회 사진으로 교체 예정</span>
-      <figcaption>숲길 곁의 작은 예배당을 표현한 대표 이미지입니다. 실제 예배당 사진이 준비되면 이 자리에 교체됩니다.</figcaption>
+      <img src="assets/disciples-church-exterior.jpg" alt="제자삼는교회 예배당 건물 외관 — 제주시 구좌읍 비자림로 2239 (공식 유튜브 채널 영상 갈무리)" width="980" height="520" loading="lazy" decoding="async">
+      <span class="ph-tag">실제 교회 외관 · 공식 유튜브 영상 갈무리</span>
+      <figcaption>제자삼는교회 예배당 건물 외관입니다. 2023년 3월 26일 입당감사예배 공식 유튜브 영상에서 갈무리했습니다.</figcaption>
     </figure>
     <div class="about-copy">
       <div class="sec-head">
         <div class="sec-no">03 · ABOUT</div>
         <h2 id="about-title">비자림 곁의 작은 예배 공동체</h2>
       </div>
-      <p>제자삼는교회는 2021년 11월 21일 제주시 구좌읍 비자림로에 세워진 대한예수교장로회 공동체입니다. 비자림 숲길이 이어지는 조용한 길 곁에서 말씀을 듣고, 함께 기도하며, 서로를 용서하는 법을 배워 갑니다.</p>
+      <p>제자삼는교회는 2021년 11월 21일 제주시 구좌읍 비자림로에 세워진 대한예수교장로회(통합) 공동체입니다. 비자림 숲길이 이어지는 조용한 길 곁에서 말씀을 듣고, 함께 기도하며, 서로를 용서하는 법을 배워 갑니다.</p>
       <p>표어는 ‘용서, 사랑의 시작입니다’입니다. 매주 주일 오전 11시에 드리는 예배에서 어르신과 몸이 불편하신 분도 편안히 앉아 계실 수 있도록 자리를 준비하고 있습니다.</p>
       <dl class="about-dl">
-        <div><dt>교회명</dt><dd>대한예수교장로회 제자삼는교회</dd></div>
+        <div><dt>교회명</dt><dd>대한예수교장로회(통합) 제자삼는교회</dd></div>
         <div><dt>창립일</dt><dd>2021년 11월 21일</dd></div>
         <div><dt>담임목사</dt><dd>최해룡 목사</dd></div>
         <div><dt>표어</dt><dd>용서, 사랑의 시작입니다 (엡 4:32)</dd></div>
         <div><dt>주소</dt><dd>제주특별자치도 제주시 구좌읍 비자림로 2239</dd></div>
         <div><dt>주일예배</dt><dd>매주 주일 오전 11:00</dd></div>
+        <div><dt>소속 교단</dt><dd><a href="https://new.pck.or.kr/" target="_blank" rel="noopener noreferrer">대한예수교장로회(통합) 총회 ↗</a></dd></div>
+        <div><dt>총회 C.I.</dt><dd><a href="https://new.pck.or.kr/bbs/board.php?bo_table=SM01_01&wr_id=2" target="_blank" rel="noopener noreferrer">총회 로고 및 C.I. 안내 ↗</a></dd></div>
       </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 여행 중 주일예배 안내 -->
+<section class="sec alt" id="travel" aria-labelledby="travel-title">
+  <div class="wrap">
+    <div class="travel-card">
+      <span class="travel-kicker">04 · VISITORS · 여행 중 예배</span>
+      <h2 id="travel-title">제주·비자림 여행 중 주일예배 안내</h2>
+      <p class="travel-lead">비자림·세화·월정리·성산 일대를 여행 중인 성도님과 방문객을 환영합니다. 여행 복장 그대로, 특별한 준비 없이 부담 없이 주일 오전 11시 예배에 함께하세요. 비자림 숲길 바로 곁, 비자림로 2239에 문을 열고 기다립니다.</p>
+      <ul class="travel-facts">
+        <li>주일예배 매주 주일 오전 11:00</li>
+        <li>제주시 구좌읍 비자림로 2239 · 비자림 바로 옆</li>
+        <li>여행 복장 그대로 환영</li>
+      </ul>
+      <div class="travel-routes">
+        <article class="travel-route">
+          <span class="rt-no">ROUTE A · 산책 먼저</span>
+          <h3>비자림 산책 후, 11시 예배</h3>
+          <ol>
+            <li><b>오전</b><span>비자림 숲길을 천천히 산책합니다.</span></li>
+            <li><b>11:00</b><span>비자림로 2239 제자삼는교회에서 주일예배에 함께합니다.</span></li>
+            <li><b>예배 후</b><span>세화·월정리 방향으로 점심과 카페를 이어 갑니다.</span></li>
+          </ol>
+        </article>
+        <article class="travel-route">
+          <span class="rt-no">ROUTE B · 예배 먼저</span>
+          <h3>11시 예배 후, 비자림 산책</h3>
+          <ol>
+            <li><b>11:00</b><span>주일예배에 함께합니다.</span></li>
+            <li><b>예배 후</b><span>비자림 숲길로 이어서 천천히 걷습니다.</span></li>
+            <li><b>오후</b><span>월정리 해변·세화 카페로 이어지는 제주 동쪽 여행을 즐깁니다.</span></li>
+          </ol>
+        </article>
+      </div>
+      <div class="travel-actions">
+        <a class="btn btn-navy" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EA%B5%AC%EC%A2%8C%EC%9D%8D%20%EB%B9%84%EC%9E%90%EB%A6%BC%EB%A1%9C%202239" target="_blank" rel="noopener noreferrer">네이버 지도로 길찾기 ↗</a>
+        <a class="btn btn-line" href="https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%20%EA%B5%AC%EC%A2%8C%EC%9D%8D%20%EB%B9%84%EC%9E%90%EB%A6%BC%EB%A1%9C%202239" target="_blank" rel="noopener noreferrer">카카오맵으로 길찾기 ↗</a>
+        <a class="btn btn-line" href="#bulletin">이번 주 주보 보기</a>
+      </div>
+      <p class="travel-note">※ 예배 시간은 매주 주일 오전 11시입니다. 지도 앱에서 ‘제자삼는교회’ 또는 ‘구좌읍 비자림로 2239’로 검색하시면 됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 소속 교단 -->
+<section class="sec" id="denomination" aria-labelledby="pck-title">
+  <div class="wrap pck-grid">
+    <figure class="pck-plate">
+      <img class="pck-symbol" src="assets/disciples-pck-symbol.png" alt="대한예수교장로회(통합) 총회 공식 심볼마크 — 붉은 십자가와 푸른 두루마리" width="520" height="799" loading="lazy" decoding="async">
+      <img class="pck-lockup" src="assets/disciples-pck-lockup.png" alt="대한예수교장로회총회 THE PRESBYTERIAN CHURCH OF KOREA 공식 로고" width="632" height="108" loading="lazy" decoding="async">
+      <figcaption>대한예수교장로회(통합) 총회 공식 로고<br>출처: 대한예수교장로회 총회 홈페이지 ‘총회 로고 및 C.I.’</figcaption>
+    </figure>
+    <div class="pck-copy">
+      <div class="sec-no">05 · DENOMINATION</div>
+      <h2 id="pck-title">대한예수교장로회(통합) 소속 교회입니다</h2>
+      <p class="pck-lead">제자삼는교회는 대한예수교장로회(통합) 총회에 속한 교회입니다. “총회 로고는 전체적으로 그리스도의 보혈에 의한 구속의 역사에 기초하여 한국을 복음화하고 나아가 한반도를 넘어서 전 세계에 복음을 증거하려는 본 교단의 소망과 의지를 나타내고 있습니다.”</p>
+      <ul class="pck-mean">
+        <li><strong>십자가</strong><span>그리스도의 구속의 역사, 곧 기독교를 상징합니다.</span></li>
+        <li><strong>두루마리</strong><span>하나님의 말씀과 한반도를 상징합니다.</span></li>
+        <li><strong>붉은색</strong><span>그리스도의 보혈인 동시에 구속의 은총을 의미합니다.</span></li>
+        <li><strong>녹색</strong><span>한국장로교회의 소망과 의지를 의미합니다.</span></li>
+      </ul>
+      <ul class="pck-colors" aria-label="총회 C.I. 색상규정">
+        <li><i style="background:#DA291C"></i><strong>PANTONE 485 C</strong><span>#DA291C · RGB 218, 41, 28</span></li>
+        <li><i style="background:#00AF66"></i><strong>PANTONE 3405 C</strong><span>#00AF66 · RGB 0, 175, 102</span></li>
+        <li><i style="background:#B68D4B"></i><strong>PANTONE 873 C</strong><span>#B68D4B · RGB 180, 141, 75</span></li>
+        <li><i style="background:#8A8D8F"></i><strong>PANTONE 877 C</strong><span>#8A8D8F · RGB 138, 141, 143</span></li>
+      </ul>
+      <div class="pck-links">
+        <a class="btn btn-navy" href="https://new.pck.or.kr/" target="_blank" rel="noopener noreferrer">대한예수교장로회(통합) 총회 홈페이지 ↗</a>
+        <a class="btn btn-line" href="https://new.pck.or.kr/bbs/board.php?bo_table=SM01_01&wr_id=2" target="_blank" rel="noopener noreferrer">총회 로고 및 C.I. 안내 ↗</a>
+      </div>
+      <p class="pck-note">※ 교단 마크 해설·색상규정은 대한예수교장로회 총회 홈페이지 ‘총회 로고 및 C.I.’ 페이지(2026.12.17 확인)를 따랐습니다.</p>
     </div>
   </div>
 </section>
@@ -448,7 +588,7 @@
 <section class="sec navy" id="mission" aria-labelledby="mission-title">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-no">04 · MISSION</div>
+      <div class="sec-no">06 · MISSION</div>
       <h2 id="mission-title">함께 기도하는 여섯 곳</h2>
       <p>제자삼는교회가 함께 후원하며 기도하는 선교사와 교회입니다.</p>
     </div>
@@ -468,7 +608,7 @@
 <section class="sec alt" id="way" aria-labelledby="way-title">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-no">05 · LOCATION</div>
+      <div class="sec-no">07 · LOCATION</div>
       <h2 id="way-title">오시는 길</h2>
       <p>제주특별자치도 제주시 구좌읍 비자림로 2239, 비자림 숲길이 이어지는 도로변에 자리하고 있습니다.</p>
     </div>
@@ -487,7 +627,8 @@
         </div>
         <div class="way-row">
           <strong>DENOMINATION</strong>
-          <p>대한예수교장로회 제자삼는교회</p>
+          <p>대한예수교장로회(통합) 제자삼는교회</p>
+          <p class="small">대한예수교장로회(통합) 총회 소속 · <a class="way-link" href="https://new.pck.or.kr/" target="_blank" rel="noopener noreferrer">총회 홈페이지 ↗</a> · <a class="way-link" href="https://new.pck.or.kr/bbs/board.php?bo_table=SM01_01&wr_id=2" target="_blank" rel="noopener noreferrer">총회 로고 및 C.I. ↗</a></p>
           <p class="small">창립 2021년 11월 21일 · 표어 “용서, 사랑의 시작입니다”</p>
         </div>
         <div class="way-actions">
@@ -512,11 +653,14 @@
         <span class="mark" aria-hidden="true"><img src="assets/disciples-emblem.png" alt="" width="310" height="471" loading="lazy"></span>
         <div>
           <strong>제자삼는교회</strong>
-          <p>대한예수교장로회 제자삼는교회 · Disciples Making Church<br>제주특별자치도 제주시 구좌읍 비자림로 2239<br>담임목사 최해룡 · 창립 2021년 11월 21일 · 주일예배 매주 주일 오전 11:00</p>
+          <p>대한예수교장로회(통합) 제자삼는교회 · Disciples Making Church<br>제주특별자치도 제주시 구좌읍 비자림로 2239<br>담임목사 최해룡 · 창립 2021년 11월 21일 · 주일예배 매주 주일 오전 11:00</p>
+          <p class="foot-denom"><img src="assets/disciples-pck-symbol.png" alt="" width="520" height="799" loading="lazy"><span>대한예수교장로회(통합) 총회 소속</span><a href="https://new.pck.or.kr/" target="_blank" rel="noopener noreferrer">총회 홈페이지 ↗</a><a href="https://new.pck.or.kr/bbs/board.php?bo_table=SM01_01&wr_id=2" target="_blank" rel="noopener noreferrer">총회 로고·C.I. ↗</a></p>
         </div>
       </div>
       <nav class="foot-links" aria-label="푸터 메뉴">
         <a href="#about">교회 소개</a>
+        <a href="#travel">여행 중 예배</a>
+        <a href="#denomination">소속 교단</a>
         <a href="#bulletin">이번 주 주보</a>
         <a href="#archive">말씀 아카이브</a>
         <a href="#mission">선교 후원</a>
@@ -527,7 +671,7 @@
     </div>
     <div class="foot-bot">
       <span>© 제자삼는교회. All rights reserved.</span>
-      <span class="disc">본 페이지는 교회 홈페이지 리뉴얼 디자인 시안(시안 2 · 단정·경건한 말씀·아카이브 중심형)입니다. 사진은 향후 실제 교회 사진으로 교체될 대표 이미지이며, 주보·설교는 2026.12.13 주보와 공식 유튜브 채널을 기준으로 했습니다. · <a href="disciples-v1.html">시안 1</a> · <a href="disciples-v3.html">시안 3</a></span>
+      <span class="disc">본 페이지는 교회 홈페이지 리뉴얼 디자인 시안(시안 2 · 단정·경건한 말씀·아카이브 중심형)입니다. 교회 외관 사진은 제자삼는교회 공식 유튜브 채널 영상에서 갈무리한 실제 사진이며, 교단 로고는 대한예수교장로회(통합) 총회 공식 자료를 사용했습니다. 주보·설교는 2026.12.13 주보와 공식 유튜브 채널을 기준으로 했습니다. · <a href="disciples-v1.html">시안 1</a> · <a href="disciples-v3.html">시안 3</a></span>
     </div>
   </div>
 </footer>
